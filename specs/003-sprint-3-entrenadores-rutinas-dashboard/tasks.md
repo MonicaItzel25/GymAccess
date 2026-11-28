@@ -324,14 +324,21 @@ description: "Lista de tareas de implementación del Sprint 3 — Entrenadores, 
 
 **Propósito**: verificación cruzada de calidad, seguridad y documentación (constitución V, criterios de éxito SC-001…SC-010).
 
-- [ ] T107 [P] Ejecutar las suites completas: `npm test` en `backend/` y `frontend/` al 100% con cero regresiones de los Sprints 1 y 2, y re-siembrar después con `node --env-file=.env.test validate-sprint2.mjs` (SC-008/SC-010; `quickstart.md` §4)
-- [ ] T108 [P] Verificar la integridad de la auditoría: todas las escrituras de los módulos nuevos con actor, acción, fecha/hora, entidad (contrato §9: `modulo` + detalle en `descripcion`) y resultado, sin contraseñas, JWT ni biométricos (SC-005, RN-010) y cero controles de modificación en la pantalla (SC-007) en `frontend/src/pages/Auditoria.jsx`
+- [X] T107 [P] Ejecutar las suites completas: `npm test` en `backend/` y `frontend/` al 100% con cero regresiones de los Sprints 1 y 2, y re-siembrar después con `node --env-file=.env.test validate-sprint2.mjs` (SC-008/SC-010; `quickstart.md` §4)
+- [X] T108 [P] Verificar la integridad de la auditoría: todas las escrituras de los módulos nuevos con actor, acción, fecha/hora, entidad (contrato §9: `modulo` + detalle en `descripcion`) y resultado, sin contraseñas, JWT ni biométricos (SC-005, RN-010) y cero controles de modificación en la pantalla (SC-007) en `frontend/src/pages/Auditoria.jsx`
 - [ ] T109 Ejecutar el recorrido manual completo de `specs/003-sprint-3-entrenadores-rutinas-dashboard/quickstart.md` §6 (SC-001: flujo demostrable < 15 minutos) y las verificaciones transversales de §7
-- [ ] T110 [P] Verificar la matriz de denegaciones de `specs/003-sprint-3-entrenadores-rutinas-dashboard/contracts/api.md` §10 al 100% en el servidor (SC-002) y confirmar que no existe ningún endpoint `DELETE` nuevo ni operación de escritura sobre auditoría (FR-031/FR-036)
-- [ ] T111 [P] Confirmar que E3 queda intacta (`specs/002-sprint-2-membresias-pagos-reconocimiento-acceso/spec.md`, FR-039/RN-014) y que ningún cambio altera los Sprints 1 y 2: autenticación, usuarios, clientes, membresías, pagos, reconocimiento facial, kiosco y autorización manual (SC-010)
-- [ ] T112 [P] Comprobar responsividad y motion en las pantallas nuevas de `frontend/src/pages/`: escritorio y 768 px sin desbordamiento horizontal y `prefers-reduced-motion` respetado (SC-009)
-- [ ] T113 [P] Ampliar `backend/tests/unit/validadores.test.js` con las reglas de los validadores nuevos (rangos de rutinas, «al menos valor o avance», fechas de periodo y filtros de auditoría)
+- [X] T110 [P] Verificar la matriz de denegaciones de `specs/003-sprint-3-entrenadores-rutinas-dashboard/contracts/api.md` §10 al 100% en el servidor (SC-002) y confirmar que no existe ningún endpoint `DELETE` nuevo ni operación de escritura sobre auditoría (FR-031/FR-036)
+- [X] T111 [P] Confirmar que E3 queda intacta (`specs/002-sprint-2-membresias-pagos-reconocimiento-acceso/spec.md`, FR-039/RN-014) y que ningún cambio altera los Sprints 1 y 2: autenticación, usuarios, clientes, membresías, pagos, reconocimiento facial, kiosco y autorización manual (SC-010)
+- [X] T112 [P] Comprobar responsividad y motion en las pantallas nuevas de `frontend/src/pages/`: escritorio y 768 px sin desbordamiento horizontal y `prefers-reduced-motion` respetado (SC-009)
+- [X] T113 [P] Ampliar `backend/tests/unit/validadores.test.js` con las reglas de los validadores nuevos (rangos de rutinas, «al menos valor o avance», fechas de periodo y filtros de auditoría)
 - [ ] T114 Alinear la documentación con lo implementado (`spec.md`, `plan.md`, `contracts/api.md`, `quickstart.md`, `data-model.md`) y re-validar `checklists/requirements.md` (constitución V: documentación alineada con el comportamiento implementado)
+
+**Registro de cierre (2026-11-28)**:
+
+- T107, T108, T110, T111 y T113 verificadas con la rama de cierre: backend 535/535, frontend 171/171 (con O-3 integrado), build correcto y resiembra con `validate-sprint2.mjs` 58/58. En T111, las pruebas anteriores no se modificaron (solo se agregaron casos) y los archivos de accesos (E3) no cambiaron.
+- T112 comprobada a 768 px con movimiento reducido en las pantallas del sprint, sin recortes ni animaciones continuas.
+- T109 ejecutada en navegador sin ventana: 56 de 57 comprobaciones. **Queda abierta** por un defecto en el paso 12: una rutina que conserva un ejercicio desactivado no puede editarse (la pantalla deja la lista vacía y no envía; la API responde 400). Está relacionado con RN-008 y FR-015.
+- T114 pendiente: la documentación se alineará cuando se resuelva el defecto anterior.
 
 ---
 
