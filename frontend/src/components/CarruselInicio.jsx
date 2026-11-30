@@ -1,8 +1,7 @@
 // components/CarruselInicio.jsx
 // Anuncios animados de la pantalla de inicio. Avanza solo, se detiene al pasar
-// el puntero o enfocar, se puede pausar y no avanza si el sistema pide reducir
-// el movimiento. La diapositiva facial es una demostración, nunca un resultado
-// real (FR-028).
+// el puntero o enfocar y no avanza si el sistema pide reducir el movimiento. La
+// diapositiva facial es una demostración, nunca un resultado real (FR-028).
 
 import { useEffect, useState } from 'react';
 
@@ -37,14 +36,14 @@ const prefersReducedMotion = () =>
 
 export default function CarruselInicio() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(prefersReducedMotion);
+  const [reducedMotion] = useState(prefersReducedMotion);
   const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
-    if (paused || hovering) return undefined;
+    if (reducedMotion || hovering) return undefined;
     const timer = setTimeout(() => setActive((i) => (i + 1) % SLIDES.length), INTERVAL_MS);
     return () => clearTimeout(timer);
-  }, [active, paused, hovering]);
+  }, [active, reducedMotion, hovering]);
 
   return (
     <div
@@ -84,9 +83,6 @@ export default function CarruselInicio() {
             onClick={() => setActive(index)}
           />
         ))}
-        <button type="button" className="pausa" onClick={() => setPaused((value) => !value)}>
-          {paused ? 'Reanudar' : 'Pausar'}
-        </button>
       </div>
     </div>
   );

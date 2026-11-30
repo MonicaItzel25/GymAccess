@@ -1,7 +1,8 @@
 // components/Layout.jsx
 // Shell de la zona autenticada (US-S2-10, FR-041, FR-043, FR-045): menú
-// lateral izquierdo con las opciones permitidas para el rol, colapsable en
-// pantallas ≤768 px, y el contenido de la ruta activa. El rol que se filtra
+// lateral izquierdo con las opciones permitidas para el rol y el contenido de la
+// ruta activa. El botón de tres puntos lo muestra u oculta: en escritorio se
+// recuerda la elección; en pantallas ≤768 px se abre como panel. El rol que se filtra
 // aquí solo gobierna la interfaz: los permisos reales siempre los valida el
 // backend (FR-045, RN-001).
 // Con el panel abierto actúa como diálogo modal: recibe el foco, lo retiene
@@ -43,12 +44,33 @@ const OPCIONES = [
 // Mismo punto de corte que la hoja de estilos para el panel colapsable.
 const CONSULTA_MOVIL = '(max-width: 768px)';
 const ENFOCABLES = 'a[href], button:not([disabled])';
+// Preferencia de interfaz: menú lateral oculto en escritorio.
+const CLAVE_MENU_OCULTO = 'menuLateralOculto';
+
+function leerMenuOculto() {
+  try {
+    return localStorage.getItem(CLAVE_MENU_OCULTO) === 'true';
+  } catch {
+    return false;
+  }
+}
 
 export default function Layout() {
   const { usuario, cerrarSesion } = useAuth();
   const navigate = useNavigate();
   // Menú lateral plegado por defecto; en escritorio siempre visible (FR-041).
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [menuOculto, setMenuOculto] = useState(leerMenuOculto);
+
+  function alternarMenuEscritorio() {
+    const oculto = !menuOculto;
+    setMenuOculto(oculto);
+    try {
+      localStorage.setItem(CLAVE_MENU_OCULTO, String(oculto));
+    } catch {
+      // Sin almacenamiento la elección dura lo que la página.
+    }
+  }
 
   const refMenu = useRef(null);
   const refBoton = useRef(null);
@@ -117,7 +139,7 @@ export default function Layout() {
   }
 
   return (
-    <div className={`app${menuAbierto ? ' menu-abierto' : ''}`}>
+    <div className={`app${menuAbierto ? ' menu-abierto' : ''}${menuOculto ? ' menu-oculto' : ''}`}>
       <aside
         ref={refMenu}
         className="menu-lateral"
@@ -178,10 +200,24 @@ export default function Layout() {
             aria-controls="menu-lateral"
             onClick={() => setMenuAbierto((abierto) => !abierto)}
           >
-            Menú
+            <span aria-hidden="true">⋮</span>
           </button>
           <span className="marca-movil">GymAccess</span>
         </header>
+
+        <div className="barra-escritorio">
+          <button
+            type="button"
+            className="plegar-menu"
+            aria-label={menuOculto ? 'Mostrar menú lateral' : 'Ocultar menú lateral'}
+            title={menuOculto ? 'Mostrar menú' : 'Ocultar menú'}
+            aria-expanded={!menuOculto}
+            aria-controls="menu-lateral"
+            onClick={alternarMenuEscritorio}
+          >
+            <span aria-hidden="true">⋮</span>
+          </button>
+        </div>
 
         <main className="contenido">
           <Outlet />
