@@ -6,6 +6,8 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import ConsentimientoCampo from '../components/ConsentimientoCampo';
+import ConsentimientosCliente from '../components/ConsentimientosCliente';
 
 const FORMULARIO_INICIAL = {
   nombre: '',
@@ -25,6 +27,8 @@ export default function Clientes() {
   const [editando, setEditando] = useState(null); // id del cliente en edición
   const [error, setError] = useState('');
   const [exito, setExito] = useState('');
+  const [acceptsNotice, setAcceptsNotice] = useState(false);
+  const [privacyClient, setPrivacyClient] = useState(null);
 
   async function cargar(termino = '') {
     try {
@@ -60,7 +64,18 @@ export default function Clientes() {
         await api.actualizarCliente(editando, formulario);
         setExito(`Cliente \"${formulario.nombre} ${formulario.apellido}\" actualizado.`);
       } else {
-        await api.crearCliente(formulario);
+        if (!acceptsNotice) {
+          setError('El cliente debe aceptar el aviso de privacidad.');
+          return;
+        }
+        const notice = await api.obtenerAviso();
+        // Los campos opcionales vacíos no se envían (el backend rechaza un
+        // correo en blanco).
+        const data = Object.fromEntries(
+          Object.entries(formulario).filter(([, value]) => value.trim() !== '')
+        );
+        await api.crearCliente({ ...data, consentimiento: { version: notice.version } });
+        setAcceptsNotice(false);
         setExito(`Cliente \"${formulario.nombre} ${formulario.apellido}\" registrado.`);
       }
       setFormulario(FORMULARIO_INICIAL);
@@ -154,6 +169,14 @@ export default function Clientes() {
                 />
               </div>
             </div>
+            {!editando && (
+              <ConsentimientoCampo
+                id="cli-consentimiento"
+                label="El cliente leyó el aviso de privacidad y acepta el tratamiento de sus datos"
+                checked={acceptsNotice}
+                onChange={setAcceptsNotice}
+              />
+            )}
             <button type="submit">
               {editando ? 'Guardar cambios' : 'Registrar cliente'}
             </button>
@@ -222,6 +245,9 @@ export default function Clientes() {
                   <td>
                     <button type="button" className="secundario" onClick={() => comenzarEdicion(cliente)}>
                       Editar
+                    </button>{' '}
+                    <button type="button" className="secundario" onClick={() => setPrivacyClient(cliente)}>
+                      Privacidad
                     </button>
                   </td>
                 )}
@@ -230,6 +256,15 @@ export default function Clientes() {
           </tbody>
         </table>
       </section>
+
+      {privacyClient && (
+        <ConsentimientosCliente
+          key={privacyClient.id_cliente}
+          client={privacyClient}
+          isAdmin={usuario?.rol === 'administrador'}
+          onClose={() => setPrivacyClient(null)}
+        />
+      )}
     </>
   );
 }

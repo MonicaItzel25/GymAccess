@@ -46,6 +46,17 @@ export async function listarDescriptoresActivos() {
     `SELECT r.id_cliente, r.descriptor_facial, c.nombre, c.apellido, c.estado AS cliente_estado
      FROM rostros r
      JOIN clientes c ON c.id_cliente = r.id_cliente
-     WHERE r.estado = 'activo' AND c.estado = 'activo'`
+     WHERE r.estado = 'activo' AND c.estado = 'activo'
+       AND EXISTS (
+         SELECT 1 FROM consentimientos k
+         WHERE k.id_cliente = r.id_cliente AND k.tipo = 'biometrico'
+           AND k.fecha_revocacion IS NULL
+       )`
   );
+}
+
+/** Elimina el descriptor dentro de una transacción (revocación, Sprint 5). */
+export async function eliminar(idCliente, conexion) {
+  const [resultado] = await conexion.execute('DELETE FROM rostros WHERE id_cliente = ?', [idCliente]);
+  return resultado.affectedRows > 0;
 }

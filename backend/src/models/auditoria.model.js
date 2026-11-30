@@ -6,12 +6,17 @@
 import { consultar, ejecutar } from '../config/db.js';
 
 /** Inserta un registro de auditoría y devuelve su identificador. */
-export async function crear({ idUsuario = null, accion, modulo, resultado, descripcion = null }) {
-  const resultadoIns = await ejecutar(
-    `INSERT INTO auditoria (id_usuario, accion, modulo, resultado, descripcion)
-     VALUES (?, ?, ?, ?, ?)`,
-    [idUsuario, accion, modulo, resultado, descripcion]
-  );
+export async function crear(
+  { idUsuario = null, accion, modulo, resultado, descripcion = null },
+  conexion = null
+) {
+  const sql = `INSERT INTO auditoria (id_usuario, accion, modulo, resultado, descripcion)
+     VALUES (?, ?, ?, ?, ?)`;
+  const valores = [idUsuario, accion, modulo, resultado, descripcion];
+  // Con una conexión, la fila forma parte de su transacción.
+  const resultadoIns = conexion
+    ? (await conexion.execute(sql, valores))[0]
+    : await ejecutar(sql, valores);
   return resultadoIns.insertId;
 }
 

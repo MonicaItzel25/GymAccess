@@ -6,6 +6,7 @@
 import * as modelo from '../models/rostro.model.js';
 import * as clienteModelo from '../models/cliente.model.js';
 import * as auditoria from './auditoria.service.js';
+import { tieneBiometrico } from './privacidad.service.js';
 import { ErrorServicio } from '../utils/errorServicio.js';
 import { distancia, obtenerUmbral } from '../utils/matchRostro.js';
 
@@ -16,6 +17,11 @@ export async function registrarRostro(idCliente, descriptor, idUsuario = null) {
   const cliente = await clienteModelo.obtenerPorId(idCliente);
   if (!cliente) {
     throw new ErrorServicio('Cliente no encontrado', 404);
+  }
+
+  // Sin consentimiento biométrico vigente no se guarda nada (US-S5-03).
+  if (!(await tieneBiometrico(idCliente))) {
+    throw new ErrorServicio('El cliente no ha otorgado el consentimiento biométrico', 409);
   }
 
   const esCreacion = await modelo.registrarOActualizar(idCliente, descriptor);

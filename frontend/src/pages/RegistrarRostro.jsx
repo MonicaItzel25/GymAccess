@@ -3,18 +3,23 @@
 // el recepcionista seleccionan un cliente, capturan su rostro y el descriptor
 // se envía al backend. Confirma con fecha al registrarse. ES Modules (JSX).
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../services/api';
 import CapturaRostro from '../components/CapturaRostro';
+import ConsentimientoCampo from '../components/ConsentimientoCampo';
 
 export default function RegistrarRostro() {
   const [clientes, setClientes] = useState([]);
+  const latest = useRef('');
   const [idCliente, setIdCliente] = useState('');
   const [estadoRostro, setEstadoRostro] = useState(null);
   const [descriptor, setDescriptor] = useState(null);
   const [error, setError] = useState('');
   const [exito, setExito] = useState('');
   const [guardando, setGuardando] = useState(false);
+  // null mientras se consulta; la cámara solo se muestra con consentimiento.
+  const [biometricConsent, setBiometricConsent] = useState(null);
+  const [accepted, setAccepted] = useState(false);
 
   useEffect(() => {
     api
@@ -30,11 +35,33 @@ export default function RegistrarRostro() {
     setExito('');
     setError('');
     setEstadoRostro(null);
+    setBiometricConsent(null);
+    setAccepted(false);
+    latest.current = id;
     if (!id) return;
     try {
-      setEstadoRostro(await api.obtenerEstadoRostro(id));
+      const [face, consents] = await Promise.all([
+        api.obtenerEstadoRostro(id),
+        api.estadoConsentimientos(id),
+      ]);
+      // Solo se aplica la respuesta del cliente que sigue seleccionado.
+      if (latest.current !== id) return;
+      setEstadoRostro(face);
+      setBiometricConsent(consents.biometrico);
     } catch (e) {
-      setError(e.message);
+      if (latest.current === id) setError(e.message);
+    }
+  }
+
+  async function registerConsent() {
+    const id = idCliente;
+    setError('');
+    try {
+      const notice = await api.obtenerAviso();
+      await api.registrarConsentimiento(id, 'biometrico', notice.version);
+      if (latest.current === id) setBiometricConsent(true);
+    } catch (e) {
+      if (latest.current === id) setError(e.message);
     }
   }
 
@@ -84,8 +111,23 @@ export default function RegistrarRostro() {
         </p>
       )}
 
-      {idCliente && (
-        <CapturaRostro onDescriptor={manejarRegistro} activo={!guardando} />
+      {idCliente && biometricConsent === false && (
+        <div>
+          <p>Este cliente no ha otorgado el consentimiento biométrico. La cámara se activa al registrarlo.</p>
+          <ConsentimientoCampo
+            id="rostro-consentimiento"
+            label="El cliente leyó el aviso y consiente el uso de su rostro para el acceso"
+            checked={accepted}
+            onChange={setAccepted}
+          />
+          <button type="button" onClick={registerConsent} disabled={!accepted}>
+            Registrar consentimiento biométrico
+          </button>
+        </div>
+      )}
+
+      {idCliente && biometricConsent === true && (
+        <CapturaRostro key={idCliente} onDescriptor={manejarRegistro} activo={!guardando} />
       )}
 
       {guardando && <p className="etiqueta">Guardando descriptor…</p>}

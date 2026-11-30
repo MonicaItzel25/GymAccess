@@ -1,6 +1,6 @@
 # Plan de implementación: Sprint 5 — Privacidad
 
-**Especificación**: [spec.md](./spec.md) | **Fecha**: 2026-11-30 | **Estado**: por aprobar
+**Especificación**: [spec.md](./spec.md) | **Fecha**: 2026-11-30 | **Estado**: aprobado el 2026-11-30
 
 ## Contexto técnico
 

@@ -1,6 +1,6 @@
 # Especificación: Sprint 5 — Privacidad y protección de datos personales y biométricos
 
-**Rama**: `005-sprint-5-privacidad` | **Fecha**: 2026-11-30 | **Estado**: borrador para aprobación
+**Rama**: `005-sprint-5-privacidad` | **Fecha**: 2026-11-30 | **Estado**: aprobada; implementada en la rama, sin publicar
 **Entrada**: [docs/sprint-5.md](../../docs/sprint-5.md) | **Prioridad**: obligatorio para la entrega
 
 ## Aclaraciones resueltas (2026-11-30)
@@ -10,9 +10,9 @@
 | D-01 | ¿Cómo acepta el cliente? | En el equipo del gimnasio: el personal muestra el aviso, el cliente lo lee y acepta; se guarda fecha, versión y quién lo registró | Responsable |
 | D-02 | ¿Y los rostros ya registrados sin consentimiento? | No sirven para el acceso facial hasta que se acepte; la recepción puede autorizar el ingreso manualmente | Responsable |
 | D-03 | ¿Quién es el responsable de los datos? | «Gimnasio Vida Fitness», proyecto académico; domicilio y contacto quedan señalados como por definir | Responsable |
-| D-04 | ¿Dónde se versiona el aviso? | Como archivos de texto en el repositorio, uno por versión; cada consentimiento guarda la versión | Propuesta, por aprobar |
-| D-05 | ¿Se revoca el consentimiento de datos personales? | No en este sprint: se atiende como solicitud al responsable. Solo la revocación biométrica es una función del sistema | Propuesta, por aprobar |
-| D-06 | ¿Qué clientes existentes pueden completarse? | Su consentimiento puede registrarse después desde su ficha; no se les inventa ninguno | Propuesta, por aprobar |
+| D-04 | ¿Dónde se versiona el aviso? | Como archivos de texto en el repositorio, uno por versión; cada consentimiento guarda la versión | Aprobada el 2026-11-30 |
+| D-05 | ¿Se revoca el consentimiento de datos personales? | No en este sprint: se atiende como solicitud al responsable. Solo la revocación biométrica es una función del sistema | Aprobada el 2026-11-30 |
+| D-06 | ¿Qué clientes existentes pueden completarse? | Su consentimiento puede registrarse después desde su ficha; no se les inventa ninguno | Aprobada el 2026-11-30 |
 
 ## Historias de usuario y escenarios de aceptación
 
