@@ -155,4 +155,65 @@ describe('Pantalla de rutinas del entrenador', () => {
 
     expect(await screen.findByText(/No tienes rutinas registradas/)).toBeTruthy();
   });
+
+  /** Abre la edición de una rutina con un ejercicio ya desactivado (id 9). */
+  async function editarConDesactivado() {
+    api.listarRutinas.mockResolvedValue([
+      {
+        id_rutina: 4, id_cliente: 5, nombre: 'Heredada', estado: 'activa',
+        cliente_nombre: 'Carla', cliente_apellido: 'Ríos',
+      },
+    ]);
+    api.obtenerRutina.mockResolvedValue({
+      id_rutina: 4, id_cliente: 5, nombre: 'Heredada',
+      ejercicios: [
+        { id_ejercicio: 1, nombre: 'Press de banca', series: 4, repeticiones: 8 },
+        { id_ejercicio: 9, nombre: 'Remo', series: 3, repeticiones: 12 },
+      ],
+    });
+    pintar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Editar' }));
+    await screen.findByRole('button', { name: 'Guardar cambios' });
+    // Espera a que el catálogo de ejercicios activos esté cargado.
+    await screen.findAllByRole('option', { name: 'Sentadilla' });
+  }
+
+  const listas = () => screen.getAllByLabelText('Ejercicio');
+  const textos = (lista) => [...lista.options].map((opcion) => opcion.textContent);
+
+  it('test_la_edicion_conserva_y_envia_el_ejercicio_desactivado', async () => {
+    api.actualizarRutina.mockResolvedValue({ id_rutina: 4 });
+    await editarConDesactivado();
+
+    expect(listas()[1].value).toBe('9');
+    expect(textos(listas()[1])).toContain('Remo (desactivado, se conserva)');
+    expect(listas()[1].validity.valid).toBe(true);
+
+    fireEvent.change(screen.getByLabelText(/nombre de la rutina/i), { target: { value: 'Ajustada' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar cambios' }));
+
+    expect(await screen.findByRole('status')).toBeTruthy();
+    const [id, cuerpo] = api.actualizarRutina.mock.calls[0];
+    expect(id).toBe(4);
+    expect(cuerpo.nombre).toBe('Ajustada');
+    expect(cuerpo.ejercicios.map((fila) => fila.id_ejercicio)).toEqual([1, 9]);
+    expect(cuerpo.ejercicios[1]).not.toHaveProperty('conservado');
+  });
+
+  it('test_el_ejercicio_desactivado_solo_se_ofrece_en_su_propia_fila', async () => {
+    await editarConDesactivado();
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar ejercicio' }));
+
+    const [primera, , nueva] = listas();
+    expect(textos(primera).join()).not.toContain('Remo');
+    expect(textos(nueva).join()).not.toContain('Remo');
+  });
+
+  it('test_se_puede_volver_a_elegir_antes_de_guardar', async () => {
+    await editarConDesactivado();
+    fireEvent.change(listas()[1], { target: { value: '2' } });
+    fireEvent.change(listas()[1], { target: { value: '9' } });
+
+    expect(listas()[1].value).toBe('9');
+  });
 });

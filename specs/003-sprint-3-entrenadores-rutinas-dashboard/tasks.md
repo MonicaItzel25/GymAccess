@@ -211,24 +211,26 @@ description: "Lista de tareas de implementación del Sprint 3 — Entrenadores, 
 
 > **NOTA**: escribir estas pruebas PRIMERO y verificar que FALLAN antes de la implementación.
 
-- [ ] T068 [P] [US6] Prueba de contrato en `backend/tests/contract/mi-entrenamiento.contract.test.js`: `GET /api/mi-entrenamiento/rutina` 200 con datos propios, `data: null` sin rutina activa sin error (FR-024), `objetivos`/`progresos` propios, 403 para otros roles, 404 sin ficha vinculada, y rechazo de cualquier intento de consultar a un tercero (parámetro de identificación de cliente → 403, US-S3-05.4)
-- [ ] T069 [P] [US6] Prueba de integración en `backend/tests/integration/mi-entrenamiento.integration.test.js`: la rutina que ve el cliente es exactamente la `activa` (Q5) y su historial de progresos llega ordenado en el tiempo (US-S3-05.2)
-- [ ] T070 [P] [US6] Prueba frontend en `frontend/src/pages/MiRutina.test.jsx`: rutina activa con ejercicios y estado vacío cuando no existe
-- [ ] T071 [P] [US6] Prueba frontend en `frontend/src/pages/MiProgreso.test.jsx`: evolución ordenada y estado vacío sin objetivos
+- [X] T068 [P] [US6] Prueba de contrato en `backend/tests/contract/mi-entrenamiento.contract.test.js`: `GET /api/mi-entrenamiento/rutina` 200 con datos propios, `data: null` sin rutina activa sin error (FR-024), `objetivos`/`progresos` propios, 403 para otros roles, 404 sin ficha vinculada, y rechazo de cualquier intento de consultar a un tercero (parámetro de identificación de cliente → 403, US-S3-05.4)
+- [X] T069 [P] [US6] Prueba de integración en `backend/tests/integration/mi-entrenamiento.integration.test.js`: la rutina que ve el cliente es exactamente la `activa` (Q5) y su historial de progresos llega ordenado en el tiempo (US-S3-05.2)
+- [X] T070 [P] [US6] Prueba frontend en `frontend/src/pages/MiRutina.test.jsx`: rutina activa con ejercicios y estado vacío cuando no existe
+- [X] T071 [P] [US6] Prueba frontend en `frontend/src/pages/MiProgreso.test.jsx`: evolución ordenada y estado vacío sin objetivos
 
 ### Implementación para la Historia 6
 
-- [ ] T072 [US6] Añadir a `backend/src/models/rutina.model.js` la consulta de la rutina `activa` del cliente resuelta por el `correo` de la sesión (patrón `obtenerPorCorreo` de `backend/src/controllers/cliente.controller.js`)
-- [ ] T073 [P] [US6] Añadir a `backend/src/models/objetivo.model.js` y `backend/src/models/progreso.model.js` las consultas de historial propias por `correo` de la sesión, ordenadas por fecha ascendente
-- [ ] T074 [US6] Crear el servicio `backend/src/services/miEntrenamiento.service.js`: resuelve la ficha por `correo` (vínculo cuenta↔ficha del supuesto del spec), devuelve estados vacíos (`null`/`[]`) en lugar de errores (FR-024) y nunca acepta identificadores de terceros
-- [ ] T075 [US6] Crear el controlador `backend/src/controllers/miEntrenamiento.controller.js`
-- [ ] T076 [US6] Crear las rutas `backend/src/routes/miEntrenamiento.routes.js` (`GET /rutina`, `GET /objetivos`, `GET /progresos` → `autorizar('cliente')`) y montarlas en `backend/src/app.js` bajo `/api/mi-entrenamiento`
-- [ ] T077 [P] [US6] Añadir los métodos en `frontend/src/services/api.js` (`obtenerMiRutina`, `obtenerMisObjetivos`, `obtenerMisProgresos`)
-- [ ] T078 [US6] Crear la pantalla `frontend/src/pages/MiRutina.jsx` (ejercicios con series, repeticiones, peso recomendado, descanso e instrucciones; estado vacío comprensible)
-- [ ] T079 [P] [US6] Crear la pantalla `frontend/src/pages/MiProgreso.jsx` (objetivos e historial de progresos ordenado en el tiempo; estados vacíos)
-- [ ] T080 [US6] Registrar las rutas y el menú para cliente en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`
+- [X] T072 [US6] Añadir a `backend/src/models/rutina.model.js` la consulta de la rutina `activa` del cliente resuelta por el `correo` de la sesión (patrón `obtenerPorCorreo` de `backend/src/controllers/cliente.controller.js`)
+- [X] T073 [P] [US6] Añadir a `backend/src/models/objetivo.model.js` y `backend/src/models/progreso.model.js` las consultas de historial propias por `correo` de la sesión, ordenadas por fecha ascendente
+- [X] T074 [US6] Crear el servicio `backend/src/services/miEntrenamiento.service.js`: resuelve la ficha por `correo` (vínculo cuenta↔ficha del supuesto del spec), devuelve estados vacíos (`null`/`[]`) en lugar de errores (FR-024) y nunca acepta identificadores de terceros
+- [X] T075 [US6] Crear el controlador `backend/src/controllers/miEntrenamiento.controller.js`
+- [X] T076 [US6] Crear las rutas `backend/src/routes/miEntrenamiento.routes.js` (`GET /rutina`, `GET /objetivos`, `GET /progresos` → `autorizar('cliente')`) y montarlas en `backend/src/app.js` bajo `/api/mi-entrenamiento`
+- [X] T077 [P] [US6] Añadir los métodos en `frontend/src/services/api.js` (`obtenerMiRutina`, `obtenerMisObjetivos`, `obtenerMisProgresos`)
+- [X] T078 [US6] Crear la pantalla `frontend/src/pages/MiRutina.jsx` (ejercicios con series, repeticiones, peso recomendado, descanso e instrucciones; estado vacío comprensible)
+- [X] T079 [P] [US6] Crear la pantalla `frontend/src/pages/MiProgreso.jsx` (objetivos e historial de progresos ordenado en el tiempo; estados vacíos)
+- [X] T080 [US6] Registrar las rutas y el menú para cliente en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`
 
 **Punto de verificación**: Historia 6 funcional; el cliente consulta de forma aislada e independiente del resto de roles.
+
+**Registro (2026-11-28)**: T068–T080 implementadas y verificadas con pruebas automáticas (backend 343/343, frontend 78/78, build correcto). Las pruebas del backend se ejecutaron antes de implementar y fallaron como se esperaba; las del frontend se escribieron antes que las pantallas, pero no se ejecutaron en rojo. En T073 se reutilizaron las consultas de historial existentes, ya ordenadas por fecha, con la ficha resuelta por el correo de la sesión. Pendiente: recorrido manual en navegador (T109).
 
 ---
 
@@ -242,21 +244,23 @@ description: "Lista de tareas de implementación del Sprint 3 — Entrenadores, 
 
 > **NOTA**: escribir estas pruebas PRIMERO y verificar que FALLAN antes de la implementación.
 
-- [ ] T081 [P] [US7] Prueba de contrato en `backend/tests/contract/dashboard.contract.test.js`: esquema de grupos de `contracts/api.md` §8, fechas invertidas 400 (US-S3-06.3), por defecto mes en curso, 403 para recepcionista/entrenador/cliente (US-S3-06.5)
-- [ ] T082 [P] [US7] Prueba de integración en `backend/tests/integration/dashboard.integration.test.js`: los indicadores coinciden con los registros existentes (SC-006), «clientes activos» sigue la vigencia real de membresías por fechas (FR-027), «por vencer» usa 7 días (Q3), «vencidas» agrupa estados no `activa` como `suspendida` y los tres contadores suman el total (FR-027), periodo vacío devuelve ceros (US-S3-06.4) y la pantalla no expone detalle individual de rutinas (Q4)
-- [ ] T083 [P] [US7] Prueba frontend en `frontend/src/pages/Dashboard.test.jsx`: indicadores por grupos, filtro de fechas y estado de ceros
+- [X] T081 [P] [US7] Prueba de contrato en `backend/tests/contract/dashboard.contract.test.js`: esquema de grupos de `contracts/api.md` §8, fechas invertidas 400 (US-S3-06.3), por defecto mes en curso, 403 para recepcionista/entrenador/cliente (US-S3-06.5)
+- [X] T082 [P] [US7] Prueba de integración en `backend/tests/integration/dashboard.integration.test.js`: los indicadores coinciden con los registros existentes (SC-006), «clientes activos» sigue la vigencia real de membresías por fechas (FR-027), «por vencer» usa 7 días (Q3), «vencidas» agrupa estados no `activa` como `suspendida` y los tres contadores suman el total (FR-027), periodo vacío devuelve ceros (US-S3-06.4) y la pantalla no expone detalle individual de rutinas (Q4)
+- [X] T083 [P] [US7] Prueba frontend en `frontend/src/pages/Dashboard.test.jsx`: indicadores por grupos, filtro de fechas y estado de ceros
 
 ### Implementación para la Historia 7
 
-- [ ] T084 [P] [US7] Crear el modelo `backend/src/models/dashboard.model.js` con las consultas agregadas de `data-model.md` §7 sobre `clientes`, `membresias`, `pagos`, `accesos`, `entrenadores`, `asignaciones_entrenador`, `rutinas`, `objetivos` y `progresos`, acotadas por periodo y usando los índices existentes
-- [ ] T085 [US7] Crear el servicio `backend/src/services/dashboard.service.js`: periodo por defecto mes en curso, rechazo de `desde > hasta` (FR-026), vigencia de membresías con `backend/src/utils/fechas.js` (FR-027) y umbral «por vencer» de 7 días (Q3)
-- [ ] T086 [US7] Crear el controlador `backend/src/controllers/dashboard.controller.js`
-- [ ] T087 [US7] Crear las rutas `backend/src/routes/dashboard.routes.js` (`GET /` → `autorizar('administrador')`) y montarlas en `backend/src/app.js` bajo `/api/dashboard`
-- [ ] T088 [P] [US7] Añadir el método `obtenerDashboard` en `frontend/src/services/api.js` con parámetros `desde`/`hasta`
-- [ ] T089 [US7] Crear la pantalla `frontend/src/pages/Dashboard.jsx` (indicadores por grupos con el esquema de `contracts/api.md` §8, filtro de fechas por defecto mes en curso, ceros sin datos ficticios, sin enlaces a rutinas/progresos individuales (Q4))
-- [ ] T090 [US7] Registrar la ruta y el menú solo para administrador en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`, sin alterar la pantalla de inicio existente (FR-029)
+- [X] T084 [P] [US7] Crear el modelo `backend/src/models/dashboard.model.js` con las consultas agregadas de `data-model.md` §7 sobre `clientes`, `membresias`, `pagos`, `accesos`, `entrenadores`, `asignaciones_entrenador`, `rutinas`, `objetivos` y `progresos`, acotadas por periodo y usando los índices existentes
+- [X] T085 [US7] Crear el servicio `backend/src/services/dashboard.service.js`: periodo por defecto mes en curso, rechazo de `desde > hasta` (FR-026), vigencia de membresías con `backend/src/utils/fechas.js` (FR-027) y umbral «por vencer» de 7 días (Q3)
+- [X] T086 [US7] Crear el controlador `backend/src/controllers/dashboard.controller.js`
+- [X] T087 [US7] Crear las rutas `backend/src/routes/dashboard.routes.js` (`GET /` → `autorizar('administrador')`) y montarlas en `backend/src/app.js` bajo `/api/dashboard`
+- [X] T088 [P] [US7] Añadir el método `obtenerDashboard` en `frontend/src/services/api.js` con parámetros `desde`/`hasta`
+- [X] T089 [US7] Crear la pantalla `frontend/src/pages/Dashboard.jsx` (indicadores por grupos con el esquema de `contracts/api.md` §8, filtro de fechas por defecto mes en curso, ceros sin datos ficticios, sin enlaces a rutinas/progresos individuales (Q4))
+- [X] T090 [US7] Registrar la ruta y el menú solo para administrador en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`, sin alterar la pantalla de inicio existente (FR-029)
 
 **Punto de verificación**: Historia 7 funcional; el administrador consolida datos reales de los Sprints 1–3.
+
+**Registro (2026-11-28)**: T081–T090 implementadas y verificadas con pruebas automáticas (backend 363/363, frontend 93/93, build correcto). Las pruebas del backend fallaron antes de implementar. Criterios aplicados donde el contrato no precisaba: `adeudosPendientes` es el importe actual con la regla de adeudos del Sprint 2; `clientesSinRutinaActiva` cuenta clientes con ficha activa; las membresías, los adeudos y los estados de entrenamiento reflejan la situación de hoy. Pendiente: recorrido manual en navegador (T109).
 
 ---
 
@@ -270,20 +274,22 @@ description: "Lista de tareas de implementación del Sprint 3 — Entrenadores, 
 
 > **NOTA**: escribir estas pruebas PRIMERO y verificar que FALLAN antes de la implementación.
 
-- [ ] T091 [P] [US8] Prueba de contrato en `backend/tests/contract/auditoria-filtros.contract.test.js`: `GET /api/auditoria` con `desde`/`hasta`/`modulo`/`actor` acota la lista (US-S3-09.2), `desde > hasta` 400, 403 para recepcionista/entrenador/cliente (US-S3-09.4), y `POST`/`PUT`/`DELETE` sobre `/api/auditoria` responden 404 (no existen operaciones de escritura, FR-031/SC-007)
-- [ ] T092 [P] [US8] Prueba de integración en `backend/tests/integration/auditoria-filtros.integration.test.js`: sin parámetros conserva el comportamiento previo del Sprint 2 (compatibilidad) y la respuesta incluye actor, acción, entidad (mapeada a `modulo` + detalle en `descripcion`, contrato §9), fecha/hora y resultado (US-S3-09.1)
-- [ ] T093 [P] [US8] Prueba frontend en `frontend/src/pages/Auditoria.test.jsx`: registros visibles, aplicar filtros, estado vacío sin resultados y **cero botones/controles de edición, creación o borrado** (SC-007)
+- [X] T091 [P] [US8] Prueba de contrato en `backend/tests/contract/auditoria-filtros.contract.test.js`: `GET /api/auditoria` con `desde`/`hasta`/`modulo`/`actor` acota la lista (US-S3-09.2), `desde > hasta` 400, 403 para recepcionista/entrenador/cliente (US-S3-09.4), y `POST`/`PUT`/`DELETE` sobre `/api/auditoria` responden 404 (no existen operaciones de escritura, FR-031/SC-007)
+- [X] T092 [P] [US8] Prueba de integración en `backend/tests/integration/auditoria-filtros.integration.test.js`: sin parámetros conserva el comportamiento previo del Sprint 2 (compatibilidad) y la respuesta incluye actor, acción, entidad (mapeada a `modulo` + detalle en `descripcion`, contrato §9), fecha/hora y resultado (US-S3-09.1)
+- [X] T093 [P] [US8] Prueba frontend en `frontend/src/pages/Auditoria.test.jsx`: registros visibles, aplicar filtros, estado vacío sin resultados y **cero botones/controles de edición, creación o borrado** (SC-007)
 
 ### Implementación para la Historia 8
 
-- [ ] T094 [US8] Ampliar `backend/src/models/auditoria.model.js` con el listado filtrado opcional por `desde`, `hasta`, `modulo` y `actor` (research R-06), conservando la consulta existente sin parámetros
-- [ ] T095 [US8] Ampliar `backend/src/controllers/auditoria.controller.js` para leer y validar los filtros de `contracts/api.md` §9 sin alterar la respuesta actual cuando no se envían
-- [ ] T096 [US8] Crear `backend/src/validators/auditoria.validators.js` (`desde`/`hasta` fechas válidas y `desde <= hasta`) y aplicarlo en `backend/src/routes/auditoria.routes.js` sin añadir ningún método de escritura
-- [ ] T097 [P] [US8] Ampliar el método de auditoría en `frontend/src/services/api.js` (`obtenerAuditoria` con filtros `desde`, `hasta`, `modulo`, `actor`)
-- [ ] T098 [US8] Crear la pantalla `frontend/src/pages/Auditoria.jsx` (tabla de solo lectura con actor/acción/entidad/fecha/resultado, filtros, estado vacío; sin controles de edición, creación ni borrado)
-- [ ] T099 [US8] Registrar la ruta y el menú solo para administrador en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`
+- [X] T094 [US8] Ampliar `backend/src/models/auditoria.model.js` con el listado filtrado opcional por `desde`, `hasta`, `modulo` y `actor` (research R-06), conservando la consulta existente sin parámetros
+- [X] T095 [US8] Ampliar `backend/src/controllers/auditoria.controller.js` para leer y validar los filtros de `contracts/api.md` §9 sin alterar la respuesta actual cuando no se envían
+- [X] T096 [US8] Crear `backend/src/validators/auditoria.validators.js` (`desde`/`hasta` fechas válidas y `desde <= hasta`) y aplicarlo en `backend/src/routes/auditoria.routes.js` sin añadir ningún método de escritura
+- [X] T097 [P] [US8] Ampliar el método de auditoría en `frontend/src/services/api.js` (`obtenerAuditoria` con filtros `desde`, `hasta`, `modulo`, `actor`)
+- [X] T098 [US8] Crear la pantalla `frontend/src/pages/Auditoria.jsx` (tabla de solo lectura con actor/acción/entidad/fecha/resultado, filtros, estado vacío; sin controles de edición, creación ni borrado)
+- [X] T099 [US8] Registrar la ruta y el menú solo para administrador en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`
 
 **Punto de verificación**: Historia 8 funcional; la auditoría es consultable con filtros y sigue siendo inmutable.
+
+**Registro (2026-11-28)**: T091–T099 implementadas y verificadas con pruebas automáticas (backend 399/399, frontend 117/117, build correcto). Las pruebas del backend fallaron antes de implementar. Se conserva `id_usuario` en la respuesta y se añade `actor`; los filtros con formato no válido ahora responden 400. La consulta no tiene paginación. Pendiente: recorrido manual en navegador (T109).
 
 ---
 
@@ -297,18 +303,20 @@ description: "Lista de tareas de implementación del Sprint 3 — Entrenadores, 
 
 > **NOTA**: escribir estas pruebas PRIMERO y verificar que FALLAN antes de la implementación.
 
-- [ ] T100 [P] [US9] Prueba de contrato en `backend/tests/contract/personal-asignado.contract.test.js`: `GET /api/entrenadores` incluye `carga` y `GET /api/asignaciones?vigentes=true` devuelve la lista por entrenador (FR-008), entrenador sin asignados con carga 0 (US-S3-07.2), 403 para cliente en ambos endpoints (US-S3-07.3)
-- [ ] T101 [P] [US9] Prueba de integración en `backend/tests/integration/personal-asignado.integration.test.js`: la carga coincide con el número de asignaciones vigentes reales (SC-006 aplicado a esta vista) y cambia al finalizar una asignación
-- [ ] T102 [P] [US9] Prueba frontend en `frontend/src/pages/PersonalAsignado.test.jsx`: entrenadores con carga, lista de asignados y carga 0
+- [X] T100 [P] [US9] Prueba de contrato en `backend/tests/contract/personal-asignado.contract.test.js`: `GET /api/entrenadores` incluye `carga` y `GET /api/asignaciones?vigentes=true` devuelve la lista por entrenador (FR-008), entrenador sin asignados con carga 0 (US-S3-07.2), 403 para cliente en ambos endpoints (US-S3-07.3)
+- [X] T101 [P] [US9] Prueba de integración en `backend/tests/integration/personal-asignado.integration.test.js`: la carga coincide con el número de asignaciones vigentes reales (SC-006 aplicado a esta vista) y cambia al finalizar una asignación
+- [X] T102 [P] [US9] Prueba frontend en `frontend/src/pages/PersonalAsignado.test.jsx`: entrenadores con carga, lista de asignados y carga 0
 
 ### Implementación para la Historia 9
 
-- [ ] T103 [US9] Ampliar `backend/src/models/entrenador.model.js` con la carga de clientes asignados vigentes por entrenador (contador sobre `asignaciones_entrenador.esta_vigente`, FR-008)
-- [ ] T104 [US9] Ampliar `backend/src/services/entrenador.service.js` para poblar la carga en el listado de `GET /api/entrenadores`
-- [ ] T105 [P] [US9] Crear la pantalla `frontend/src/pages/PersonalAsignado.jsx` (reutilizando `listarEntrenadores` y `listarAsignaciones` de `frontend/src/services/api.js`: entrenadores con su cantidad de clientes y lista de asignados, carga 0 visible, estados vacíos)
-- [ ] T106 [US9] Registrar la ruta y el menú para administrador y recepcionista en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`
+- [X] T103 [US9] Ampliar `backend/src/models/entrenador.model.js` con la carga de clientes asignados vigentes por entrenador (contador sobre `asignaciones_entrenador.esta_vigente`, FR-008)
+- [X] T104 [US9] Ampliar `backend/src/services/entrenador.service.js` para poblar la carga en el listado de `GET /api/entrenadores`
+- [X] T105 [P] [US9] Crear la pantalla `frontend/src/pages/PersonalAsignado.jsx` (reutilizando `listarEntrenadores` y `listarAsignaciones` de `frontend/src/services/api.js`: entrenadores con su cantidad de clientes y lista de asignados, carga 0 visible, estados vacíos)
+- [X] T106 [US9] Registrar la ruta y el menú para administrador y recepcionista en `frontend/src/App.jsx` y `frontend/src/components/Layout.jsx`
 
 **Punto de verificación**: Historia 9 funcional; todas las historias del sprint completas.
+
+**Registro (2026-11-28)**: T100–T106 implementadas y verificadas con pruebas automáticas (backend 373/373, frontend 105/105, build correcto). La historia 8 (auditoría) sigue pendiente, por lo que aún no están completas todas las historias. Pendiente: recorrido manual en navegador (T109).
 
 ---
 
@@ -316,14 +324,22 @@ description: "Lista de tareas de implementación del Sprint 3 — Entrenadores, 
 
 **Propósito**: verificación cruzada de calidad, seguridad y documentación (constitución V, criterios de éxito SC-001…SC-010).
 
-- [ ] T107 [P] Ejecutar las suites completas: `npm test` en `backend/` y `frontend/` al 100% con cero regresiones de los Sprints 1 y 2, y re-siembrar después con `node --env-file=.env.test validate-sprint2.mjs` (SC-008/SC-010; `quickstart.md` §4)
-- [ ] T108 [P] Verificar la integridad de la auditoría: todas las escrituras de los módulos nuevos con actor, acción, fecha/hora, entidad (contrato §9: `modulo` + detalle en `descripcion`) y resultado, sin contraseñas, JWT ni biométricos (SC-005, RN-010) y cero controles de modificación en la pantalla (SC-007) en `frontend/src/pages/Auditoria.jsx`
-- [ ] T109 Ejecutar el recorrido manual completo de `specs/003-sprint-3-entrenadores-rutinas-dashboard/quickstart.md` §6 (SC-001: flujo demostrable < 15 minutos) y las verificaciones transversales de §7
-- [ ] T110 [P] Verificar la matriz de denegaciones de `specs/003-sprint-3-entrenadores-rutinas-dashboard/contracts/api.md` §10 al 100% en el servidor (SC-002) y confirmar que no existe ningún endpoint `DELETE` nuevo ni operación de escritura sobre auditoría (FR-031/FR-036)
-- [ ] T111 [P] Confirmar que E3 queda intacta (`specs/002-sprint-2-membresias-pagos-reconocimiento-acceso/spec.md`, FR-039/RN-014) y que ningún cambio altera los Sprints 1 y 2: autenticación, usuarios, clientes, membresías, pagos, reconocimiento facial, kiosco y autorización manual (SC-010)
-- [ ] T112 [P] Comprobar responsividad y motion en las pantallas nuevas de `frontend/src/pages/`: escritorio y 768 px sin desbordamiento horizontal y `prefers-reduced-motion` respetado (SC-009)
-- [ ] T113 [P] Ampliar `backend/tests/unit/validadores.test.js` con las reglas de los validadores nuevos (rangos de rutinas, «al menos valor o avance», fechas de periodo y filtros de auditoría)
+- [X] T107 [P] Ejecutar las suites completas: `npm test` en `backend/` y `frontend/` al 100% con cero regresiones de los Sprints 1 y 2, y re-siembrar después con `node --env-file=.env.test validate-sprint2.mjs` (SC-008/SC-010; `quickstart.md` §4)
+- [X] T108 [P] Verificar la integridad de la auditoría: todas las escrituras de los módulos nuevos con actor, acción, fecha/hora, entidad (contrato §9: `modulo` + detalle en `descripcion`) y resultado, sin contraseñas, JWT ni biométricos (SC-005, RN-010) y cero controles de modificación en la pantalla (SC-007) en `frontend/src/pages/Auditoria.jsx`
+- [X] T109 Ejecutar el recorrido manual completo de `specs/003-sprint-3-entrenadores-rutinas-dashboard/quickstart.md` §6 (SC-001: flujo demostrable < 15 minutos) y las verificaciones transversales de §7
+- [X] T110 [P] Verificar la matriz de denegaciones de `specs/003-sprint-3-entrenadores-rutinas-dashboard/contracts/api.md` §10 al 100% en el servidor (SC-002) y confirmar que no existe ningún endpoint `DELETE` nuevo ni operación de escritura sobre auditoría (FR-031/FR-036)
+- [X] T111 [P] Confirmar que E3 queda intacta (`specs/002-sprint-2-membresias-pagos-reconocimiento-acceso/spec.md`, FR-039/RN-014) y que ningún cambio altera los Sprints 1 y 2: autenticación, usuarios, clientes, membresías, pagos, reconocimiento facial, kiosco y autorización manual (SC-010)
+- [X] T112 [P] Comprobar responsividad y motion en las pantallas nuevas de `frontend/src/pages/`: escritorio y 768 px sin desbordamiento horizontal y `prefers-reduced-motion` respetado (SC-009)
+- [X] T113 [P] Ampliar `backend/tests/unit/validadores.test.js` con las reglas de los validadores nuevos (rangos de rutinas, «al menos valor o avance», fechas de periodo y filtros de auditoría)
 - [ ] T114 Alinear la documentación con lo implementado (`spec.md`, `plan.md`, `contracts/api.md`, `quickstart.md`, `data-model.md`) y re-validar `checklists/requirements.md` (constitución V: documentación alineada con el comportamiento implementado)
+
+**Registro de cierre (2026-11-28)**:
+
+- T107, T108, T110, T111 y T113 verificadas con la rama de cierre: backend 535/535, frontend 171/171 (con O-3 integrado), build correcto y resiembra con `validate-sprint2.mjs` 58/58. En T111, las pruebas anteriores no se modificaron (solo se agregaron casos) y los archivos de accesos (E3) no cambiaron.
+- T112 comprobada a 768 px con movimiento reducido en las pantallas del sprint, sin recortes ni animaciones continuas.
+- T109 ejecutada en navegador sin ventana: 56 de 57 comprobaciones. **Queda abierta** por un defecto en el paso 12: una rutina que conserva un ejercicio desactivado no puede editarse (la pantalla deja la lista vacía y no envía; la API responde 400). Está relacionado con RN-008 y FR-015.
+- T114 pendiente: la documentación se alineará cuando se resuelva el defecto anterior.
+- (2026-11-29) T109 cerrada: se corrigió la edición de rutinas con ejercicios desactivados (se conservan los que la rutina ya tiene; no se agregan ni se repiten). Backend 541/541, frontend 174/174, build correcto y recorrido en navegador sin ventana 57/57. FR-015 (historial de versiones) sigue pendiente.
 
 ---
 

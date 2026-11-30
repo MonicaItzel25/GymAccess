@@ -24,6 +24,11 @@ import Asignaciones from './pages/Asignaciones';
 import Ejercicios from './pages/Ejercicios';
 import Rutinas from './pages/Rutinas';
 import ObjetivosProgreso from './pages/ObjetivosProgreso';
+import MiRutina from './pages/MiRutina';
+import MiProgreso from './pages/MiProgreso';
+import Dashboard from './pages/Dashboard';
+import PersonalAsignado from './pages/PersonalAsignado';
+import Auditoria from './pages/Auditoria';
 
 /** Envuelve las rutas que requieren sesión iniciada. */
 function RutaProtegida() {
@@ -188,6 +193,50 @@ export default function App() {
           element={
             <RutaRol roles={['cliente']}>
               <MisAccesos />
+            </RutaRol>
+          }
+        />
+        {/* Dashboard administrativo (Sprint 3, US-S3-06): solo administrador. */}
+        <Route
+          path="/dashboard"
+          element={
+            <RutaRol roles={['administrador']}>
+              <Dashboard />
+            </RutaRol>
+          }
+        />
+        {/* Auditoría de solo lectura (Sprint 3, US-S3-09): solo administrador. */}
+        <Route
+          path="/auditoria"
+          element={
+            <RutaRol roles={['administrador']}>
+              <Auditoria />
+            </RutaRol>
+          }
+        />
+        {/* Personal asignado (Sprint 3, US-S3-07). */}
+        <Route
+          path="/personal-asignado"
+          element={
+            <RutaRol roles={['administrador', 'recepcionista']}>
+              <PersonalAsignado />
+            </RutaRol>
+          }
+        />
+        {/* Rutina y progreso propios (Sprint 3, US-S3-05): solo cliente. */}
+        <Route
+          path="/mi-rutina"
+          element={
+            <RutaRol roles={['cliente']}>
+              <MiRutina />
+            </RutaRol>
+          }
+        />
+        <Route
+          path="/mi-progreso"
+          element={
+            <RutaRol roles={['cliente']}>
+              <MiProgreso />
             </RutaRol>
           }
         />

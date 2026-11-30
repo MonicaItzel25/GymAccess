@@ -15,9 +15,12 @@ import { useAuth } from '../context/AuthContext';
 // Opciones de menú por rol (solo interfaz; el backend valida igualmente).
 const OPCIONES = [
   { ruta: '/', texto: 'Inicio', roles: ['administrador', 'recepcionista', 'entrenador', 'cliente'] },
+  { ruta: '/dashboard', texto: 'Dashboard', roles: ['administrador'] },
   { ruta: '/usuarios', texto: 'Usuarios', roles: ['administrador'] },
+  { ruta: '/auditoria', texto: 'Auditoría', roles: ['administrador'] },
   { ruta: '/entrenadores', texto: 'Entrenadores', roles: ['administrador'] },
   { ruta: '/asignaciones', texto: 'Asignaciones', roles: ['administrador', 'recepcionista'] },
+  { ruta: '/personal-asignado', texto: 'Personal asignado', roles: ['administrador', 'recepcionista'] },
   { ruta: '/ejercicios', texto: 'Ejercicios', roles: ['administrador', 'entrenador'] },
   { ruta: '/rutinas', texto: 'Mis rutinas', roles: ['entrenador'] },
   { ruta: '/objetivos-progreso', texto: 'Objetivos y progreso', roles: ['entrenador'] },
@@ -25,6 +28,8 @@ const OPCIONES = [
   { ruta: '/membresias', texto: 'Membresías', roles: ['administrador', 'recepcionista', 'entrenador'] },
   { ruta: '/tipos-membresia', texto: 'Tipos de membresía', roles: ['administrador'] },
   { ruta: '/pagos', texto: 'Pagos', roles: ['administrador', 'recepcionista'] },
+  { ruta: '/mi-rutina', texto: 'Mi rutina', roles: ['cliente'] },
+  { ruta: '/mi-progreso', texto: 'Mi progreso', roles: ['cliente'] },
   { ruta: '/mis-pagos', texto: 'Mis pagos', roles: ['cliente'] },
   { ruta: '/accesos', texto: 'Accesos', roles: ['administrador', 'recepcionista', 'entrenador'] },
   { ruta: '/mis-accesos', texto: 'Mis accesos', roles: ['cliente'] },

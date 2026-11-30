@@ -81,6 +81,9 @@ export default function Rutinas() {
       setFilas(
         detalle.ejercicios.map((ej) => ({
           id_ejercicio: String(ej.id_ejercicio),
+          // Ejercicio que la rutina ya tenía: sigue disponible en su fila
+          // aunque se haya desactivado (RN-008).
+          conservado: { id: ej.id_ejercicio, nombre: ej.nombre },
           series: ej.series,
           repeticiones: ej.repeticiones,
           peso_recomendado: ej.peso_recomendado ?? '',
@@ -205,6 +208,13 @@ export default function Rutinas() {
                       {ejercicio.nombre}
                     </option>
                   ))}
+                  {fila.conservado &&
+                    ejercicios.length > 0 &&
+                    !ejercicios.some((e) => e.id_ejercicio === fila.conservado.id) && (
+                      <option value={fila.conservado.id}>
+                        {`${fila.conservado.nombre} (desactivado, se conserva)`}
+                      </option>
+                    )}
                 </select>
               </div>
               <div className="campo">
