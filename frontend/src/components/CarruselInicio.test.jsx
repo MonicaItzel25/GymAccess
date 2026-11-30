@@ -22,15 +22,11 @@ describe('Carrusel de inicio', () => {
     expect(seen).toEqual([...SLIDES.map((s) => s.title), SLIDES[0].title]);
   });
 
-  it('test_se_puede_pausar_y_reanudar', () => {
+  it('test_no_muestra_un_boton_de_pausa', () => {
     render(<CarruselInicio />);
-    fireEvent.click(screen.getByRole('button', { name: 'Pausar' }));
-    advance();
-    expect(activeTitle()).toBe(SLIDES[0].title);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Reanudar' }));
-    advance();
-    expect(activeTitle()).toBe(SLIDES[1].title);
+    expect(screen.queryByRole('button', { name: /pausar|reanudar/i })).toBeNull();
+    expect(screen.getAllByRole('button')).toHaveLength(SLIDES.length);
   });
 
   it('test_se_detiene_con_el_puntero_encima', () => {
@@ -54,6 +50,5 @@ describe('Carrusel de inicio', () => {
     advance();
 
     expect(activeTitle()).toBe(SLIDES[0].title);
-    expect(screen.getByRole('button', { name: 'Reanudar' })).toBeTruthy();
   });
 });

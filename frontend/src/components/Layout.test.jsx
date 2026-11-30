@@ -195,3 +195,36 @@ describe('Menú móvil abierto: accesibilidad', () => {
     expect(consulta.removeEventListener).toHaveBeenCalled();
   });
 });
+
+describe('Menú lateral plegable en escritorio', () => {
+  afterEach(() => { localStorage.clear(); });
+
+  const shell = () => document.querySelector('.app');
+
+  it('test_los_tres_puntos_ocultan_y_vuelven_a_mostrar_el_menu', () => {
+    pintar();
+    expect(shell().classList.contains('menu-oculto')).toBe(false);
+
+    const ocultar = screen.getByRole('button', { name: 'Ocultar menú lateral' });
+    expect(ocultar.textContent).toBe('⋮');
+    expect(ocultar.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(ocultar);
+
+    expect(shell().classList.contains('menu-oculto')).toBe(true);
+    const mostrar = screen.getByRole('button', { name: 'Mostrar menú lateral' });
+    expect(mostrar.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(mostrar);
+
+    expect(shell().classList.contains('menu-oculto')).toBe(false);
+  });
+
+  it('test_recuerda_la_eleccion_al_volver_a_entrar', () => {
+    const primera = pintar();
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar menú lateral' }));
+    primera.unmount();
+
+    pintar();
+
+    expect(shell().classList.contains('menu-oculto')).toBe(true);
+  });
+});

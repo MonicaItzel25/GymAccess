@@ -952,14 +952,6 @@ label.opcion input {
   background: #f05a24;
 }
 
-.pagina-login .carrusel-controles .pausa {
-  margin-left: auto;
-  padding: 0.25rem 0.8rem;
-  background: transparent;
-  border: 1px solid #3e4c59;
-  color: #cbd2d9;
-  font-size: 0.8rem;
-}
 
 @keyframes acercar {
   from { transform: scale(1); }
@@ -1069,4 +1061,76 @@ label.opcion input {
 .pagina-login .carrusel-controles button {
   margin-top: 0;
   margin-bottom: 0;
+}
+
+/* --- Menú lateral plegable (tres puntos) --- */
+.barra-escritorio {
+  display: none;
+}
+
+.app .plegar-menu,
+.app .alternar-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  background: #171a23;
+  border: 1px solid #2b3140;
+  border-radius: 10px;
+  color: #f5f7fa;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.app .plegar-menu:hover,
+.app .alternar-menu:hover {
+  background: #f05a24;
+  border-color: #f05a24;
+}
+
+@media (min-width: 769px) {
+  .barra-escritorio {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    padding: 0.75rem 1rem 0;
+    pointer-events: none;
+  }
+
+  .barra-escritorio .plegar-menu {
+    pointer-events: auto;
+  }
+
+  .app .menu-lateral {
+    transition: margin-left 0.25s ease, visibility 0s;
+  }
+
+  /* Oculto: sale de la pantalla, deja de recibir el foco y el contenido ocupa
+     el espacio libre. */
+  .app.menu-oculto .menu-lateral {
+    margin-left: -250px;
+    visibility: hidden;
+    transition: margin-left 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .app .contenido {
+    transition: max-width 0.25s ease;
+  }
+
+  .app.menu-oculto .contenido {
+    max-width: 1400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .menu-lateral,
+  .app.menu-oculto .menu-lateral,
+  .app .contenido {
+    transition: none;
+  }
 }
