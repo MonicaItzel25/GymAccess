@@ -1296,3 +1296,208 @@ label.opcion input {
     transition: none;
   }
 }
+
+/* --- Aviso de privacidad como documento --- */
+.pagina-aviso {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 1rem 0;
+  background:
+    radial-gradient(620px circle at 85% 5%, rgba(240, 90, 36, 0.22), transparent 62%),
+    radial-gradient(560px circle at 5% 90%, rgba(240, 90, 36, 0.16), transparent 62%),
+    #0a0b0e;
+}
+
+.pagina-aviso .tarjeta {
+  width: 100%;
+  max-width: 50rem;
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.pagina-aviso .pie-pagina {
+  margin: auto -1rem 0;
+}
+
+.aviso-encabezado {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.aviso-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f05a24;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.aviso-marca img {
+  width: 44px;
+  height: 44px;
+}
+
+.aviso-encabezado h1 {
+  margin: 1rem 0 0.75rem;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.aviso-version {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #b6bec9;
+  font-size: 0.8rem;
+}
+
+.aviso-nota {
+  margin: 1.25rem 0 0;
+  padding: 0.8rem 1rem;
+  background: rgba(240, 90, 36, 0.12);
+  border-left: 3px solid #f05a24;
+  border-radius: 8px;
+}
+
+.aviso-indice {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+
+.aviso-indice p {
+  margin: 0 0 0.5rem;
+  color: #9aa5b1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aviso-indice ol {
+  columns: 2 14rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.aviso-indice a {
+  text-decoration: none;
+}
+
+.aviso-indice a:hover {
+  text-decoration: underline;
+}
+
+.aviso-seccion {
+  padding: 1.25rem 0 0.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.aviso-seccion + .aviso-seccion {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pagina-aviso .aviso-seccion h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.aviso-seccion h2 span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f05a24, rgba(240, 90, 36, 0.55));
+  font-size: 0.9rem;
+}
+
+.aviso-seccion p,
+.aviso-seccion ul {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+  color: #cbd2d9;
+}
+
+.aviso-seccion li {
+  margin-bottom: 0.35rem;
+}
+
+.aviso-seccion li::marker {
+  color: #f05a24;
+}
+
+.aviso-seccion strong {
+  color: #f5f7fa;
+}
+
+.aviso-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.aviso-acciones button {
+  margin: 0;
+  border-radius: 10px;
+}
+
+@media print {
+  .pagina-aviso {
+    padding: 0;
+    background: #fff;
+    color: #111;
+  }
+
+  .pagina-aviso .tarjeta {
+    max-width: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .aviso-encabezado h1,
+  .pagina-aviso .aviso-seccion h2,
+  .aviso-seccion p,
+  .aviso-seccion ul,
+  .aviso-seccion strong,
+  .aviso-version {
+    color: #111;
+  }
+
+  .aviso-seccion {
+    break-inside: avoid;
+  }
+
+  .aviso-acciones,
+  .aviso-indice,
+  .pagina-aviso .pie-pagina {
+    display: none;
+  }
+}
