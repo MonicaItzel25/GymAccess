@@ -30,6 +30,7 @@ import Dashboard from './pages/Dashboard';
 import PersonalAsignado from './pages/PersonalAsignado';
 import Auditoria from './pages/Auditoria';
 import AvisoPrivacidad from './pages/AvisoPrivacidad';
+import Notificaciones from './pages/Notificaciones';
 import AceptacionAviso from './components/AceptacionAviso';
 
 /** Envuelve las rutas que requieren sesión iniciada. */
@@ -74,6 +75,15 @@ export default function App() {
           element={
             <RutaRol roles={['administrador']}>
               <Usuarios />
+            </RutaRol>
+          }
+        />
+        {/* Notificaciones (Sprint 4, US-S4-03 y US-S4-04). */}
+        <Route
+          path="/notificaciones"
+          element={
+            <RutaRol roles={['administrador', 'recepcionista']}>
+              <Notificaciones />
             </RutaRol>
           }
         />

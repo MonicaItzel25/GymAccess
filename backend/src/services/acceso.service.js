@@ -14,8 +14,19 @@ import * as auditoria from './auditoria.service.js';
 import { MOTIVOS_RECHAZO } from '../utils/catalogos.js';
 import { hoy } from '../utils/fechas.js';
 import { ErrorServicio } from '../utils/errorServicio.js';
+import { createAccessAlert } from './notificacion.service.js';
 
 /** Devuelve la hora actual en formato 'HH:MM:SS'. */
+/** La alerta nunca altera el resultado del acceso; si falla, la revisión
+ *  periódica la recupera. */
+async function alertar(idAcceso, motivo) {
+  try {
+    await createAccessAlert(idAcceso, motivo);
+  } catch (error) {
+    console.error(`${new Date().toISOString()} | ALERTA | acceso #${idAcceso} | ${error.message}`);
+  }
+}
+
 function horaAhora() {
   return new Date().toTimeString().slice(0, 8);
 }
@@ -60,13 +71,14 @@ export async function intentarAcceso(descriptor) {
   }
 
   // 3. Registrar SIEMPRE el intento en `accesos` (FR-034).
-  await accesoModelo.registrar({
+  const idIntento = await accesoModelo.registrar({
     idCliente: cliente ? cliente.id_cliente : null,
     fecha: hoy(),
     hora: horaAhora(),
     resultado: decision.resultado,
     motivoRechazo: decision.motivo,
   });
+  if (decision.resultado === 'rechazado') await alertar(idIntento, decision.motivo);
 
   // 4. Auditoría del intento (FR-037); id_usuario nulo: acción del sistema.
   await auditoria.registrarAccion({
@@ -117,6 +129,7 @@ export async function autorizarAccesoManual({ idCliente, resultado, motivo = nul
     idUsuario,
     origen: 'manual',
   });
+  if (resultado === 'rechazado') await alertar(idAcceso, motivoFinal);
 
   // 4. Auditoría con actor; un fallo aquí no interrumpe (FR-040).
   try {

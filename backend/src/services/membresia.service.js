@@ -9,6 +9,7 @@ import * as tipoModelo from '../models/tipoMembresia.model.js';
 import * as clienteModelo from '../models/cliente.model.js';
 import * as auditoria from './auditoria.service.js';
 import { ErrorServicio } from '../utils/errorServicio.js';
+import { descartarDeMembresia } from '../models/notificacion.model.js';
 
 /** Suma los días de la duración a una fecha ISO y devuelve 'YYYY-MM-DD'. */
 function sumarDias(fechaIso, dias) {
@@ -75,6 +76,7 @@ export async function asignarMembresia({ idCliente, idTipoMembresia, fechaInicio
     const vigente = await modelo.bloquearVigente(idCliente, conexion);
     if (vigente) {
       await modelo.cerrarVigente(vigente.id_membresia, conexion);
+      await descartarDeMembresia(vigente.id_membresia, conexion);
     }
     const id = await modelo.crear(
       {
@@ -126,6 +128,7 @@ export async function renovarMembresia(id, { fechaInicio = null, idTipoMembresia
   try {
     // Cierra la membresía que se está renovando.
     await modelo.cambiarEstadoEnConexion(id, 'vencida', conexion);
+    await descartarDeMembresia(id, conexion);
     const idNueva = await modelo.crear(
       {
         idCliente: actual.id_cliente,
