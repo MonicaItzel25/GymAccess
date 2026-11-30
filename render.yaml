@@ -1,0 +1,44 @@
+# Despliegue en Render (un solo servicio web: el backend entrega también el
+# frontend compilado). La base de datos está en TiDB Cloud.
+# Guía: docs/despliegue-render-tidb.md
+services:
+  - type: web
+    name: gymaccess
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: >-
+      npm ci --prefix frontend --include=dev &&
+      npm run build --prefix frontend &&
+      npm ci --prefix backend --omit=dev
+    startCommand: node backend/src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.20.0
+      - key: TZ
+        value: America/Mexico_City
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: DB_SSL
+        value: "true"
+      - key: DB_TIME_ZONE
+        value: "-06:00"
+      - key: DB_NAME
+        value: gym_db
+      - key: DB_PORT
+        value: "4000"
+      # Se escriben en el panel de Render; nunca en el repositorio.
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRACION_HORAS
+        value: "8"
+      - key: FACE_MATCH_THRESHOLD
+        value: "0.5"

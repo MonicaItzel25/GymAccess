@@ -1,10 +1,11 @@
 // config/db.js
-// Pool de conexión a MySQL local. Todas las credenciales llegan mediante
-// variables de entorno; nunca se escriben en el código (constitución V).
+// Pool de conexión a MySQL (local o en la nube). Todas las credenciales llegan
+// mediante variables de entorno; nunca se escriben en el código (constitución V).
 // ES Modules: import/export.
 
 import 'dotenv/config';
 import mysql from 'mysql2/promise';
+import { buildSslOptions, resolveTimeZone } from './runtime.js';
 
 let pool = null;
 
@@ -24,7 +25,16 @@ export function obtenerPool() {
       waitForConnections: true,
       connectionLimit: 10,
       charset: 'utf8mb4',
+      ssl: buildSslOptions(process.env),
     });
+    // En la nube la base trabaja en UTC; las fechas de vigencia (CURDATE)
+    // deben calcularse en la zona del gimnasio.
+    const timeZone = resolveTimeZone(process.env);
+    if (timeZone) {
+      pool.pool.on('connection', (connection) => {
+        connection.query('SET time_zone = ?', [timeZone]);
+      });
+    }
   }
   return pool;
 }

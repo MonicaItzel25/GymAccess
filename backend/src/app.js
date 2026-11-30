@@ -3,6 +3,7 @@
 // historia de usuario en su fase correspondiente.
 // ES Modules.
 
+import path from 'node:path';
 import express from 'express';
 import { errorHandler } from './middlewares/errorHandler.js';
 import authRoutes from './routes/auth.routes.js';
@@ -25,10 +26,19 @@ import progresoRoutes from './routes/progreso.routes.js';
 import miEntrenamientoRoutes from './routes/miEntrenamiento.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
 
-export function crearApp() {
+/**
+ * @param {{ frontendDir?: string | null }} [opciones] Carpeta del frontend
+ *   compilado; solo en producción el backend entrega también la aplicación.
+ */
+export function crearApp({ frontendDir = null } = {}) {
   const app = express();
 
   app.use(express.json());
+
+  // Estado del servicio para el proveedor de alojamiento: sin sesión ni base.
+  app.get('/api/health', (req, res) => {
+    res.json({ ok: true, data: { status: 'up' } });
+  });
 
   // Rutas montadas por fase:
   //   Fase 3 (US1): /api/auth        → auth.routes.js
@@ -69,6 +79,17 @@ export function crearApp() {
   app.use('/api/mi-entrenamiento', miEntrenamientoRoutes);
   // Dashboard administrativo (Sprint 3, US-S3-06).
   app.use('/api/dashboard', dashboardRoutes);
+
+  if (frontendDir) {
+    app.use(express.static(frontendDir));
+    // Las rutas de la aplicación (sin extensión y fuera de /api) las resuelve
+    // el enrutador del navegador a partir de index.html.
+    app.get('*', (req, res, next) => {
+      const esApi = req.path === '/api' || req.path.startsWith('/api/');
+      if (esApi || path.extname(req.path) || !req.accepts('html')) return next();
+      return res.sendFile(path.join(frontendDir, 'index.html'));
+    });
+  }
 
   // Respuesta para rutas desconocidas (antes del manejador de errores).
   app.use((req, res) => {
