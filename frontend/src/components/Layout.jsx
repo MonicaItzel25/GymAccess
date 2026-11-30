@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PiePagina from './PiePagina';
 
 // Opciones de menú por rol (solo interfaz; el backend valida igualmente).
 const OPCIONES = [
@@ -185,6 +186,8 @@ export default function Layout() {
         <main className="contenido">
           <Outlet />
         </main>
+
+        <PiePagina />
       </div>
     </div>
   );

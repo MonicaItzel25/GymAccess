@@ -9,6 +9,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PiePagina from '../components/PiePagina';
 
 export default function Login() {
   const { iniciarSesion } = useAuth();
@@ -107,6 +108,8 @@ export default function Login() {
           </a>
         </form>
       </div>
+
+      <PiePagina />
     </div>
   );
 }
