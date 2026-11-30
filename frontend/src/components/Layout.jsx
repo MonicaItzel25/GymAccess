@@ -14,33 +14,70 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import PiePagina from './PiePagina';
+import MenuIcon from './MenuIcon';
 
-// Opciones de menú por rol (solo interfaz; el backend valida igualmente).
-const OPCIONES = [
-  { ruta: '/', texto: 'Inicio', roles: ['administrador', 'recepcionista', 'entrenador', 'cliente'] },
-  { ruta: '/dashboard', texto: 'Dashboard', roles: ['administrador'] },
-  { ruta: '/notificaciones', texto: 'Notificaciones', roles: ['administrador', 'recepcionista'] },
-  { ruta: '/usuarios', texto: 'Usuarios', roles: ['administrador'] },
-  { ruta: '/auditoria', texto: 'Auditoría', roles: ['administrador'] },
-  { ruta: '/entrenadores', texto: 'Entrenadores', roles: ['administrador'] },
-  { ruta: '/asignaciones', texto: 'Asignaciones', roles: ['administrador', 'recepcionista'] },
-  { ruta: '/personal-asignado', texto: 'Personal asignado', roles: ['administrador', 'recepcionista'] },
-  { ruta: '/ejercicios', texto: 'Ejercicios', roles: ['administrador', 'entrenador'] },
-  { ruta: '/rutinas', texto: 'Mis rutinas', roles: ['entrenador'] },
-  { ruta: '/objetivos-progreso', texto: 'Objetivos y progreso', roles: ['entrenador'] },
-  { ruta: '/clientes', texto: 'Clientes', roles: ['administrador', 'recepcionista', 'entrenador'] },
-  { ruta: '/membresias', texto: 'Membresías', roles: ['administrador', 'recepcionista', 'entrenador'] },
-  { ruta: '/tipos-membresia', texto: 'Tipos de membresía', roles: ['administrador'] },
-  { ruta: '/pagos', texto: 'Pagos', roles: ['administrador', 'recepcionista'] },
-  { ruta: '/mi-rutina', texto: 'Mi rutina', roles: ['cliente'] },
-  { ruta: '/mi-progreso', texto: 'Mi progreso', roles: ['cliente'] },
-  { ruta: '/mis-pagos', texto: 'Mis pagos', roles: ['cliente'] },
-  { ruta: '/accesos', texto: 'Accesos', roles: ['administrador', 'recepcionista', 'entrenador'] },
-  { ruta: '/mis-accesos', texto: 'Mis accesos', roles: ['cliente'] },
-  { ruta: '/registrar-rostro', texto: 'Registrar rostro', roles: ['administrador', 'recepcionista'] },
-  { ruta: '/punto-acceso', texto: 'Punto de acceso', roles: ['administrador', 'recepcionista'] },
-  { ruta: '/autorizar-ingreso', texto: 'Autorizar ingreso', roles: ['administrador', 'recepcionista'] },
-  { ruta: '/perfil', texto: 'Mi perfil', roles: ['cliente'] },
+// Secciones del menú y roles de cada opción (solo interfaz; el backend valida
+// igualmente).
+const SECCIONES = [
+  {
+    titulo: null,
+    opciones: [
+      { ruta: '/', texto: 'Inicio', icono: 'home', roles: ['administrador', 'recepcionista', 'entrenador', 'cliente'] },
+    ],
+  },
+  {
+    titulo: 'Personas',
+    opciones: [
+      { ruta: '/clientes', texto: 'Clientes', icono: 'users', roles: ['administrador', 'recepcionista', 'entrenador'] },
+      { ruta: '/usuarios', texto: 'Usuarios', icono: 'user', roles: ['administrador'] },
+      { ruta: '/entrenadores', texto: 'Entrenadores', icono: 'dumbbell', roles: ['administrador'] },
+      { ruta: '/asignaciones', texto: 'Asignaciones', icono: 'link', roles: ['administrador', 'recepcionista'] },
+      { ruta: '/personal-asignado', texto: 'Personal asignado', icono: 'idCard', roles: ['administrador', 'recepcionista'] },
+    ],
+  },
+  {
+    titulo: 'Membresías y pagos',
+    opciones: [
+      { ruta: '/tipos-membresia', texto: 'Tipos de membresía', icono: 'tag', roles: ['administrador'] },
+      { ruta: '/membresias', texto: 'Membresías', icono: 'card', roles: ['administrador', 'recepcionista', 'entrenador'] },
+      { ruta: '/pagos', texto: 'Pagos', icono: 'cash', roles: ['administrador', 'recepcionista'] },
+    ],
+  },
+  {
+    titulo: 'Control de acceso',
+    opciones: [
+      { ruta: '/punto-acceso', texto: 'Punto de acceso', icono: 'scan', roles: ['administrador', 'recepcionista'] },
+      { ruta: '/accesos', texto: 'Accesos', icono: 'list', roles: ['administrador', 'recepcionista', 'entrenador'] },
+      { ruta: '/autorizar-ingreso', texto: 'Autorizar ingreso', icono: 'door', roles: ['administrador', 'recepcionista'] },
+      { ruta: '/registrar-rostro', texto: 'Registrar rostro', icono: 'camera', roles: ['administrador', 'recepcionista'] },
+    ],
+  },
+  {
+    titulo: 'Entrenamiento',
+    opciones: [
+      { ruta: '/ejercicios', texto: 'Ejercicios', icono: 'dumbbell', roles: ['administrador', 'entrenador'] },
+      { ruta: '/rutinas', texto: 'Mis rutinas', icono: 'clipboard', roles: ['entrenador'] },
+      { ruta: '/objetivos-progreso', texto: 'Objetivos y progreso', icono: 'target', roles: ['entrenador'] },
+    ],
+  },
+  {
+    titulo: 'Análisis y control',
+    opciones: [
+      { ruta: '/dashboard', texto: 'Dashboard', icono: 'chart', roles: ['administrador'] },
+      { ruta: '/notificaciones', texto: 'Notificaciones', icono: 'bell', roles: ['administrador', 'recepcionista'] },
+      { ruta: '/auditoria', texto: 'Auditoría', icono: 'shield', roles: ['administrador'] },
+    ],
+  },
+  {
+    titulo: 'Mi cuenta',
+    opciones: [
+      { ruta: '/mi-rutina', texto: 'Mi rutina', icono: 'clipboard', roles: ['cliente'] },
+      { ruta: '/mi-progreso', texto: 'Mi progreso', icono: 'trend', roles: ['cliente'] },
+      { ruta: '/mis-pagos', texto: 'Mis pagos', icono: 'cash', roles: ['cliente'] },
+      { ruta: '/mis-accesos', texto: 'Mis accesos', icono: 'list', roles: ['cliente'] },
+      { ruta: '/perfil', texto: 'Mi perfil', icono: 'userCheck', roles: ['cliente'] },
+    ],
+  },
 ];
 
 // Mismo punto de corte que la hoja de estilos para el panel colapsable.
@@ -78,7 +115,10 @@ export default function Layout() {
   const refBoton = useRef(null);
   const refContenido = useRef(null);
 
-  const opciones = OPCIONES.filter((o) => o.roles.includes(usuario?.rol));
+  // Una sección sin opciones para el rol no se muestra.
+  const secciones = SECCIONES
+    .map((s) => ({ ...s, opciones: s.opciones.filter((o) => o.roles.includes(usuario?.rol)) }))
+    .filter((s) => s.opciones.length > 0);
 
   // Gestión del foco mientras el panel está abierto.
   useEffect(() => {
@@ -172,16 +212,28 @@ export default function Layout() {
         </div>
 
         <nav aria-label="Navegación principal">
-          {opciones.map((o) => (
-            <NavLink
-              key={o.ruta}
-              to={o.ruta}
-              end={o.ruta === '/'}
-              className={({ isActive }) => (isActive ? 'activo' : undefined)}
-              onClick={cerrarMenu}
+          {secciones.map((seccion) => (
+            <div
+              key={seccion.titulo ?? 'principal'}
+              className="menu-seccion"
+              {...(seccion.titulo ? { role: 'group', 'aria-label': seccion.titulo } : {})}
             >
-              {o.texto}
-            </NavLink>
+              {seccion.titulo && (
+                <p className="menu-titulo" aria-hidden="true">{seccion.titulo}</p>
+              )}
+              {seccion.opciones.map((o) => (
+                <NavLink
+                  key={o.ruta}
+                  to={o.ruta}
+                  end={o.ruta === '/'}
+                  className={({ isActive }) => (isActive ? 'activo' : undefined)}
+                  onClick={cerrarMenu}
+                >
+                  <MenuIcon name={o.icono} />
+                  {o.texto}
+                </NavLink>
+              ))}
+            </div>
           ))}
         </nav>
 

@@ -196,6 +196,39 @@ describe('Menú móvil abierto: accesibilidad', () => {
   });
 });
 
+describe('Menú lateral por secciones', () => {
+  const entrar = (rol) => {
+    estado.usuario = { id_usuario: 1, nombre: 'Ana', rol };
+    return pintar();
+  };
+  const titulos = () => [...document.querySelectorAll('.menu-titulo')].map((t) => t.textContent);
+
+  it.each([
+    ['administrador', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Entrenamiento', 'Análisis y control']],
+    ['recepcionista', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Análisis y control']],
+    ['entrenador', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Entrenamiento']],
+    ['cliente', ['Mi cuenta']],
+  ])('test_agrupa_las_opciones_del_rol_%s', (rol, esperados) => {
+    entrar(rol);
+
+    expect(titulos()).toEqual(esperados);
+  });
+
+  it('test_cada_opcion_queda_en_su_seccion_con_un_icono_decorativo', () => {
+    entrar('administrador');
+
+    const grupo = screen.getByRole('group', { name: 'Control de acceso' });
+    expect([...grupo.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
+      'Punto de acceso', 'Accesos', 'Autorizar ingreso', 'Registrar rostro',
+    ]);
+    for (const enlace of document.querySelectorAll('.menu-lateral nav a')) {
+      const icono = enlace.querySelector('svg');
+      expect(icono.getAttribute('aria-hidden')).toBe('true');
+      expect(icono.querySelector('path').getAttribute('d')).toBeTruthy();
+    }
+  });
+});
+
 describe('Menú lateral plegable en escritorio', () => {
   afterEach(() => { localStorage.clear(); });
 

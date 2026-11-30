@@ -1501,3 +1501,52 @@ label.opcion input {
     display: none;
   }
 }
+
+/* --- Menú lateral por secciones --- */
+.menu-seccion {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 0.15rem;
+}
+
+.menu-seccion + .menu-seccion {
+  margin-top: 0.9rem;
+}
+
+.menu-titulo {
+  margin: 0 0 0.3rem;
+  padding: 0 0.75rem;
+  color: #8b93a1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.app .menu-lateral nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.menu-icono {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  opacity: 0.85;
+}
+
+.app .menu-lateral nav a.activo .menu-icono {
+  opacity: 1;
+}
+
+/* En pantallas bajas solo se desplazan las opciones; la sesión queda visible. */
+.app .menu-lateral nav {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
