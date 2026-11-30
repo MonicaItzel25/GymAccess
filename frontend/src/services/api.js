@@ -315,6 +315,16 @@ export const api = {
     const sufijo = consulta.toString() ? `?${consulta.toString()}` : '';
     return solicitud(`/auditoria${sufijo}`);
   },
+  // --- Notificaciones (Sprint 4, US-S4-03 y US-S4-04) ---
+  listarNotificaciones: (filtros = {}) => {
+    const consulta = new URLSearchParams();
+    if (filtros.tipo) consulta.set('tipo', filtros.tipo);
+    if (filtros.estado) consulta.set('estado', filtros.estado);
+    const sufijo = consulta.toString() ? `?${consulta.toString()}` : '';
+    return solicitud(`/notificaciones${sufijo}`);
+  },
+  atenderNotificacion: (id) =>
+    solicitud(`/notificaciones/${id}/atencion`, { method: 'PATCH' }),
   // --- Dashboard administrativo (Sprint 3, US-S3-06) ---
   obtenerDashboard: ({ desde, hasta } = {}) => {
     const consulta = new URLSearchParams();

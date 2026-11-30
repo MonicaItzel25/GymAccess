@@ -1,7 +1,11 @@
 # Tareas de implementación: Notificaciones, reportes y seguimiento administrativo (Sprint 4)
 
 **Especificación**: [spec.md](./spec.md) · **Plan**: [plan.md](./plan.md)
-**Estado**: borrador de planificación; ninguna tarea se marca como completada. La generación fue manual porque `/speckit.tasks` no está disponible en esta sesión.
+**Estado**: notificaciones (US-S4-01 a US-S4-04) implementadas; reportes y exportación (US-S4-05 a US-S4-07) pendientes. La generación de tareas fue manual porque `/speckit.tasks` no está disponible en esta sesión.
+
+**Decisiones aprobadas el 30 de noviembre de 2026**: zona `America/Mexico_City`; revisión a las 06:00 y al arrancar; temporizador propio sin dependencia nueva; migración `010_crear_notificaciones.sql` (en lugar de la `008` propuesta). Para la exportación: librería `docx` si es compatible con Node 24 y límite de 5,000 filas.
+
+**Evidencia**: la migración `010` se aplicó solo en `gym_db_pruebas`; no se ha aplicado en la nube. Las tareas de prueba sin marcar tienen cobertura parcial (faltan carreras entre generación y renovación y fallos de actualización y confirmación).
 
 ## Convenciones y restricciones
 
@@ -42,7 +46,7 @@ Las tareas T001–T005 son decisiones, inspección y gates previos; T006–T012 
 
 ## Fase 0: Aprobaciones y preparación
 
-- [ ] T001 Solicitar autorización para la zona IANA del gimnasio, la hora de ejecución diaria y la dependencia/mecanismo del scheduler; no fijar configuración hasta recibir respuesta. Referencias: `spec.md` D-01/D-02, `plan.md` y `research.md` R-01.
+- [x] T001 Solicitar autorización para la zona IANA del gimnasio, la hora de ejecución diaria y la dependencia/mecanismo del scheduler; no fijar configuración hasta recibir respuesta. Referencias: `spec.md` D-01/D-02, `plan.md` y `research.md` R-01.
 - [ ] T002 Solicitar decisiones sobre la dependencia y versión DOCX y sobre límites de filas/bytes; conservar H-21 abierto hasta autorización y validación efectiva. Referencias: `plan.md`, decisión 7; `research.md` R-07; `contracts/api.md`, exportación.
 - [ ] T003 [P] Inspeccionar el estado vigente de `backend/src/`, `frontend/src/`, `backend/tests/`, pruebas frontend, `database/migrations/`, manifests y lockfiles; mapear puntos de integración y preservar los cambios locales antes de editar.
 - [ ] T004 [P] Reconfirmar la matriz de indicadores de `frontend/src/pages/Inicio.jsx` frente a los reportes detallados, y documentar cualquier solapamiento antes de implementar US-S4-06. Referencias: `research.md` R-06, FR-017/FR-019.
@@ -50,47 +54,47 @@ Las tareas T001–T005 son decisiones, inspección y gates previos; T006–T012 
 
 ## Fase 1: Base compartida, persistencia y seguridad
 
-- [ ] T006 Definir la configuración validada de scheduler a partir de las autorizaciones recibidas, incluyendo zona IANA y hora, sin codificar valores no aprobados. Componentes: configuración del backend y `backend/src/server.js`. Dependencias: T001, T005.
-- [ ] T007 Diseñar y revisar la migración S4 de `notificaciones`: tipos/estados, referencias exclusivas, claves únicas de membresía y acceso, claves foráneas y `ENGINE=InnoDB`; volver a comprobar la siguiente numeración y usar `008_crear_notificaciones_sprint4.sql` solo si sigue correspondiendo. No ejecutar la migración. Referencia: `data-model.md`, secciones 2 y 5. Dependencias: T003, T005.
-- [ ] T008 Crear la migración S4 aprobada en `database/migrations/` sin modificar migraciones existentes. Mantenerla sin aplicar hasta la etapa autorizada. Dependencias: T007.
-- [ ] T009 Crear el modelo/repositorio de notificaciones bajo `backend/src/models/` con consultas parametrizadas, validación de tipo/referencias, transición condicional e idempotencia mediante las restricciones persistentes. Dependencias: T008.
-- [ ] T010 Crear un escritor estricto de auditoría que reciba y use la conexión transaccional; no reutilizar para esta operación el servicio que absorbe errores ni el modelo que usa el pool global. Componentes: `backend/src/models/` y `backend/src/services/` según la estructura revisada. Dependencias: T003, T008.
+- [x] T006 Definir la configuración validada de scheduler a partir de las autorizaciones recibidas, incluyendo zona IANA y hora, sin codificar valores no aprobados. Componentes: configuración del backend y `backend/src/server.js`. Dependencias: T001, T005.
+- [x] T007 Diseñar y revisar la migración S4 de `notificaciones`: tipos/estados, referencias exclusivas, claves únicas de membresía y acceso, claves foráneas y `ENGINE=InnoDB`; volver a comprobar la siguiente numeración y usar `008_crear_notificaciones_sprint4.sql` solo si sigue correspondiendo. No ejecutar la migración. Referencia: `data-model.md`, secciones 2 y 5. Dependencias: T003, T005.
+- [x] T008 Crear la migración S4 aprobada en `database/migrations/` sin modificar migraciones existentes. Mantenerla sin aplicar hasta la etapa autorizada. Dependencias: T007.
+- [x] T009 Crear el modelo/repositorio de notificaciones bajo `backend/src/models/` con consultas parametrizadas, validación de tipo/referencias, transición condicional e idempotencia mediante las restricciones persistentes. Dependencias: T008.
+- [x] T010 Crear un escritor estricto de auditoría que reciba y use la conexión transaccional; no reutilizar para esta operación el servicio que absorbe errores ni el modelo que usa el pool global. Componentes: `backend/src/models/` y `backend/src/services/` según la estructura revisada. Dependencias: T003, T008.
 - [ ] T011 [P] Preparar fixtures y utilidades de pruebas unitarias/integración usando los patrones existentes de `backend/tests/` y las carpetas de pruebas frontend ya existentes; no inventar rutas de archivos antes de inspeccionarlas. Preservar y comprobar la guarda de base de datos de pruebas; no ejecutar pruebas en esta fase. Dependencias: T003, T005.
 - [ ] T012 [P] Preparar validadores compartidos de filtros y fechas en `backend/src/validators/` para formatos, rangos invertidos, valores permitidos y consultas parametrizadas, usando la zona autorizada al interpretar `DATETIME`. Dependencias: T001, T003, T005.
 
 ## Fase 2: US-S4-01 — Notificaciones de membresías próximas a vencer
 
-- [ ] T013 [US1] Implementar en `backend/src/services/` el cálculo de vencimientos a tres días naturales según la zona IANA autorizada y el periodo vigente de la membresía. Dependencias: T006, T009.
-- [ ] T014 [US1] Implementar la generación persistente e idempotente del aviso próximo, usando tipo + membresía + fecha de vencimiento; tratar solo colisión de clave duplicada como resultado ya satisfecho y propagar otros errores. Dependencias: T013.
-- [ ] T015 [US1] Implementar recuperación tardía de avisos próximos omitidos conforme a D-11 opción B: generar solo mientras la membresía no haya vencido, excluir periodos sustituidos y avisos ya existentes/atendidos, y revalidar bajo el bloqueo compartido con renovación. El caso ya vencido lo resuelve US2. Dependencias: T014.
+- [x] T013 [US1] Implementar en `backend/src/services/` el cálculo de vencimientos a tres días naturales según la zona IANA autorizada y el periodo vigente de la membresía. Dependencias: T006, T009.
+- [x] T014 [US1] Implementar la generación persistente e idempotente del aviso próximo, usando tipo + membresía + fecha de vencimiento; tratar solo colisión de clave duplicada como resultado ya satisfecho y propagar otros errores. Dependencias: T013.
+- [x] T015 [US1] Implementar recuperación tardía de avisos próximos omitidos conforme a D-11 opción B: generar solo mientras la membresía no haya vencido, excluir periodos sustituidos y avisos ya existentes/atendidos, y revalidar bajo el bloqueo compartido con renovación. El caso ya vencido lo resuelve US2. Dependencias: T014.
 - [ ] T016 [US1] Añadir pruebas unitarias del cálculo temporal, elegibilidad, idempotencia y tratamiento de errores para el generador de avisos próximos. Componentes: pruebas unitarias en la estructura existente de `backend/tests/`. Dependencias: T011, T013, T014.
 - [ ] T017 [US1] Añadir pruebas de integración de creación única, recuperación tardía antes del vencimiento, renovación que sustituye el periodo, notificación existente/atendida y concurrencia de inserciones; usar únicamente entorno autorizado de pruebas. Dependencias: T008, T015, T016.
 
 ## Fase 3: US-S4-02 — Notificaciones de membresías vencidas
 
-- [ ] T018 [US2] Implementar en `backend/src/services/` la evaluación de membresía vencida y no sustituida por una renovación vigente, rereleyendo el periodo bajo el mismo lock transaccional usado por renovación y US1. Dependencias: T009, T013.
-- [ ] T019 [US2] Generar idempotentemente el aviso de membresía vencida y hacer que la reconciliación tardía genere solo este aviso cuando la membresía ya venció; no emitir además un aviso tardío de próximo vencimiento. Dependencias: T018.
-- [ ] T020 [US2] Integrar la actualización de avisos pendientes del periodo anterior a `no_aplicable` dentro de la transacción de renovación, conservando notificaciones atendidas. Revisar el flujo de membresía existente antes de modificarlo. Dependencias: T008, T018.
+- [x] T018 [US2] Implementar en `backend/src/services/` la evaluación de membresía vencida y no sustituida por una renovación vigente, rereleyendo el periodo bajo el mismo lock transaccional usado por renovación y US1. Dependencias: T009, T013.
+- [x] T019 [US2] Generar idempotentemente el aviso de membresía vencida y hacer que la reconciliación tardía genere solo este aviso cuando la membresía ya venció; no emitir además un aviso tardío de próximo vencimiento. Dependencias: T018.
+- [x] T020 [US2] Integrar la actualización de avisos pendientes del periodo anterior a `no_aplicable` dentro de la transacción de renovación, conservando notificaciones atendidas. Revisar el flujo de membresía existente antes de modificarlo. Dependencias: T008, T018.
 - [ ] T021 [US2] Añadir pruebas unitarias de elegibilidad, renovación vigente, transición a `no_aplicable` y elección exclusiva del tipo de aviso tardío. Dependencias: T011, T018–T020.
 - [ ] T022 [US2] Añadir pruebas de integración para ambos órdenes de carrera generación/renovación y para fallos que deban revertir conjuntamente las escrituras de renovación y notificaciones. Dependencias: T020, T021.
 
 ## Fase 4: US-S4-03 — Alertas de accesos rechazados
 
-- [ ] T023 [US3] Integrar la captura del identificador persistido que devuelve el modelo de acceso y solicitar una alerta solo después de persistir un rechazo; conservar intacto el resultado y registro fuente. Componentes existentes a revisar: `backend/src/models/acceso.model.js` y el servicio de acceso.
-- [ ] T024 [US3] Implementar alerta relacionada por `id_acceso` con idempotencia persistente; conservar cliente nulo y datos originales disponibles, y no crear alertas para accesos autorizados. Dependencias: T009, T023.
-- [ ] T025 [US3] Implementar el reconciliador idempotente que identifica accesos rechazados sin alerta y reintenta su creación ante interrupciones; su conexión al inicio y a cada ciclo se integra en T057. Dependencias: T024.
+- [x] T023 [US3] Integrar la captura del identificador persistido que devuelve el modelo de acceso y solicitar una alerta solo después de persistir un rechazo; conservar intacto el resultado y registro fuente. Componentes existentes a revisar: `backend/src/models/acceso.model.js` y el servicio de acceso.
+- [x] T024 [US3] Implementar alerta relacionada por `id_acceso` con idempotencia persistente; conservar cliente nulo y datos originales disponibles, y no crear alertas para accesos autorizados. Dependencias: T009, T023.
+- [x] T025 [US3] Implementar el reconciliador idempotente que identifica accesos rechazados sin alerta y reintenta su creación ante interrupciones; su conexión al inicio y a cada ciclo se integra en T057. Dependencias: T024.
 - [ ] T026 [P] [US3] Añadir pruebas unitarias de rechazo/autorización, cliente nulo, relación por acceso y propagación de errores de creación de alerta. Dependencias: T011, T023, T024.
 - [ ] T027 [US3] Añadir pruebas de integración de interrupción entre persistencia de acceso y alerta, recuperación posterior sin duplicados, repetición de reconciliación y no alteración del registro de acceso. Dependencias: T025, T026.
 
 ## Fase 5: US-S4-04 — Consulta, filtros y atención de notificaciones
 
-- [ ] T028 [US4] Implementar las operaciones propuestas `GET /api/notificaciones?tipo=&estado=` y `PATCH /api/notificaciones/:id/atencion` en los componentes de rutas/controladores de `backend/src/`; comprobar la estructura de routers antes de crearlos. Aplicar filtros sin ampliar visibilidad. Dependencias: T009, T012.
-- [ ] T029 [US4] Implementar la atención como transacción única: bloquear fila, validar `pendiente`, actualizar condicionalmente estado/actor/fecha, insertar auditoría estricta por la misma conexión y responder éxito solo tras `COMMIT`; rollback y error genérico ante fallo. Dependencias: T008–T010, T028.
-- [ ] T030 [US4] Aplicar autorización backend por rol y tipo en consulta y atención: administrador completo dentro del alcance; recepcionista solo notificaciones de membresía; entrenador/cliente denegados; recepcionista denegada para alertas de acceso. No depender de la UI. Dependencias: T028.
-- [ ] T031 [US4] Implementar la pantalla/componentes de notificaciones bajo `frontend/src/pages/` y `frontend/src/components/`, y las llamadas en `frontend/src/services/api.js`; mostrar filtros, historial, estado y datos de atención conforme a permisos. No asumir nombres de archivos/páginas inexistentes. Dependencias: T028–T030.
+- [x] T028 [US4] Implementar las operaciones propuestas `GET /api/notificaciones?tipo=&estado=` y `PATCH /api/notificaciones/:id/atencion` en los componentes de rutas/controladores de `backend/src/`; comprobar la estructura de routers antes de crearlos. Aplicar filtros sin ampliar visibilidad. Dependencias: T009, T012.
+- [x] T029 [US4] Implementar la atención como transacción única: bloquear fila, validar `pendiente`, actualizar condicionalmente estado/actor/fecha, insertar auditoría estricta por la misma conexión y responder éxito solo tras `COMMIT`; rollback y error genérico ante fallo. Dependencias: T008–T010, T028.
+- [x] T030 [US4] Aplicar autorización backend por rol y tipo en consulta y atención: administrador completo dentro del alcance; recepcionista solo notificaciones de membresía; entrenador/cliente denegados; recepcionista denegada para alertas de acceso. No depender de la UI. Dependencias: T028.
+- [x] T031 [US4] Implementar la pantalla/componentes de notificaciones bajo `frontend/src/pages/` y `frontend/src/components/`, y las llamadas en `frontend/src/services/api.js`; mostrar filtros, historial, estado y datos de atención conforme a permisos. No asumir nombres de archivos/páginas inexistentes. Dependencias: T028–T030.
 - [ ] T032 [P] [US4] Añadir pruebas unitarias de validación de filtros, transiciones, autorización por tipo y respuesta de conflicto para estado no pendiente. Dependencias: T011, T028–T030.
-- [ ] T033 [US4] Añadir pruebas de integración de consulta, filtros, historial, actor/fecha, 404 y 409; verificar que peticiones inválidas o no autorizadas no muten datos ni creen auditorías exitosas. Dependencias: T030, T032.
-- [ ] T034 [US4] Añadir prueba de concurrencia H-22 con dos atenciones simultáneas: exactamente una transición/auditoría exitosa y la otra respuesta de conflicto, sin doble auditoría. Dependencias: T029, T033.
+- [x] T033 [US4] Añadir pruebas de integración de consulta, filtros, historial, actor/fecha, 404 y 409; verificar que peticiones inválidas o no autorizadas no muten datos ni creen auditorías exitosas. Dependencias: T030, T032.
+- [x] T034 [US4] Añadir prueba de concurrencia H-22 con dos atenciones simultáneas: exactamente una transición/auditoría exitosa y la otra respuesta de conflicto, sin doble auditoría. Dependencias: T029, T033.
 - [ ] T035 [US4] Añadir pruebas de fallo H-22 para INSERT de auditoría, actualización y commit: rollback cuando sea posible, estado pendiente sin éxito confirmado, error público genérico y logs sin SQL/mensaje crudo. Revisar que ambas tablas usen InnoDB en la migración y que el éxito observe ambas escrituras. Dependencias: T008, T010, T029, T033.
 - [ ] T036 [US4] Añadir pruebas de seguridad de acceso directo a rutas por todos los roles, incluyendo denegaciones de la recepcionista para alertas de acceso, y pruebas de regresión de la auditoría existente sin cambiar su comportamiento global. Dependencias: T030, T033.
 

@@ -19,6 +19,7 @@ import PiePagina from './PiePagina';
 const OPCIONES = [
   { ruta: '/', texto: 'Inicio', roles: ['administrador', 'recepcionista', 'entrenador', 'cliente'] },
   { ruta: '/dashboard', texto: 'Dashboard', roles: ['administrador'] },
+  { ruta: '/notificaciones', texto: 'Notificaciones', roles: ['administrador', 'recepcionista'] },
   { ruta: '/usuarios', texto: 'Usuarios', roles: ['administrador'] },
   { ruta: '/auditoria', texto: 'Auditoría', roles: ['administrador'] },
   { ruta: '/entrenadores', texto: 'Entrenadores', roles: ['administrador'] },

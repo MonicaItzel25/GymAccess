@@ -25,6 +25,7 @@ import objetivoRoutes from './routes/objetivo.routes.js';
 import progresoRoutes from './routes/progreso.routes.js';
 import miEntrenamientoRoutes from './routes/miEntrenamiento.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
+import notificacionRoutes from './routes/notificacion.routes.js';
 import { privacidadRoutes, consentimientoRoutes } from './routes/privacidad.routes.js';
 import { requirePrivacyNotice } from './middlewares/privacyNotice.js';
 
@@ -84,6 +85,8 @@ export function crearApp({ frontendDir = null } = {}) {
   app.use('/api/progresos', progresoRoutes);
   // Rutina y progreso propios del cliente (Sprint 3, US-S3-05).
   app.use('/api/mi-entrenamiento', miEntrenamientoRoutes);
+  // Notificaciones internas (Sprint 4, US-S4-01 a US-S4-04).
+  app.use('/api/notificaciones', notificacionRoutes);
   // Dashboard administrativo (Sprint 3, US-S3-06).
   app.use('/api/dashboard', dashboardRoutes);
 

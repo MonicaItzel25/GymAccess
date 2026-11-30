@@ -47,6 +47,7 @@ describe('Privacidad y datos biométricos', () => {
   });
 
   beforeEach(async () => {
+    await ejecutar('DELETE FROM notificaciones');
     await ejecutar('DELETE FROM accesos');
     await ejecutar('DELETE FROM rostros');
   });
