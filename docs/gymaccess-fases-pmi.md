@@ -19,17 +19,18 @@
 | Octubre | 18 al 19 oct | Especificación, plan, tareas y migración del Sprint 3 | ✅ |
 | Noviembre | 4 al 5 nov | Especificación, plan y tareas del Sprint 4 | ✅ |
 | Noviembre | 11 al 20 nov | Reporte integral: interesados, arquitectura, presupuesto y aseguramiento de calidad del Sprint 4 | ✅ |
-| Noviembre | 25 al 29 nov | Sprint 3: entrenadores, rutinas, objetivos, progreso, dashboard y auditoría | 🔄 falta FR-015 |
+| Noviembre | 25 al 30 nov | Sprint 3: entrenadores, rutinas, objetivos, progreso, dashboard, auditoría e historial de versiones | ✅ |
 | Noviembre | 25 nov | Propuestas de los sprints 5 (privacidad) y 6 (despliegue) | ✅ |
 | Noviembre | 29 al 30 nov | Sprint 6 (parcial): despliegue en Render y TiDB Cloud con HTTPS | 🔄 |
-| Noviembre | Sin construir | Sprint 4 (notificaciones y reportes) y Sprint 5 (privacidad): pendientes declarados | ⬜ |
+| Noviembre | 30 nov | Sprint 5: privacidad y consentimientos, publicado | ✅ |
+| Noviembre | Sin construir | Sprint 4 (notificaciones y reportes): pendiente declarado | ⬜ |
 | Noviembre | 30 nov | Auditoría final, cierre y **entrega** | 🔄 |
 | Diciembre | 1 al 5 dic | **Holgura** (reserva: no se trabaja en nada, salvo que el tiempo esté muy justo) | ⬜ |
 
 ```text
 Oct ──────────────────────────────── Nov ─────────────────────────────── Dic
 1     7  8   14 15  18 19              4 5      11      20      25 27 29 30 1     5
-[Inicio][Planif.][S1][S2][Spec S3]......[Spec S4][Reporte y QA S4][S3][S6 parcial][Cierre][Holgura]
+[Inicio][Planif.][S1][S2][Spec S3]......[Spec S4][Reporte y QA S4][S3][S5][S6 parcial][Cierre][Holgura]
 ```
 
 **Resumen por fase**
@@ -125,12 +126,12 @@ Oct ─────────────────────────�
 | 2 | Contratiempos operativos: versiones de Node, Docker y WSL | M | No se puede avanzar ni demostrar | Fijar Node 24 en `.nvmrc` y documentar el entorno | Antes de cada sprint | Mitigado |
 | 3 | Bajo desempeño del código generado por IA | M | Errores en pagos, accesos o permisos | Pruebas automáticas y validación manual por sprint | Cada sprint | Mitigado |
 | 4 | Falta de claridad en lo que se pide a la IA | A | Se implementa algo distinto de lo pedido | Aclarar decisiones antes de planear (D-01 a D-12) y reglas en `AGENTS.md` | Antes de programar | Mitigado |
-| 5 | Corrupción del alcance: se especificaron 6 sprints y solo 2 están construidos | A | El cierre del 30 nov no incluye lo especificado | Se cerraron las historias del Sprint 3 y se desplegó; los sprints 4 y 5 quedan declarados como pendientes | 30 nov | Materializado y controlado |
+| 5 | Corrupción del alcance: se especificaron 6 sprints y solo 2 están construidos | A | El cierre del 30 nov no incluye lo especificado | Se cerró el Sprint 3, se desplegó y se publicó el Sprint 5; el Sprint 4 queda declarado como pendiente | 30 nov | Materializado y controlado |
 | 6 | Costos y tiempo sin registro de horas | M | Se subestima el costo | Reserva del 15% y registro de horas desde el 26 nov | Continuo | Abierto |
 | 7 | Exportación a Word sin dependencia validada (H-21) y auditoría fuera de la transacción (H-22) | M | Reportes que no abren o atenciones sin rastro | Validar `docx` y auditoría transaccional antes de construir el Sprint 4 | Al iniciar el Sprint 4 | Abierto |
 | 8 | El plan gratuito suspende el servicio o agota cuotas | M | La demostración falla o tarda | Abrir la aplicación antes de presentarla y revisar los paneles | Antes de la entrega | Abierto |
 | 9 | TiDB no usa bloqueos de rango: dos altas simultáneas podrían dejar dos membresías vigentes | B | Datos inconsistentes | Registrar desde una sola sesión; corregir bloqueando la ficha del cliente | Siguiente iteración | Abierto |
-| 10 | Datos biométricos expuestos en Internet sin aviso de privacidad ni consentimientos | M | Incumplimiento y daño a personas | Usar solo datos ficticios o con consentimiento; construir el Sprint 5 antes de uso real | Antes de uso real | Abierto |
+| 10 | Datos biométricos expuestos en Internet sin respaldo legal completo | M | Incumplimiento y daño a personas | Publicados aviso, consentimientos y revocación; faltan domicilio, contacto y revisión legal | Antes de uso real | Reducido |
 
 ---
 
@@ -160,14 +161,14 @@ Oct ─────────────────────────�
   - Pendiente: T067, prueba manual de humo.
 
 ### PMI-10 · Sprint 3: entrenadores, rutinas y dashboard administrativo
-- **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 25 al 29 nov · **Estado:** 🔄 En curso (113 de 114 tareas) · **Producto:** `specs/003-sprint-3-entrenadores-rutinas-dashboard` · **Evidencia:** [PR #1](https://github.com/MonicaItzel25/GymAccess/pull/1) y [PR #2](https://github.com/MonicaItzel25/GymAccess/pull/2)
+- **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 25 al 30 nov · **Estado:** ✅ Hecho (122 de 122 tareas) · **Producto:** `specs/003-sprint-3-entrenadores-rutinas-dashboard` · **Evidencia:** [PR #1](https://github.com/MonicaItzel25/GymAccess/pull/1), [PR #2](https://github.com/MonicaItzel25/GymAccess/pull/2) y [PR #5](https://github.com/MonicaItzel25/GymAccess/pull/5)
 - **Historia:** Como entrenador, quiero consultar a mis clientes asignados, crear sus rutinas y registrar su progreso para dar seguimiento a su entrenamiento.
 - **Criterios de aceptación:**
-  - Entrenadores, asignaciones, catálogo de ejercicios y rutinas (hecho).
-  - Objetivos, progreso, «Mi rutina» y «Mi progreso» (hecho).
+  - Entrenadores, asignaciones, catálogo de ejercicios y rutinas.
+  - Objetivos, progreso, «Mi rutina» y «Mi progreso».
   - Un entrenador no puede ver ni modificar el progreso de clientes no asignados (cubierto por pruebas).
-  - Dashboard administrativo, personal asignado y pantalla de auditoría (hecho).
-  - Pendiente: FR-015, historial de versiones de rutinas, y T114, alinear la documentación.
+  - Dashboard administrativo, personal asignado y pantalla de auditoría.
+  - Historial de versiones de las rutinas (FR-015).
 
 ### PMI-11 · Sprint 4: notificaciones y reportes
 - **Tipo:** Historia · **Prioridad:** Media · **Fechas:** planeado 28 al 29 nov · **Estado:** ⬜ Pendiente declarado (0 de 63 tareas) · **Producto:** `specs/004-sprint-4-notificaciones-reportes`
@@ -179,11 +180,12 @@ Oct ─────────────────────────�
   - Queda fuera de esta entrega: está especificado, no construido.
 
 ### PMI-12 · Sprint 5: privacidad y protección de datos biométricos
-- **Tipo:** Historia · **Prioridad:** Media · **Fechas:** por decidir · **Estado:** ⬜ Pendiente declarado · **Producto:** `docs/sprint-5.md` (US-S5-01 a US-S5-06)
+- **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 30 nov · **Estado:** ✅ Hecho · **Producto:** `specs/005-sprint-5-privacidad` · **Evidencia:** [PR #5](https://github.com/MonicaItzel25/GymAccess/pull/5) y [PR #6](https://github.com/MonicaItzel25/GymAccess/pull/6)
 - **Historia:** Como administrador, quiero avisos de privacidad y registro de consentimientos para proteger los datos personales y biométricos de los clientes.
 - **Criterios de aceptación:**
-  - Aviso de privacidad, consentimiento en el registro de clientes y consentimiento expreso para el registro facial.
-  - Revocación y eliminación de datos biométricos, y consulta de consentimientos.
+  - Aviso de privacidad público, consentimiento en el alta y consentimiento expreso antes del rostro.
+  - Aceptación del personal, revocación con eliminación del dato biométrico y consulta de consentimientos.
+  - Observación: el aviso es una propuesta académica; faltan domicilio, contacto y revisión legal.
 
 ### PMI-13 · Sprint 6: despliegue y seguridad de producción
 - **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 29 al 30 nov · **Estado:** 🔄 En curso (parcial) · **Producto:** `docs/despliegue-render-tidb.md` · **Evidencia:** [PR #3](https://github.com/MonicaItzel25/GymAccess/pull/3) y https://gymaccess-2pt1.onrender.com
@@ -203,7 +205,7 @@ Oct ─────────────────────────�
 - **Historia:** Como gestora del proyecto, quiero auditar el Sprint 1 para demostrar que cumple sus requisitos.
 - **Criterios de aceptación:**
   - Cada requisito tiene su criterio verificable, su prueba, su resultado, su prioridad y sus observaciones (`specs/001-sprint1-base-auth/validacion-manual.md`).
-  - Las pruebas automáticas pasan: el 29 nov, 589 de 589 del backend y 174 de 174 del frontend (incluyen todos los sprints construidos).
+  - Las pruebas automáticas pasan: el 30 nov, 629 de 629 del backend y 196 de 196 del frontend (incluyen todos los sprints construidos).
   - Pendiente: registrar la verificación manual T029 y T030.
 
 ### PMI-15 · Auditoría de calidad de la fase 2 (avance al 20 de noviembre)
@@ -230,15 +232,15 @@ Oct ─────────────────────────�
 - **Historia:** Como gestora del proyecto, quiero entregar el sistema con las fases concluidas para que el docente lo evalúe.
 - **Criterios de aceptación:**
   - El sistema funciona desplegado en Internet con los sprints entregados.
-  - Los sprints 4 y 5, FR-015 y el resto del Sprint 6 se declaran como pendientes.
+  - El Sprint 4 y el resto del Sprint 6 se declaran como pendientes.
   - El reporte final enlaza repositorio, tablero y sistema desplegado.
 
 ### PMI-18 · Viabilidad y deuda técnica
 - **Tipo:** Historia · **Prioridad:** Media · **Fechas:** 30 nov · **Estado:** 🔄 En curso
 - **Historia:** Como gestora del proyecto, quiero un dictamen de viabilidad y de deuda técnica para decir si el sistema está listo para producción.
 - **Criterios de aceptación:**
-  - Deuda: sin respaldos de producción; sin aviso de privacidad ni consentimientos biométricos; sin revisión de seguridad formal; FR-015 sin construir; H-21 y H-22 abiertos; alta de cliente sin correo falla desde la pantalla; posible doble membresía simultánea en TiDB.
-  - Dictamen propuesto: **apto para demostración académica; no apto para operar con datos reales** hasta cubrir privacidad, respaldos y revisión de seguridad.
+  - Deuda: sin respaldos automáticos de producción; aviso de privacidad sin domicilio, contacto ni revisión legal; sin revisión de seguridad formal; Sprint 4 sin construir (H-21 y H-22 abiertos); posible doble membresía simultánea en TiDB.
+  - Dictamen propuesto: **apto para demostración académica; no apto para operar con datos reales** hasta completar el aviso con revisión legal, los respaldos y la revisión de seguridad.
 
 ### PMI-19 · Lecciones aprendidas
 - **Tipo:** Historia · **Prioridad:** Media · **Fechas:** 30 nov · **Estado:** 🔄 Borrador por confirmar
