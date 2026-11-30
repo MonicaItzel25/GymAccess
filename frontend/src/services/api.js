@@ -242,6 +242,8 @@ export const api = {
   listarRutinas: (cliente = null) =>
     solicitud(cliente ? `/rutinas?cliente=${cliente}` : '/rutinas'),
   obtenerRutina: (id) => solicitud(`/rutinas/${id}`),
+  listarVersionesRutina: (id) => solicitud(`/rutinas/${id}/versiones`),
+  obtenerVersionRutina: (id, numero) => solicitud(`/rutinas/${id}/versiones/${numero}`),
   crearRutina: (datos) =>
     solicitud('/rutinas', {
       method: 'POST',

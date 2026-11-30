@@ -18,7 +18,7 @@ Desde `backend/`:
 ```powershell
 # 1) Aplicar la migración del sprint SOLO en gym_db_pruebas (.env.test gana prioridad sobre backend/.env)
 node --env-file=.env.test ../database/migrate.mjs
-# Salida esperada: "+ Aplicado: 007_crear_tablas_sprint3.sql" (y "= Omitido (ya aplicado)" para 001–006 y semillas)
+# Salida esperada: "+ Aplicado" para las migraciones pendientes del sprint (007 y 008) y "= Omitido (ya aplicado)" para el resto
 
 # 2) Re-siembrar datos operativos de prueba
 node --env-file=.env.test validate-sprint2.mjs

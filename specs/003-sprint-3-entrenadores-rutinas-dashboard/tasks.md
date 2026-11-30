@@ -331,15 +331,32 @@ description: "Lista de tareas de implementación del Sprint 3 — Entrenadores, 
 - [X] T111 [P] Confirmar que E3 queda intacta (`specs/002-sprint-2-membresias-pagos-reconocimiento-acceso/spec.md`, FR-039/RN-014) y que ningún cambio altera los Sprints 1 y 2: autenticación, usuarios, clientes, membresías, pagos, reconocimiento facial, kiosco y autorización manual (SC-010)
 - [X] T112 [P] Comprobar responsividad y motion en las pantallas nuevas de `frontend/src/pages/`: escritorio y 768 px sin desbordamiento horizontal y `prefers-reduced-motion` respetado (SC-009)
 - [X] T113 [P] Ampliar `backend/tests/unit/validadores.test.js` con las reglas de los validadores nuevos (rangos de rutinas, «al menos valor o avance», fechas de periodo y filtros de auditoría)
-- [ ] T114 Alinear la documentación con lo implementado (`spec.md`, `plan.md`, `contracts/api.md`, `quickstart.md`, `data-model.md`) y re-validar `checklists/requirements.md` (constitución V: documentación alineada con el comportamiento implementado)
+- [X] T114 Alinear la documentación con lo implementado (`spec.md`, `plan.md`, `contracts/api.md`, `quickstart.md`, `data-model.md`) y re-validar `checklists/requirements.md` (constitución V: documentación alineada con el comportamiento implementado)
 
 **Registro de cierre (2026-11-28)**:
 
 - T107, T108, T110, T111 y T113 verificadas con la rama de cierre: backend 535/535, frontend 171/171 (con O-3 integrado), build correcto y resiembra con `validate-sprint2.mjs` 58/58. En T111, las pruebas anteriores no se modificaron (solo se agregaron casos) y los archivos de accesos (E3) no cambiaron.
 - T112 comprobada a 768 px con movimiento reducido en las pantallas del sprint, sin recortes ni animaciones continuas.
 - T109 ejecutada en navegador sin ventana: 56 de 57 comprobaciones. **Queda abierta** por un defecto en el paso 12: una rutina que conserva un ejercicio desactivado no puede editarse (la pantalla deja la lista vacía y no envía; la API responde 400). Está relacionado con RN-008 y FR-015.
-- T114 pendiente: la documentación se alineará cuando se resuelva el defecto anterior.
+- T114 se completó el 2026-11-30 junto con FR-015. Nota anterior: T114 quedaba pendiente: la documentación se alineará cuando se resuelva el defecto anterior.
 - (2026-11-29) T109 cerrada: se corrigió la edición de rutinas con ejercicios desactivados (se conservan los que la rutina ya tiene; no se agregan ni se repiten). Backend 541/541, frontend 174/174, build correcto y recorrido en navegador sin ventana 57/57. FR-015 (historial de versiones) sigue pendiente.
+
+---
+
+## Fase 13: Versionado de rutinas (FR-015)
+
+**Propósito**: conservar el historial de las rutinas según `diseno-versionado-rutinas.md`. **Se ejecuta antes de la Historia 6** pese a su numeración. Corrige lo que T041 y T043 dejaron sin cubrir.
+
+**Bloque inseparable T115 + T117**: T117 se prepara antes de aplicar la migración y se incorpora inmediatamente después de verificarla. Entre ambas **no se ejecutan pruebas ni sembrado**: sin T117, `vaciarTablas()` fallaría por las claves nuevas; y T117 sin la migración borraría tablas inexistentes.
+
+- [X] T115 [US4] Con autorización y T117 preparada, mover `propuestas/008_versionar_rutinas.sql` a `database/migrations/`, aplicarla SOLO en `gym_db_pruebas` y verificar según el diseño §6–§7
+- [X] T117 [US4] Junto con T115: borrar `rutina_version_ejercicios` y `rutina_versiones` en `vaciarTablas()` de `backend/tests/helpers/baseDatos.js`, antes que `rutinas`, `ejercicios` y `entrenadores`, sin tocar la guarda
+- [X] T116 [US4] Tras T115 y T117, pruebas de contrato e integración en `backend/tests/` que fallen antes de implementar: los parámetros anteriores se conservan tras editar, los cambios de estado no crean versiones, el catálogo no altera el historial, los ejercicios desactivados se conservan pero no se agregan y los permisos del historial
+- [X] T118 [US4] Ampliar `backend/src/models/rutina.model.js`: crear, listar y obtener versiones; leer la versión actual; dejar de borrar ejercicios
+- [X] T119 [US4] Ampliar `backend/src/services/rutina.service.js`: versión 1 en el alta y versión nueva en cada cambio real, en una transacción con bloqueo y auditoría
+- [X] T120 [US4] Ampliar controlador, rutas y validadores de rutinas con las consultas de versiones del contrato §4
+- [X] T121 [US4] Añadir los métodos en `frontend/src/services/api.js` y la consulta de versiones en `frontend/src/pages/Rutinas.jsx`, con sus pruebas
+- [X] T122 [US4] Ejecutar las suites completas y alinear la documentación con lo implementado
 
 ---
 

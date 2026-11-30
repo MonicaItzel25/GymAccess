@@ -26,11 +26,13 @@ Objetivo: resolver las decisiones técnicas abiertas extraídas del Contexto té
 - **Racional**: refuerza FR-006 y la regla de una única rutina activa (Clarification Q5) en el nivel de datos, no solo en el código; es consistente con el enfoque de fechas/estado ya usado en membresías (RN-004) y sobrevive a reintentos concurrentes. Funciona en MySQL 5.7 y 8 (compatible con mysql2).
 - **Alternativas descartadas**: (a) `UNIQUE (id_cliente, estado)` — impide más de una fila finalizada/inactiva por cliente; (b) solo validación en aplicación sin índice — depende exclusivamente del código y no resiste concurrencia; (c) índices parciales (`WHERE`) — no soportados por MySQL.
 
-## R-04. Historial de rutinas: versiones como filas
+## R-04. Historial de rutinas: versiones inmutables y auditoría
 
-- **Decisión**: el «historial para comparar versiones» (FR-015) se materializa con **filas de rutina distintas**: cada plan nuevo es una fila adicional; al activarse, la anterior pasa a inactiva (una sola activa por cliente, Q5). Las ediciones de parámetros de la rutina vigente se guardan en la misma fila y su rastro queda en `auditoria` (FR-018). Los ejercicios de la rutina viven en una tabla dependiente con FK a la rutina.
-- **Racional**: coincide con el lenguaje del spec y las aclaraciones («las versiones antiguas se conservan como historial»), evita tablas derivadas, respeta el sin-borrado físico (FR-036) y permite comparar evolución comparando filas con sus fechas.
-- **Alternativas descartadas**: (a) tabla de snapshots/versiones por cada cambio de campo — complejidad añadida y datos parcialmente derivados de `auditoria`, que ya registra cada modificación; (b) mutar una única fila por cliente — destruiría el historial, violando FR-015/SC-004.
+*Revisada el 2026-11-26. Sustituye a «versiones como filas».*
+
+- **Decisión**: cada plan sigue siendo una fila de `rutinas` con identificador estable y una sola activa por cliente (Q5). Cada cambio de nombre o composición crea además una versión inmutable en `rutina_versiones` y `rutina_version_ejercicios`; los cambios de estado solo quedan en `auditoria` (FR-018). Diseño en [diseno-versionado-rutinas.md](./diseno-versionado-rutinas.md); **pendiente de aplicar e implementar**.
+- **Racional**: la decisión anterior guardaba las ediciones en la misma fila y confiaba su rastro a `auditoria`, que no conserva los parámetros; al editar se borraban los ejercicios previos, contra FR-015 y FR-036.
+- **Alternativas descartadas**: (a) una rutina nueva por edición — cambia el identificador y mezcla planes con ediciones; (b) registro de cambios en JSON — sin integridad referencial y difícil de comparar; (c) mantener la decisión anterior — incumple FR-015.
 
 ## R-05. Dashboard: agregados en la consulta (sin materialización)
 

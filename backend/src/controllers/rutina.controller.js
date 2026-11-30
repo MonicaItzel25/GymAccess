@@ -21,6 +21,20 @@ export const obtenerPorId = envolverControlador(async (req, res) => {
   return enviarOk(res, rutina);
 });
 
+/** GET /api/rutinas/:id/versiones */
+export const listarVersiones = envolverControlador(async (req, res) => {
+  const versiones = await servicio.listarVersiones(Number(req.params.id), req.usuario);
+  return enviarOk(res, versiones);
+});
+
+/** GET /api/rutinas/:id/versiones/:numero */
+export const obtenerVersion = envolverControlador(async (req, res) => {
+  const version = await servicio.obtenerVersion(
+    Number(req.params.id), Number(req.params.numero), req.usuario
+  );
+  return enviarOk(res, version);
+});
+
 /** POST /api/rutinas */
 export const crear = envolverControlador(async (req, res) => {
   const rutina = await servicio.crear(

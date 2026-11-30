@@ -106,6 +106,18 @@ Contratos REST/JSON de los endpoints nuevos y del endpoint existente ampliado. P
 
 **Denegaciones**: `recepcionista` y `cliente` → 403 en todas las operaciones de este recurso (US-S3-03.5, matriz de permisos); sin `DELETE` (FR-017).
 
+### Historial de versiones (FR-015)
+
+| Método y ruta | Roles permitidos | Descripción |
+|---|---|---|
+| `GET /api/rutinas/:id/versiones` | `entrenador` | `data: [ { numero_version, nombre, id_entrenador, origen, fecha_version } ]`, de la más reciente a la más antigua |
+| `GET /api/rutinas/:id/versiones/:numero` | `entrenador` | Datos de la versión y `ejercicios` con los datos del catálogo y parámetros guardados en ella |
+
+- Ambas exigen perfil activo y asignación vigente con el cliente (403); `id` y `numero` enteros > 0 (400); rutina o versión inexistente → 404.
+- `PUT /api/rutinas/:id` conserva el `id`; crea una versión solo si cambia el nombre o la composición. `PATCH …/estado` no crea versiones.
+- `GET /api/rutinas/:id` devuelve la versión actual e incluye `version_actual`.
+- No existen operaciones para modificar o borrar versiones. El cliente no accede al historial: en `/api/mi-entrenamiento/rutina` recibe solo la versión actual de su rutina activa.
+
 ## 5. Objetivos — `/api/objetivos`
 
 | Método y ruta | Roles permitidos | Descripción |

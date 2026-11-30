@@ -38,6 +38,8 @@ export async function vaciarTablas() {
   const pool = obtenerPool();
   // Tablas del Sprint 3 primero (dependen de usuarios, clientes y entrenadores).
   await pool.execute('DELETE FROM progresos');
+  await pool.execute('DELETE FROM rutina_version_ejercicios');
+  await pool.execute('DELETE FROM rutina_versiones');
   await pool.execute('DELETE FROM ejercicio_rutina');
   await pool.execute('DELETE FROM rutinas');
   await pool.execute('DELETE FROM objetivos');

@@ -20,8 +20,11 @@ describe('Rutinas con ejercicios desactivados', () => {
   const fila = (clave, extra = {}) => ({ id_ejercicio: ids[clave], series: 3, repeticiones: 10, ...extra });
   const guardadas = async () => {
     const filas = await consultar(
-      'SELECT id_ejercicio, series FROM ejercicio_rutina WHERE id_rutina = ? ORDER BY orden',
-      [idRutina]
+      `SELECT id_ejercicio, series FROM rutina_version_ejercicios
+       WHERE id_rutina = ? AND numero_version =
+         (SELECT MAX(numero_version) FROM rutina_versiones WHERE id_rutina = ?)
+       ORDER BY orden`,
+      [idRutina, idRutina]
     );
     return filas.map((f) => [f.id_ejercicio, f.series]);
   };

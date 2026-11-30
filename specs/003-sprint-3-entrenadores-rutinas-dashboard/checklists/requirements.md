@@ -35,4 +35,6 @@
 - **Marcadores de aclaración**: cero marcadores [NEEDS CLARIFICATION]. Las ambigüedades restantes (E3 y E4) quedan documentadas en la sección «Ambigüedades pendientes» como decisiones diferidas confirmadas por el usuario, no como bloqueos del spec.
 - **Pendiente post-spec**: E3 requiere aclaración de su definición exacta antes de incorporarse como requisito; se mantienen intactos los comportamientos de Sprint 1 y Sprint 2 (FR-039).
 
+Revisión del 2026-11-30 (T114): FR-015 quedó implementado según `diseno-versionado-rutinas.md`; E3 y E4 siguen como decisiones diferidas.
+
 Todos los ítems quedaron verificados el 2026-10-18. La especificación está lista para `/speckit.clarify` (opcional) o `/speckit.plan`.
