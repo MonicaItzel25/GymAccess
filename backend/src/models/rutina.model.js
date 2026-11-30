@@ -1,10 +1,11 @@
 // models/rutina.model.js
-// Acceso a datos de las tablas `rutinas` y `ejercicio_rutina` (Sprint 3, US-S3-03).
+// Acceso a datos de `rutinas` y sus versiones (Sprint 3, US-S3-03, FR-015). La
+// versión actual es la de número mayor; las versiones no se modifican ni se
+// borran. `ejercicio_rutina` quedó como copia heredada (migración 008).
 // Consultas siempre parametrizadas. La unicidad de la rutina activa por cliente
 // la garantiza el índice UNIQUE (id_cliente, esta_activa) de la migración 007
 // (research R-03): la activación ocurre en transacción con bloqueo FOR UPDATE
-// de la fila activa del cliente. Historial = filas distintas (research R-04);
-// sin borrados físicos (FR-017). ES Modules.
+// de la fila activa del cliente. Sin borrados físicos (FR-017). ES Modules.
 
 import { consultar, ejecutar, obtenerPool } from '../config/db.js';
 
@@ -40,26 +41,104 @@ export async function listar({ idEntrenador, idCliente = null }) {
   );
 }
 
-/** Devuelve una rutina con sus ejercicios y parámetros, o null. */
+/** Composición guardada en una versión, en su orden. Con una conexión de
+ *  transacción hace una lectura actual y bloqueante. */
+async function listarEjerciciosDeVersion(idRutina, numero, conexion = null) {
+  const sql = `SELECT id_version_ejercicio AS id_rutina_ejercicio, id_ejercicio, orden,
+            series, repeticiones, peso_recomendado, descanso_segundos, instrucciones,
+            nombre_ejercicio AS nombre, descripcion_ejercicio AS descripcion, grupo_muscular
+     FROM rutina_version_ejercicios
+     WHERE id_rutina = ? AND numero_version = ?
+     ORDER BY orden, id_version_ejercicio${conexion ? ' FOR UPDATE' : ''}`;
+  if (!conexion) return consultar(sql, [idRutina, numero]);
+  const [filas] = await conexion.query(sql, [idRutina, numero]);
+  return filas;
+}
+
+/** Devuelve la rutina con la composición de su versión actual, o null. */
 export async function obtenerPorId(id) {
   const filas = await consultar(
-    `SELECT ${COLUMNAS_LISTADO} ${JOINS} WHERE r.id_rutina = ?`,
+    `SELECT ${COLUMNAS_LISTADO},
+            (SELECT MAX(v.numero_version) FROM rutina_versiones v
+              WHERE v.id_rutina = r.id_rutina) AS version_actual
+     ${JOINS} WHERE r.id_rutina = ?`,
     [id]
   );
   const rutina = filas[0] || null;
   if (!rutina) return null;
 
-  const ejercicios = await consultar(
-    `SELECT er.id_rutina_ejercicio, er.id_ejercicio, er.orden, er.series,
-            er.repeticiones, er.peso_recomendado, er.descanso_segundos,
-            er.instrucciones, e.nombre, e.grupo_muscular
-     FROM ejercicio_rutina er
-     JOIN ejercicios e ON e.id_ejercicio = er.id_ejercicio
-     WHERE er.id_rutina = ?
-     ORDER BY er.orden`,
-    [id]
-  );
+  const ejercicios = await listarEjerciciosDeVersion(id, rutina.version_actual);
   return { ...rutina, ejercicios };
+}
+
+const COLUMNAS_VERSION = 'numero_version, nombre, id_entrenador, origen, fecha_version';
+
+/** Versiones de la rutina, de la más reciente a la más antigua. */
+export async function listarVersiones(idRutina) {
+  return consultar(
+    `SELECT ${COLUMNAS_VERSION} FROM rutina_versiones
+     WHERE id_rutina = ? ORDER BY numero_version DESC`,
+    [idRutina]
+  );
+}
+
+/** Una versión con su composición, o null. */
+export async function obtenerVersion(idRutina, numero) {
+  const filas = await consultar(
+    `SELECT ${COLUMNAS_VERSION} FROM rutina_versiones
+     WHERE id_rutina = ? AND numero_version = ?`,
+    [idRutina, numero]
+  );
+  if (!filas[0]) return null;
+  return { ...filas[0], ejercicios: await listarEjerciciosDeVersion(idRutina, numero) };
+}
+
+/** Bloquea la rutina y devuelve su versión actual con la composición, para que
+ *  dos ediciones simultáneas no calculen el mismo número. */
+export async function bloquearVersionActual(idRutina, conexion) {
+  await conexion.query('SELECT id_rutina FROM rutinas WHERE id_rutina = ? FOR UPDATE', [idRutina]);
+  const [filas] = await conexion.query(
+    `SELECT ${COLUMNAS_VERSION} FROM rutina_versiones
+     WHERE id_rutina = ? ORDER BY numero_version DESC LIMIT 1 FOR UPDATE`,
+    [idRutina]
+  );
+  if (!filas[0]) return null;
+  const ejercicios = await listarEjerciciosDeVersion(idRutina, filas[0].numero_version, conexion);
+  return { ...filas[0], ejercicios };
+}
+
+/** Inserta una versión inmutable y copia en ella los datos del catálogo. */
+export async function crearVersion(
+  { idRutina, numero, nombre, idEntrenador, origen, ejercicios },
+  conexion
+) {
+  await conexion.execute(
+    `INSERT INTO rutina_versiones
+       (id_rutina, numero_version, nombre, id_entrenador, origen)
+     VALUES (?, ?, ?, ?, ?)`,
+    [idRutina, numero, nombre, idEntrenador, origen]
+  );
+  for (const fila of ejercicios) {
+    await conexion.execute(
+      `INSERT INTO rutina_version_ejercicios
+         (id_rutina, numero_version, id_ejercicio, orden, nombre_ejercicio,
+          descripcion_ejercicio, grupo_muscular, series, repeticiones,
+          peso_recomendado, descanso_segundos, instrucciones)
+       SELECT ?, ?, id_ejercicio, ?, nombre, descripcion, grupo_muscular, ?, ?, ?, ?, ?
+       FROM ejercicios WHERE id_ejercicio = ?`,
+      [
+        idRutina,
+        numero,
+        fila.orden,
+        fila.series,
+        fila.repeticiones,
+        fila.peso_recomendado,
+        fila.descanso_segundos,
+        fila.instrucciones,
+        fila.id_ejercicio,
+      ]
+    );
+  }
 }
 
 /** Indica si el entrenador tiene una asignación vigente con el cliente
@@ -95,31 +174,6 @@ export async function actualizar(id, { nombre }, conexion = null) {
     [nombre, id]
   );
   return resultado.affectedRows > 0;
-}
-
-/** Reemplaza la lista de ejercicios de la rutina (borrado lógico de filas
- *  dependientes + INSERT de las nuevas apariciones). Acepta transacción. */
-export async function reemplazarEjercicios(idRutina, ejercicios, conexion = null) {
-  const destino = conexion || obtenerPool();
-  await destino.execute('DELETE FROM ejercicio_rutina WHERE id_rutina = ?', [idRutina]);
-  for (const fila of ejercicios) {
-    await destino.execute(
-      `INSERT INTO ejercicio_rutina
-         (id_rutina, id_ejercicio, orden, series, repeticiones,
-          peso_recomendado, descanso_segundos, instrucciones)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        idRutina,
-        fila.id_ejercicio,
-        fila.orden,
-        fila.series,
-        fila.repeticiones,
-        fila.peso_recomendado,
-        fila.descanso_segundos,
-        fila.instrucciones,
-      ]
-    );
-  }
 }
 
 /**

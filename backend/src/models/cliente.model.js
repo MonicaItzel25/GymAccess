@@ -51,12 +51,16 @@ export async function obtenerPorCorreo(correo) {
 }
 
 /** Inserta un cliente y devuelve su identificador. */
-export async function crear({ nombre, apellido, correo, telefono, direccion, estado = 'activo' }) {
-  const resultado = await ejecutar(
-    `INSERT INTO clientes (nombre, apellido, correo, telefono, direccion, estado)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-    [nombre, apellido, correo ?? null, telefono ?? null, direccion ?? null, estado]
-  );
+export async function crear(
+  { nombre, apellido, correo, telefono, direccion, estado = 'activo' },
+  conexion = null
+) {
+  const sql = `INSERT INTO clientes (nombre, apellido, correo, telefono, direccion, estado)
+     VALUES (?, ?, ?, ?, ?, ?)`;
+  const valores = [nombre, apellido, correo ?? null, telefono ?? null, direccion ?? null, estado];
+  const resultado = conexion
+    ? (await conexion.execute(sql, valores))[0]
+    : await ejecutar(sql, valores);
   return resultado.insertId;
 }
 

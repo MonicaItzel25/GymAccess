@@ -88,6 +88,13 @@ export const reglasIdRutina = [
     .withMessage('El identificador de la rutina debe ser un número entero positivo'),
 ];
 
+/** Número de versión de una rutina. */
+export const reglasNumeroVersion = [
+  param('numero')
+    .isInt({ gt: 0 })
+    .withMessage('El número de versión debe ser un número entero positivo'),
+];
+
 /** Filtro opcional de listado por cliente. */
 export const reglasListarRutinas = [
   query('cliente')

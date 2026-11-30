@@ -29,6 +29,8 @@ import MiProgreso from './pages/MiProgreso';
 import Dashboard from './pages/Dashboard';
 import PersonalAsignado from './pages/PersonalAsignado';
 import Auditoria from './pages/Auditoria';
+import AvisoPrivacidad from './pages/AvisoPrivacidad';
+import AceptacionAviso from './components/AceptacionAviso';
 
 /** Envuelve las rutas que requieren sesión iniciada. */
 function RutaProtegida() {
@@ -42,7 +44,11 @@ function RutaProtegida() {
     return <Navigate to="/login" replace />;
   }
 
-  return <Layout />;
+  return (
+    <AceptacionAviso>
+      <Layout />
+    </AceptacionAviso>
+  );
 }
 
 /** Restringe una ruta a roles concretos de la interfaz.
@@ -59,6 +65,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      {/* Público (Sprint 5, US-S5-01). */}
+      <Route path="/aviso-privacidad" element={<AvisoPrivacidad />} />
       <Route element={<RutaProtegida />}>
         <Route path="/" element={<Inicio />} />
         <Route

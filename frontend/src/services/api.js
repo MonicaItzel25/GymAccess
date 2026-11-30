@@ -84,6 +84,20 @@ export const api = {
       body: JSON.stringify({ correo, password }),
     }),
   perfil: () => solicitud('/auth/me'),
+  // --- Privacidad (Sprint 5) ---
+  obtenerAviso: () => solicitudSinToken('/privacidad/aviso'),
+  miAceptacion: () => solicitud('/privacidad/mi-aceptacion'),
+  aceptarAviso: (version) =>
+    solicitud('/privacidad/mi-aceptacion', { method: 'POST', body: JSON.stringify({ version }) }),
+  estadoConsentimientos: (idCliente) => solicitud(`/clientes/${idCliente}/consentimientos/estado`),
+  registrarConsentimiento: (idCliente, tipo, version) =>
+    solicitud(`/clientes/${idCliente}/consentimientos`, {
+      method: 'POST',
+      body: JSON.stringify({ tipo, version }),
+    }),
+  listarConsentimientos: (idCliente) => solicitud(`/clientes/${idCliente}/consentimientos`),
+  revocarBiometrico: (idCliente) =>
+    solicitud(`/clientes/${idCliente}/consentimientos/biometrico/revocacion`, { method: 'POST' }),
   listarUsuarios: () => solicitud('/usuarios'),
   crearUsuario: (datos) =>
     solicitud('/usuarios', {
@@ -242,6 +256,8 @@ export const api = {
   listarRutinas: (cliente = null) =>
     solicitud(cliente ? `/rutinas?cliente=${cliente}` : '/rutinas'),
   obtenerRutina: (id) => solicitud(`/rutinas/${id}`),
+  listarVersionesRutina: (id) => solicitud(`/rutinas/${id}/versiones`),
+  obtenerVersionRutina: (id, numero) => solicitud(`/rutinas/${id}/versiones/${numero}`),
   crearRutina: (datos) =>
     solicitud('/rutinas', {
       method: 'POST',

@@ -4,6 +4,9 @@
 
 import * as modelo from '../models/cliente.model.js';
 import * as auditoria from './auditoria.service.js';
+import * as consentimientoModelo from '../models/consentimiento.model.js';
+import { exigirVersionVigente } from './privacidad.service.js';
+import { obtenerPool } from '../config/db.js';
 import { ErrorServicio } from '../utils/errorServicio.js';
 
 /**
@@ -61,7 +64,7 @@ export async function obtener(id, { basico = false } = {}) {
 /** Registra un cliente; el correo no puede duplicarse (FR-020, spec Sprint 1).
  *  Audita creación, rechazos y fallos con el actor indicado (A11). */
 export async function crear(
-  { nombre, apellido, correo, telefono, direccion, estado = 'activo' },
+  { nombre, apellido, correo, telefono, direccion, estado = 'activo', consentimiento },
   idUsuario = null
 ) {
   return conAuditoria({
@@ -69,19 +72,37 @@ export async function crear(
     accion: 'crear_cliente',
     descripcion: `Cliente "${nombre} ${apellido}" creado`,
     operacion: async () => {
+      // Sin aceptación del aviso vigente no hay alta (US-S5-02).
+      exigirVersionVigente(consentimiento?.version);
       const correoLimpio = correo ? correo.trim() : null;
       if (correoLimpio && (await modelo.correoExisteEnOtro(correoLimpio))) {
         throw new ErrorServicio('El correo ya está registrado', 409);
       }
 
-      const id = await modelo.crear({
-        nombre,
-        apellido,
-        correo: correoLimpio || null,
-        telefono: telefono || null,
-        direccion: direccion || null,
-        estado,
-      });
+      // Cliente y consentimiento se guardan juntos o ninguno.
+      const conexion = await obtenerPool().getConnection();
+      let id;
+      try {
+        await conexion.beginTransaction();
+        id = await modelo.crear({
+          nombre,
+          apellido,
+          correo: correoLimpio || null,
+          telefono: telefono || null,
+          direccion: direccion || null,
+          estado,
+        }, conexion);
+        await consentimientoModelo.insertar({
+          tipo: 'datos_cliente', idCliente: id, version: consentimiento.version,
+          idUsuarioRegistro: idUsuario,
+        }, conexion);
+        await conexion.commit();
+      } catch (error) {
+        await conexion.rollback().catch(() => {});
+        throw error;
+      } finally {
+        conexion.release();
+      }
 
       return modelo.obtenerPorId(id);
     },

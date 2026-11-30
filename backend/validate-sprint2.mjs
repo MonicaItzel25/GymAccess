@@ -167,6 +167,7 @@ async function principal() {
       .send({
         nombre: 'Cliente',
         apellido: 'Validación A',
+        consentimiento: { version: 'v1' },
         correo: 'cliente-a@prueba.com',
         telefono: '555-1001',
         direccion: 'Calle Validación 1',

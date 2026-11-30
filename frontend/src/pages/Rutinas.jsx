@@ -3,12 +3,13 @@
 // El entrenador crea, modifica y activa/desactiva rutinas SOLO para clientes
 // con asignación vigente (FR-014, Q1/FR-017): el backend valida la vigencia
 // (FR-032) y la lista de clientes proviene de SUS asignaciones. Una única
-// rutina activa por cliente (Q5); las versiones antiguas se conservan como
-// historial sin borrado físico (FR-015, FR-017). ES Modules (JSX).
+// rutina activa por cliente (Q5); cada cambio crea una versión consultable en
+// el historial, sin borrado físico (FR-015, FR-017). ES Modules (JSX).
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
+import HistorialRutina from '../components/HistorialRutina';
 
 const FILA_INICIAL = {
   id_ejercicio: '',
@@ -32,6 +33,8 @@ export default function Rutinas() {
   const [editando, setEditando] = useState(null); // id de la rutina en edición
   const [error, setError] = useState('');
   const [exito, setExito] = useState('');
+  const [history, setHistory] = useState(null); // rutina cuyo historial se muestra
+  const [savedCount, setSavedCount] = useState(0);
 
   async function cargar() {
     try {
@@ -128,6 +131,7 @@ export default function Rutinas() {
       setNombre('');
       setIdCliente('');
       setFilas([{ ...FILA_INICIAL }]);
+      setSavedCount((count) => count + 1);
       await cargar();
     } catch (e) {
       setError(e.message);
@@ -311,6 +315,7 @@ export default function Rutinas() {
                 <td>{rutina.estado === 'activa' ? 'Activa' : 'Inactiva'}</td>
                 <td>
                   <button type="button" onClick={() => prepararEdicion(rutina)}>Editar</button>{' '}
+                  <button type="button" onClick={() => setHistory(rutina)}>Historial</button>{' '}
                   {rutina.estado === 'activa' ? (
                     <button type="button" onClick={() => alternarEstado(rutina)}>Desactivar</button>
                   ) : (
@@ -322,6 +327,15 @@ export default function Rutinas() {
           </tbody>
         </table>
       </section>
+
+      {history && (
+        <HistorialRutina
+          // Se vuelve a cargar si la rutina se modifica con el historial abierto.
+          key={`${history.id_rutina}-${savedCount}`}
+          routine={rutinas.find((r) => r.id_rutina === history.id_rutina) ?? history}
+          onClose={() => setHistory(null)}
+        />
+      )}
     </>
   );
 }

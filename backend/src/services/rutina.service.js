@@ -5,9 +5,9 @@
 // modificar, incluso cuando la rutina la creó otro entrenador (FR-014, FR-017,
 // RN-005, Clarification Q1); perfil de entrenador activo (FR-003); ejercicios
 // `inactivo` no entran en rutinas nuevas (RN-008); una única rutina activa por
-// cliente en transacción con bloqueo (Q5, research R-03); historial = filas
-// distintas conservadas sin borrado físico (FR-015, R-04); crear, modificar y
-// cambiar estado en auditoría (FR-018). ES Modules.
+// cliente en transacción con bloqueo (Q5, research R-03); cada cambio de nombre
+// o composición crea una versión inmutable (FR-015); crear, modificar y cambiar
+// estado en auditoría (FR-018). ES Modules.
 
 import * as modelo from '../models/rutina.model.js';
 import * as ejercicioModelo from '../models/ejercicio.model.js';
@@ -98,6 +98,20 @@ async function validarEjercicios(ejercicios, conservables = null) {
   return filas;
 }
 
+/** Representación comparable de una composición. */
+function firmaComposicion(filas) {
+  const numero = (valor) => (valor === null || valor === undefined ? null : Number(valor));
+  return JSON.stringify(
+    [...filas]
+      .sort((a, b) => a.orden - b.orden)
+      .map((fila) => [
+        Number(fila.id_ejercicio), Number(fila.orden), Number(fila.series),
+        Number(fila.repeticiones), numero(fila.peso_recomendado),
+        numero(fila.descanso_segundos), fila.instrucciones || null,
+      ])
+  );
+}
+
 /** Lista las rutinas de los clientes con asignación vigente del entrenador. */
 export async function listar({ idCliente = null, usuario }) {
   const perfil = await perfilActivo(usuario);
@@ -113,6 +127,22 @@ export async function obtenerPorId(id, usuario) {
   const perfil = await perfilActivo(usuario);
   await exigirAsignacionVigente(perfil, rutina.id_cliente);
   return rutina;
+}
+
+/** Historial de versiones; mismos permisos que el detalle de la rutina. */
+export async function listarVersiones(id, usuario) {
+  await obtenerPorId(id, usuario);
+  return modelo.listarVersiones(id);
+}
+
+/** Una versión, anterior o actual, con su composición. */
+export async function obtenerVersion(id, numero, usuario) {
+  await obtenerPorId(id, usuario);
+  const version = await modelo.obtenerVersion(id, numero);
+  if (!version) {
+    throw new ErrorServicio('Versión no encontrada', 404);
+  }
+  return version;
 }
 
 /** Crea una rutina con sus ejercicios (FR-014, FR-016); auditoría (FR-018). */
@@ -136,7 +166,10 @@ export async function crear({ idCliente, nombre, ejercicios, usuario }, idUsuari
   const conexion = await modelo.iniciarTransaccion();
   try {
     const id = await modelo.crear({ idCliente, idEntrenador: perfil.id_entrenador, nombre }, conexion);
-    await modelo.reemplazarEjercicios(id, filas, conexion);
+    await modelo.crearVersion({
+      idRutina: id, numero: 1, nombre, idEntrenador: perfil.id_entrenador,
+      origen: 'creacion', ejercicios: filas,
+    }, conexion);
     await modelo.confirmarTransaccion(conexion);
 
     await auditoria.registrarAccion({
@@ -155,9 +188,9 @@ export async function crear({ idCliente, nombre, ejercicios, usuario }, idUsuari
 }
 
 /**
- * Modifica nombre y/o lista de ejercicios (FR-017). Los cambios quedan en la
- * misma fila con `fecha_actualizacion` y el rastro en auditoría (R-04, FR-018);
- * el historial de versiones no se toca.
+ * Modifica nombre y/o lista de ejercicios (FR-017). Si algo cambia respecto de
+ * la versión actual se crea la siguiente (FR-015) y las anteriores quedan
+ * intactas; guardar sin cambios no crea versión. Auditoría (FR-018).
  */
 export async function modificar(id, { nombre = null, ejercicios = null }, usuario, idUsuarioAccion = null) {
   const rutina = await modelo.obtenerPorId(id);
@@ -165,45 +198,54 @@ export async function modificar(id, { nombre = null, ejercicios = null }, usuari
     throw new ErrorServicio('Rutina no encontrada', 404);
   }
   const perfil = await perfilActivo(usuario);
+  const rechazar = (error) => registrarRechazo(
+    'modificar_rutina', `Modificación rechazada de rutina #${id}: ${error.message}`, idUsuarioAccion
+  );
   try {
     await exigirAsignacionVigente(perfil, rutina.id_cliente);
   } catch (error) {
-    await registrarRechazo('modificar_rutina', `Modificación rechazada de rutina #${id}: ${error.message}`, idUsuarioAccion);
+    await rechazar(error);
     throw error;
   }
 
   const nombreFinal = nombre ?? rutina.nombre;
-  let filas = null;
-  if (ejercicios !== null) {
-    try {
-      filas = await validarEjercicios(ejercicios, contarApariciones(rutina.ejercicios));
-    } catch (error) {
-      await registrarRechazo('modificar_rutina', `Modificación rechazada de rutina #${id}: ${error.message}`, idUsuarioAccion);
-      throw error;
-    }
-  }
-
+  let numeroNuevo = null;
   const conexion = await modelo.iniciarTransaccion();
   try {
-    await modelo.actualizar(id, { nombre: nombreFinal }, conexion);
-    if (filas) {
-      await modelo.reemplazarEjercicios(id, filas, conexion);
+    const actual = await modelo.bloquearVersionActual(id, conexion);
+    const anteriores = actual?.ejercicios ?? [];
+    const filas = ejercicios === null
+      ? anteriores
+      : await validarEjercicios(ejercicios, contarApariciones(anteriores));
+    const sinCambios = actual !== null
+      && actual.nombre === nombreFinal
+      && firmaComposicion(anteriores) === firmaComposicion(filas);
+    if (!sinCambios) {
+      numeroNuevo = (actual?.numero_version ?? 0) + 1;
+      await modelo.crearVersion({
+        idRutina: id, numero: numeroNuevo, nombre: nombreFinal,
+        idEntrenador: perfil.id_entrenador, origen: 'modificacion', ejercicios: filas,
+      }, conexion);
+      await modelo.actualizar(id, { nombre: nombreFinal }, conexion);
     }
     await modelo.confirmarTransaccion(conexion);
-
-    await auditoria.registrarAccion({
-      idUsuario: idUsuarioAccion,
-      accion: 'modificar_rutina',
-      modulo: 'rutinas',
-      resultado: 'exitoso',
-      descripcion: `Rutina #${id} '${nombreFinal}' modificada${filas ? ` (${filas.length} ejercicio(s))` : ''}`,
-    });
-
-    return modelo.obtenerPorId(id);
   } catch (error) {
     await modelo.revertirTransaccion(conexion).catch(() => {});
+    if (error instanceof ErrorServicio) await rechazar(error);
     throw error;
   }
+
+  await auditoria.registrarAccion({
+    idUsuario: idUsuarioAccion,
+    accion: 'modificar_rutina',
+    modulo: 'rutinas',
+    resultado: 'exitoso',
+    descripcion: numeroNuevo
+      ? `Rutina #${id} '${nombreFinal}' modificada (versión ${numeroNuevo})`
+      : `Rutina #${id} '${nombreFinal}' guardada sin cambios`,
+  });
+
+  return modelo.obtenerPorId(id);
 }
 
 /**

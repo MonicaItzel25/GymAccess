@@ -18,7 +18,7 @@ Fuente de la migración: `database/migrations/007_crear_tablas_sprint3.sql` (nue
 Perfil profesional vinculado en exclusiva a una cuenta con rol `entrenador` (FR-001, RN-002). El nombre completo NO se duplica: procede de `usuarios.nombre`.
 
 | Campo | Tipo | Restricciones |
-|---|---|---|
+|---|---|---|--
 | `id_entrenador` | `INT AUTO_INCREMENT` | PRIMARY KEY |
 | `id_usuario` | `INT NOT NULL` | UNIQUE (`uq_entrenadores_usuario`), FK → `usuarios(id_usuario)` |
 | `especialidad` | `VARCHAR(150) NULL` | Especialidad o descripción profesional (FR-002) |
@@ -37,7 +37,7 @@ Perfil profesional vinculado en exclusiva a una cuenta con rol `entrenador` (FR-
 Relación entrenador–cliente por periodo de seguimiento (US-S3-02). Un cliente puede tener varias en el historial, como máximo una vigente (FR-006, RN-003).
 
 | Campo | Tipo | Restricciones |
-|---|---|---|
+|---|---|---|---
 | `id_asignacion` | `INT AUTO_INCREMENT` | PRIMARY KEY |
 | `id_cliente` | `INT NOT NULL` | FK → `clientes(id_cliente)` |
 | `id_entrenador` | `INT NOT NULL` | FK → `entrenadores(id_entrenador)` |
@@ -62,7 +62,7 @@ Relación entrenador–cliente por periodo de seguimiento (US-S3-02). Un cliente
 Catálogo independiente y reutilizable por múltiples rutinas (US-S3-08, FR-010).
 
 | Campo | Tipo | Restricciones |
-|---|---|---|
+|---|---|---|--
 | `id_ejercicio` | `INT AUTO_INCREMENT` | PRIMARY KEY |
 | `nombre` | `VARCHAR(100) NOT NULL` | UNIQUE (`uq_ejercicios_nombre`) — evita duplicados en el catálogo compartido |
 | `descripcion` | `VARCHAR(255) NOT NULL` | Descripción del ejercicio (US-S3-08.1) |
@@ -83,7 +83,7 @@ Plan de entrenamiento de un cliente creado por un entrenador, con historial de v
 ### 4.1 `rutinas`
 
 | Campo | Tipo | Restricciones |
-|---|---|---|
+|---|---|---|--
 | `id_rutina` | `INT AUTO_INCREMENT` | PRIMARY KEY |
 | `id_cliente` | `INT NOT NULL` | FK → `clientes(id_cliente)` |
 | `id_entrenador` | `INT NOT NULL` | FK → `entrenadores(id_entrenador)` — entrenador que la creó (autoría histórica) |
@@ -107,7 +107,7 @@ Plan de entrenamiento de un cliente creado por un entrenador, con historial de v
 Aparición concreta de un ejercicio del catálogo dentro de una rutina, con sus parámetros (FR-016, RN-007).
 
 | Campo | Tipo | Restricciones |
-|---|---|---|
+|---|---|---|---
 | `id_rutina_ejercicio` | `INT AUTO_INCREMENT` | PRIMARY KEY (permite apariciones repetidas del mismo ejercicio dentro de una rutina) |
 | `id_rutina` | `INT NOT NULL` | FK → `rutinas(id_rutina)` |
 | `id_ejercicio` | `INT NOT NULL` | FK → `ejercicios(id_ejercicio)` |
@@ -122,12 +122,23 @@ Aparición concreta de un ejercicio del catálogo dentro de una rutina, con sus 
 
 **Reglas de validación**: al agregar, `ejercicios.estado = 'activo'` (RN-008; si se desactiva después, la fila se conserva intacta). Los parámetros se validan en `express-validator` antes de guardarse (research R-10); errores con mensaje comprensible.
 
+### 4.3 Versiones de rutina (FR-015)
+
+Las añade la migración `008_versionar_rutinas.sql`; el detalle, las claves y la conservación de datos están en [diseno-versionado-rutinas.md](./diseno-versionado-rutinas.md). `ejercicio_rutina` se conserva como copia heredada y ya no recibe escrituras.
+
+| Tabla | Campos | Clave y relaciones |
+|---|---|---|
+| `rutina_versiones` | `id_rutina`, `numero_version`, `nombre VARCHAR(100)`, `id_entrenador`, `origen ENUM('creacion','modificacion','migracion')`, `fecha_version` | PK (`id_rutina`, `numero_version`); FK → `rutinas`, `entrenadores` |
+| `rutina_version_ejercicios` | `id_version_ejercicio`, `id_rutina`, `numero_version`, `id_ejercicio`, `orden`, `nombre_ejercicio`, `descripcion_ejercicio`, `grupo_muscular`, `series`, `repeticiones`, `peso_recomendado`, `descanso_segundos`, `instrucciones` | PK propia; FK → `rutina_versiones`, `ejercicios` |
+
+**Reglas**: la versión actual es la de número mayor; cambiar el nombre o la composición crea una versión y cambiar el estado no; las versiones no se modifican ni se borran; los datos del catálogo se copian en cada versión; el cliente solo consulta la versión actual de su rutina activa.
+
 ## 5. Objetivos — `objetivos`
 
 Meta deportiva de un cliente registrada por el entrenador (US-S3-04, FR-019). Se registran por cliente, no por rutina.
 
 | Campo | Tipo | Restricciones |
-|---|---|---|
+|---|---|---|---
 | `id_objetivo` | `INT AUTO_INCREMENT` | PRIMARY KEY |
 | `id_cliente` | `INT NOT NULL` | FK → `clientes(id_cliente)` |
 | `meta` | `VARCHAR(255) NOT NULL` | Meta descrita (FR-019) |
@@ -150,7 +161,7 @@ Meta deportiva de un cliente registrada por el entrenador (US-S3-04, FR-019). Se
 Entrada periódica de evolución del cliente (US-S3-04, FR-020). Historial completo, sin modificaciones destructivas (US-S3-04.4).
 
 | Campo | Tipo | Restricciones |
-|---|---|---|
+|---|---|---|----
 | `id_progreso` | `INT AUTO_INCREMENT` | PRIMARY KEY |
 | `id_cliente` | `INT NOT NULL` | FK → `clientes(id_cliente)` |
 | `id_objetivo` | `INT NULL` | FK → `objetivos(id_objetivo)` — cuando exista (supuesto del spec) |
@@ -173,7 +184,7 @@ Entrada periódica de evolución del cliente (US-S3-04, FR-020). Historial compl
 No se crea ninguna tabla de indicadores (RN-011): `GET /api/dashboard` calcula al momento sobre las fuentes siguientes (FR-025, FR-027):
 
 | Indicador | Fuente |
-|---|---|
+|---|---|---
 | Clientes totales / nuevos en periodo | `clientes` (`COUNT`, `fecha_registro` en el periodo) |
 | Clientes activos | Vigencia real de `membresias` por fechas y estado (lógica Sprint 2 reutilizada) |
 | Membresías vigentes / por vencer (7 días) / vencidas | `membresias.fecha_inicio`, `membresias.fecha_fin` + hoy (Clarification Q3) |

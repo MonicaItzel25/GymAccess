@@ -6,6 +6,7 @@
 
 import bcrypt from 'bcrypt';
 import { obtenerPool } from '../../src/config/db.js';
+import { getNotice } from '../../src/services/aviso.service.js';
 
 // ?? Guard de seguridad (T007): ninguna operación destructiva ni de escritura se
 // ejecuta contra una base distinta de `gym_db_pruebas`. Protege `gym_db` aunque
@@ -38,6 +39,8 @@ export async function vaciarTablas() {
   const pool = obtenerPool();
   // Tablas del Sprint 3 primero (dependen de usuarios, clientes y entrenadores).
   await pool.execute('DELETE FROM progresos');
+  await pool.execute('DELETE FROM rutina_version_ejercicios');
+  await pool.execute('DELETE FROM rutina_versiones');
   await pool.execute('DELETE FROM ejercicio_rutina');
   await pool.execute('DELETE FROM rutinas');
   await pool.execute('DELETE FROM objetivos');
@@ -47,6 +50,7 @@ export async function vaciarTablas() {
   // Tablas del Sprint 2 (dependen de usuarios y clientes).
   await pool.execute('DELETE FROM auditoria');
   await pool.execute('DELETE FROM accesos');
+  await pool.execute('DELETE FROM consentimientos');
   await pool.execute('DELETE FROM rostros');
   // Tablas del Sprint 1.
   await pool.execute('DELETE FROM pagos');
@@ -62,6 +66,8 @@ export async function insertarUsuario({
   password = 'Prueba1234',
   rol = 'recepcionista',
   estado = 'activo',
+  // El personal de prueba ya aceptó el aviso vigente, salvo que se indique.
+  aceptaAviso = true,
 } = {}) {
   verificarBasePruebas();
   const hash = await bcrypt.hash(password, 10);
@@ -70,6 +76,13 @@ export async function insertarUsuario({
      VALUES (?, ?, ?, ?, ?)`,
     [nombre, correo, hash, rol, estado]
   );
+  if (aceptaAviso && rol !== 'cliente') {
+    await obtenerPool().execute(
+      `INSERT INTO consentimientos (tipo, id_usuario_titular, version_aviso)
+       VALUES ('personal', ?, ?)`,
+      [resultado.insertId, getNotice().version]
+    );
+  }
   return resultado.insertId;
 }
 
@@ -81,6 +94,8 @@ export async function insertarCliente({
   telefono = '555-0000',
   direccion = 'Calle Falsa 123',
   estado = 'activo',
+  // Consentimientos que el cliente de prueba ya otorgó.
+  consentimientos = ['datos_cliente', 'biometrico'],
 } = {}) {
   verificarBasePruebas();
   const [resultado] = await obtenerPool().execute(
@@ -88,6 +103,12 @@ export async function insertarCliente({
      VALUES (?, ?, ?, ?, ?, ?)`,
     [nombre, apellido, correo, telefono, direccion, estado]
   );
+  for (const tipo of consentimientos) {
+    await obtenerPool().execute(
+      'INSERT INTO consentimientos (tipo, id_cliente, version_aviso) VALUES (?, ?, ?)',
+      [tipo, resultado.insertId, getNotice().version]
+    );
+  }
   return resultado.insertId;
 }
 

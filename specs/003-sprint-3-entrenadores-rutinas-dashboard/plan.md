@@ -18,7 +18,7 @@ El enfoque técnico reutiliza la arquitectura en capas consolidada en los Sprint
 
 **Dependencias principales**: Express 4.21, express-validator 7, mysql2 3, jsonwebtoken 9, bcrypt 5 (backend); React 18.3, React Router 6.28, Vite 5.4 (frontend). El sprint no introduce dependencias nuevas (constitución I: tecnologías externas solo con justificación previa).
 
-**Persistencia**: MySQL con migraciones versionadas en `database/migrations/` (001–006 existentes e intocables). El sprint crea la migración `007_crear_tablas_sprint3.sql` (siguiente número disponible) y la aplica SOLO en `gym_db_pruebas` mediante `node --env-file=.env.test ../database/migrate.mjs` ejecutado desde `backend/`: el `--env-file` precarga `DB_NAME=gym_db_pruebas` en el entorno y `migrate.mjs` no sobreescribe variables ya definidas. Prohibido ejecutar `npm run migrar` sin `.env.test` (conectaría con `backend/.env` apuntando a `gym_db` de producción). `gym_db` no se opera en este sprint.
+**Persistencia**: MySQL con migraciones versionadas en `database/migrations/` (001–006 existentes e intocables). El sprint crea las migraciones `007_crear_tablas_sprint3.sql` y `008_versionar_rutinas.sql` (historial de versiones, FR-015) y la aplica SOLO en `gym_db_pruebas` mediante `node --env-file=.env.test ../database/migrate.mjs` ejecutado desde `backend/`: el `--env-file` precarga `DB_NAME=gym_db_pruebas` en el entorno y `migrate.mjs` no sobreescribe variables ya definidas. Prohibido ejecutar `npm run migrar` sin `.env.test` (conectaría con `backend/.env` apuntando a `gym_db` de producción). `gym_db` no se opera en este sprint.
 
 **Pruebas**: backend — Vitest + supertest, ejecutadas con `npm test` (`node --env-file=.env.test ./node_modules/vitest/vitest.mjs run`); frontend — Vitest + Testing Library + jsdom con `npm test`. Tras cada `npm test` la BD de pruebas queda vacía y se re-siembra con `node --env-file=.env.test validate-sprint2.mjs`.
 
@@ -39,7 +39,7 @@ El enfoque técnico reutiliza la arquitectura en capas consolidada en los Sprint
 *GATE: debe superarse antes de la investigación de la Fase 0. Se vuelve a comprobar tras el diseño de la Fase 1.*
 
 | Principio | Requisito aplicable al sprint | Estado |
-|---|---|---|
+|---|---|---|--
 | I. Arquitectura por capas con API REST | Las pantallas nuevas consumen únicamente la API; solo el backend toca MySQL; sin dependencias nuevas injustificadas | CUMPLE |
 | II. Backend como única autoridad | Todo endpoint nuevo usa `autenticar` + `autorizar(...roles)` y valida la relación con el recurso (asignación vigente); la interfaz solo oculta opciones (FR-032) | CUMPLE |
 | III. Persistencia migrable y auditable | Migración 007 nueva sin editar 001–006; PK/FK/restricciones únicas/`NOT NULL`/índices; sin tablas derivadas (RN-011); sin borrados físicos (FR-036); transacciones en operaciones multi-fila (activación de rutina, alta de asignación); auditoría no editable (FR-031) | CUMPLE |

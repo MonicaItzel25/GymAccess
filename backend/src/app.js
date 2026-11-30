@@ -25,6 +25,8 @@ import objetivoRoutes from './routes/objetivo.routes.js';
 import progresoRoutes from './routes/progreso.routes.js';
 import miEntrenamientoRoutes from './routes/miEntrenamiento.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
+import { privacidadRoutes, consentimientoRoutes } from './routes/privacidad.routes.js';
+import { requirePrivacyNotice } from './middlewares/privacyNotice.js';
 
 /**
  * @param {{ frontendDir?: string | null }} [opciones] Carpeta del frontend
@@ -39,6 +41,11 @@ export function crearApp({ frontendDir = null } = {}) {
   app.get('/api/health', (req, res) => {
     res.json({ ok: true, data: { status: 'up' } });
   });
+
+  // Privacidad (Sprint 5): el personal acepta el aviso antes de continuar.
+  app.use('/api', requirePrivacyNotice);
+  app.use('/api/privacidad', privacidadRoutes);
+  app.use('/api/clientes', consentimientoRoutes);
 
   // Rutas montadas por fase:
   //   Fase 3 (US1): /api/auth        → auth.routes.js
