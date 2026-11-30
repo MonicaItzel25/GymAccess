@@ -28,7 +28,12 @@ export default function AvisoPrivacidad() {
       )}
       {!notice && !error && <p>Cargando el aviso…</p>}
       {notice && <AvisoTexto notice={notice} />}
-      <p><a href="/">Volver al sistema</a></p>
+      <div className="aviso-acciones">
+        <a href="/">Volver al sistema</a>
+        {notice && (
+          <button type="button" onClick={() => window.print()}>Imprimir o guardar como PDF</button>
+        )}
+      </div>
     </main>
     <PiePagina />
     </div>
