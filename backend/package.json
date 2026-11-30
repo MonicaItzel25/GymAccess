@@ -12,7 +12,8 @@
     "dev": "node --watch src/server.js",
     "test": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs run",
     "test:watch": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs",
-    "migrar": "node ../database/migrate.mjs"
+    "migrar": "node ../database/migrate.mjs",
+    "init:produccion": "node --env-file=.env.production ../database/init-produccion.mjs"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

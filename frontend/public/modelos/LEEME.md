@@ -15,5 +15,6 @@ Son aproximadamente 6 MB y se descargan **solo una vez**. El frontend los sirve
 estáticamente y `CapturaRostro.jsx` los carga en el navegador. Ver
 `specs/002-sprint-2-membresias-pagos-reconocimiento-acceso/quickstart.md`.
 
-> Estos binarios de pesos no se versionan en este repositorio; el `.gitignore`
-> los excluye salvo este archivo de instrucciones.
+> Desde el Sprint 6 los pesos se versionan en este repositorio para que el
+> despliegue los incluya sin descargas adicionales. `.gitattributes` los marca
+> como binarios.

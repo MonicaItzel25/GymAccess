@@ -1,0 +1,2 @@
+# Los pesos de los modelos faciales son binarios: git no debe convertirlos.
+frontend/public/modelos/*-shard* binary

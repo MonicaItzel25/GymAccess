@@ -13,10 +13,16 @@
 
 -- 1. Columnas nuevas. `origen` por defecto 'kiosco' para que el backfill
 --    implícito describa correctamente los registros existentes.
+--    Cada paso va en su propia sentencia: TiDB no permite referenciar en un
+--    ALTER TABLE una columna creada por esa misma sentencia.
 ALTER TABLE accesos
   ADD COLUMN id_usuario INT NULL,
-  ADD COLUMN origen ENUM('kiosco','manual') NOT NULL DEFAULT 'kiosco',
-  ADD KEY idx_accesos_usuario (id_usuario),
+  ADD COLUMN origen ENUM('kiosco','manual') NOT NULL DEFAULT 'kiosco';
+
+ALTER TABLE accesos
+  ADD KEY idx_accesos_usuario (id_usuario);
+
+ALTER TABLE accesos
   ADD CONSTRAINT fk_accesos_usuario
     FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario)
     ON DELETE RESTRICT ON UPDATE CASCADE;

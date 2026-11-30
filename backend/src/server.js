@@ -3,11 +3,14 @@
 // en el puerto configurado. ES Modules.
 
 import 'dotenv/config';
+import { fileURLToPath } from 'node:url';
 import { crearApp } from './app.js';
+import { resolvePort, resolveFrontendDir } from './config/runtime.js';
 
-const puerto = Number(process.env.PUERTO || 3001);
-const app = crearApp();
+const distDir = fileURLToPath(new URL('../../frontend/dist', import.meta.url));
+const puerto = resolvePort(process.env);
+const app = crearApp({ frontendDir: resolveFrontendDir(process.env, distDir) });
 
 app.listen(puerto, () => {
-  console.log(`Servidor del gimnasio escuchando en http://127.0.0.1:${puerto}`);
+  console.log(`Servidor del gimnasio escuchando en el puerto ${puerto}`);
 });

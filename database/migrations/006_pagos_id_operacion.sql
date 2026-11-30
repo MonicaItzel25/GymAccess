@@ -14,6 +14,10 @@
 -- seleccionada (`gym_db_pruebas` con `.env.test`). Fuente: data-model.md §3.3,
 -- research.md R3, contrato §2.3.
 
+-- Dos sentencias: TiDB no permite indexar una columna creada en el mismo
+-- ALTER TABLE.
 ALTER TABLE pagos
-  ADD COLUMN id_operacion VARCHAR(100) NULL,
+  ADD COLUMN id_operacion VARCHAR(100) NULL;
+
+ALTER TABLE pagos
   ADD UNIQUE KEY uq_pagos_cliente_operacion (id_cliente, id_operacion);
