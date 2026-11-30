@@ -68,7 +68,7 @@ Contratos REST/JSON de los endpoints nuevos y del endpoint existente ampliado. P
 - Auditoría: `accion = 'crear ejercicio'`, `modulo = 'ejercicios'` (FR-013).
 - **Denegaciones**: `recepcionista` y `cliente` → 403 en escritura (US-S3-08.4); `entrenador` en escritura → 403 (US-S3-08.5, Clarification Q2).
 
-**Efecto de desactivación** (RN-008): el ejercicio `inactivo` no puede agregarse a rutinas nuevas (400 en `POST /api/rutinas`), pero las rutinas existentes lo conservan intactos.
+**Efecto de desactivación** (RN-008): el ejercicio `inactivo` no puede agregarse a rutinas nuevas (400 en `POST /api/rutinas`), pero las rutinas existentes lo conservan intactos. Al editar una rutina (`PUT /api/rutinas/:id`) se admiten los ejercicios desactivados que ya figuran en ella, con las mismas apariciones como máximo; agregar otro o repetirlo responde 400.
 
 ## 4. Rutinas — `/api/rutinas` (entrenador)
 

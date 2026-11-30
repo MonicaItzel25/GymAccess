@@ -46,12 +46,25 @@ async function registrarRechazo(accion, descripcion, idUsuarioAccion) {
   });
 }
 
+/** Cuenta cuántas veces aparece cada ejercicio en las filas de una rutina. */
+function contarApariciones(filas = []) {
+  const apariciones = new Map();
+  for (const fila of filas) {
+    const id = Number(fila.id_ejercicio);
+    apariciones.set(id, (apariciones.get(id) ?? 0) + 1);
+  }
+  return apariciones;
+}
+
 /**
  * Valida las filas de ejercicios contra el catálogo: cada id existe (404) y
- * está `activo` (400, RN-008). Devuelve las filas normalizadas con el orden
- * recibido o, si no viene, la posición (research R-10).
+ * está `activo` (400, RN-008). Al editar, `conservables` indica cuántas veces
+ * puede figurar cada ejercicio ya presente en la rutina: uno desactivado se
+ * conserva, pero no se agrega ni se repite más. Devuelve las filas normalizadas
+ * con el orden recibido o, si no viene, la posición (research R-10).
  */
-async function validarEjercicios(ejercicios) {
+async function validarEjercicios(ejercicios, conservables = null) {
+  const disponibles = new Map(conservables ?? []);
   const filas = [];
   let posicion = 0;
   for (const fila of ejercicios) {
@@ -60,7 +73,16 @@ async function validarEjercicios(ejercicios) {
       throw new ErrorServicio(`Ejercicio no encontrado: #${fila.id_ejercicio}`, 404);
     }
     if (ejercicio.estado !== 'activo') {
-      throw new ErrorServicio('El ejercicio está desactivado y no puede agregarse a rutinas nuevas', 400);
+      const restantes = disponibles.get(Number(fila.id_ejercicio)) ?? 0;
+      if (restantes === 0) {
+        throw new ErrorServicio(
+          conservables
+            ? 'El ejercicio está desactivado y no puede agregarse a la rutina'
+            : 'El ejercicio está desactivado y no puede agregarse a rutinas nuevas',
+          400
+        );
+      }
+      disponibles.set(Number(fila.id_ejercicio), restantes - 1);
     }
     posicion += 1;
     filas.push({
@@ -154,7 +176,7 @@ export async function modificar(id, { nombre = null, ejercicios = null }, usuari
   let filas = null;
   if (ejercicios !== null) {
     try {
-      filas = await validarEjercicios(ejercicios);
+      filas = await validarEjercicios(ejercicios, contarApariciones(rutina.ejercicios));
     } catch (error) {
       await registrarRechazo('modificar_rutina', `Modificación rechazada de rutina #${id}: ${error.message}`, idUsuarioAccion);
       throw error;
