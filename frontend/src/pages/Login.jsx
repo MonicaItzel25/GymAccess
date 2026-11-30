@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import PiePagina from '../components/PiePagina';
+import CarruselInicio from '../components/CarruselInicio';
 
 export default function Login() {
   const { iniciarSesion } = useAuth();
@@ -39,25 +40,15 @@ export default function Login() {
       {/* Panel izquierdo de presentación (FR-028). El estado facial es una
           demostración visual; nunca afirma un resultado real de verificación. */}
       <section className="presentacion" aria-label="Presentación del sistema">
-        <p className="marca-gran">Gimnasio</p>
+        <div className="marca-inicio">
+          <img src="/img/logo-codecraft.png" alt="Logo del equipo CodeCraft" />
+          <p className="marca-gran">GymAccess</p>
+        </div>
         <h2 className="titulo-principal">
           Gestiona tu gimnasio <span className="resalte">en un solo lugar</span>
         </h2>
 
-        <div className="tarjeta-facial">
-          <p className="subtitulo">Reconocimiento facial</p>
-          <p>
-            <strong>Acceso autorizado</strong>
-          </p>
-          <span className="demo-etiqueta">
-            Demostración visual — no es una verificación real
-          </span>
-          <div className="puntos" aria-hidden="true">
-            <span className="activo" />
-            <span className="activo" />
-            <span />
-          </div>
-        </div>
+        <CarruselInicio />
       </section>
 
       <div className="zona-formulario">

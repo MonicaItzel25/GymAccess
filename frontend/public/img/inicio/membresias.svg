@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-hidden="true">
+  <style>
+    .f1{animation:flota 6s ease-in-out infinite}.f2{animation:flota 7s ease-in-out -2.5s infinite}
+    .f3{animation:flota 8s ease-in-out -4s infinite}.luz{animation:brilla 5s ease-in-out infinite}
+    .barrido{animation:barre 3.2s ease-in-out infinite}.pulso{animation:brilla 2.4s ease-in-out infinite}
+    @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes brilla{0%,100%{opacity:.55}50%{opacity:1}}
+    @keyframes barre{0%,100%{transform:translateY(-62px)}50%{transform:translateY(62px)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <radialGradient id="naranja"><stop offset="0" stop-color="#f05a24" stop-opacity=".95"/><stop offset="1" stop-color="#f05a24" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ambar"><stop offset="0" stop-color="#ffb08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb08a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+    <linearGradient id="borde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#f05a24" stop-opacity=".55"/></linearGradient>
+    <filter id="niebla" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="#0a0b0e"/>
+  <g id="luces">
+    <circle class="luz" cx="500" cy="90" r="190" fill="url(#naranja)"/>
+    <circle cx="110" cy="300" r="170" fill="url(#naranja)" opacity=".55"/>
+    <circle cx="300" cy="40" r="110" fill="url(#ambar)" opacity=".5"/>
+    <circle cx="570" cy="300" r="46" fill="#f05a24"/><circle cx="76" cy="70" r="30" fill="#f05a24" opacity=".8"/>
+  </g>
+  <g transform="translate(64 -4) scale(0.8)"><g class="f1"><clipPath id="a"><rect x="168" y="62" width="304" height="188" rx="24"/></clipPath>
+    <g clip-path="url(#a)"><use href="#luces" filter="url(#niebla)"/></g>
+    <rect x="168" y="62" width="304" height="188" rx="24" fill="url(#vidrio)" stroke="url(#borde)" stroke-width="1.5"/>
+    <rect x="168" y="100" width="304" height="30" fill="#f05a24" opacity=".9"/>
+    <circle cx="224" cy="188" r="29" fill="#fff"/><g fill="#fff"><rect x="276" y="166" width="150" height="13" rx="6.5"/><rect x="276" y="192" width="104" height="13" rx="6.5" opacity=".65"/><rect x="276" y="218" width="64" height="9" rx="4.5" opacity=".4"/></g></g>
+  <g class="f2"><clipPath id="b"><rect x="52" y="54" width="96" height="84" rx="18"/></clipPath>
+    <g clip-path="url(#b)"><use href="#luces" filter="url(#niebla)"/></g>
+    <rect x="52" y="54" width="96" height="84" rx="18" fill="url(#vidrio)" stroke="url(#borde)" stroke-width="1.5"/><rect x="76" y="74" width="48" height="44" rx="8" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M76 90h48M89 70v9M111 70v9" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></g>
+  <g class="f3"><clipPath id="c"><rect x="478" y="190" width="108" height="84" rx="18"/></clipPath>
+    <g clip-path="url(#c)"><use href="#luces" filter="url(#niebla)"/></g>
+    <rect x="478" y="190" width="108" height="84" rx="18" fill="url(#vidrio)" stroke="url(#borde)" stroke-width="1.5"/><path d="M504 252v-20M524 252v-34M544 252v-26M564 252v-44" stroke="#f05a24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/></g></g>
+</svg>
