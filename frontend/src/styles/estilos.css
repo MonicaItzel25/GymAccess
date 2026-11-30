@@ -804,3 +804,41 @@ label.opcion input {
   flex: none;
   margin-top: 0.2rem;
 }
+
+/* --- Pie de página con el aviso de privacidad --- */
+.app .zona-principal {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app .zona-principal .contenido {
+  flex: 1;
+  width: 100%;
+}
+
+.pie-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 1.5rem;
+  padding: 1rem;
+  border-top: 1px solid #262a33;
+  background: #0a0b0e;
+  color: #9aa5b1;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.pie-pagina a {
+  color: #ff8a5b;
+}
+
+.pagina-login {
+  grid-template-rows: 1fr auto;
+}
+
+.pagina-login .pie-pagina {
+  grid-column: 1 / -1;
+}

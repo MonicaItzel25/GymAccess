@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../services/api';
 import AvisoTexto from '../components/AvisoTexto';
+import PiePagina from '../components/PiePagina';
 
 export default function AvisoPrivacidad() {
   const [notice, setNotice] = useState(null);
@@ -29,6 +30,7 @@ export default function AvisoPrivacidad() {
       {notice && <AvisoTexto notice={notice} />}
       <p><a href="/">Volver al sistema</a></p>
     </main>
+    <PiePagina />
     </div>
   );
 }
