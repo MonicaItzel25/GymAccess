@@ -201,12 +201,14 @@ describe('Menú lateral plegable en escritorio', () => {
 
   const shell = () => document.querySelector('.app');
 
-  it('test_los_tres_puntos_ocultan_y_vuelven_a_mostrar_el_menu', () => {
+  it('test_el_boton_de_lineas_oculta_y_vuelve_a_mostrar_el_menu', () => {
     pintar();
     expect(shell().classList.contains('menu-oculto')).toBe(false);
 
     const ocultar = screen.getByRole('button', { name: 'Ocultar menú lateral' });
-    expect(ocultar.textContent).toBe('⋮');
+    expect(ocultar.textContent).toBe('☰');
+    // Junto al icono, dentro de la cabecera del menú.
+    expect(ocultar.closest('.marca-lateral').querySelector('img')).toBeTruthy();
     expect(ocultar.getAttribute('aria-expanded')).toBe('true');
     fireEvent.click(ocultar);
 
@@ -216,6 +218,15 @@ describe('Menú lateral plegable en escritorio', () => {
     fireEvent.click(mostrar);
 
     expect(shell().classList.contains('menu-oculto')).toBe(false);
+  });
+
+  it('test_hay_un_solo_boton_de_plegar_en_cada_estado', () => {
+    pintar();
+    expect(document.querySelectorAll('.plegar-menu')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar menú lateral' }));
+
+    expect(document.querySelectorAll('.plegar-menu')).toHaveLength(1);
+    expect(document.querySelector('.barra-escritorio .plegar-menu')).toBeTruthy();
   });
 
   it('test_recuerda_la_eleccion_al_volver_a_entrar', () => {

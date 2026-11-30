@@ -1063,7 +1063,7 @@ label.opcion input {
   margin-bottom: 0;
 }
 
-/* --- Menú lateral plegable (tres puntos) --- */
+/* --- Menú lateral fijo y plegable (botón de líneas) --- */
 .barra-escritorio {
   display: none;
 }
@@ -1073,16 +1073,16 @@ label.opcion input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  flex: none;
+  width: 38px;
+  height: 38px;
   margin: 0;
   padding: 0;
-  background: #171a23;
-  border: 1px solid #2b3140;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   color: #f5f7fa;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
@@ -1092,44 +1092,206 @@ label.opcion input {
   border-color: #f05a24;
 }
 
+.app .marca-lateral .plegar-menu {
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .app .plegar-menu {
+    display: none;
+  }
+}
+
 @media (min-width: 769px) {
-  .barra-escritorio {
-    display: flex;
-    position: sticky;
-    top: 0;
-    z-index: 15;
-    padding: 0.75rem 1rem 0;
-    pointer-events: none;
-  }
-
-  .barra-escritorio .plegar-menu {
-    pointer-events: auto;
-  }
-
+  /* Fijo: no se desplaza con la página; solo se desplazan sus opciones. */
   .app .menu-lateral {
-    transition: margin-left 0.25s ease, visibility 0s;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: transform 0.25s ease, visibility 0s;
+  }
+
+  .app .menu-lateral nav {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+
+  .app .menu-lateral nav a {
+    flex-shrink: 0;
+  }
+
+  .app .zona-principal {
+    margin-left: 250px;
+    transition: margin-left 0.25s ease;
   }
 
   /* Oculto: sale de la pantalla, deja de recibir el foco y el contenido ocupa
      el espacio libre. */
   .app.menu-oculto .menu-lateral {
-    margin-left: -250px;
+    transform: translateX(-100%);
     visibility: hidden;
-    transition: margin-left 0.25s ease, visibility 0s linear 0.25s;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .app.menu-oculto .zona-principal {
+    margin-left: 0;
+  }
+
+  .barra-escritorio {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 21;
+    padding: 0.4rem 0.5rem 0.4rem 0.7rem;
+    background: rgba(18, 20, 28, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .app.menu-oculto .contenido {
+    max-width: 1400px;
+    padding-top: 4.5rem;
   }
 
   .app .contenido {
     transition: max-width 0.25s ease;
   }
+}
 
-  .app.menu-oculto .contenido {
-    max-width: 1400px;
+/* --- Glasmorfismo en la zona autenticada --- */
+.app {
+  isolation: isolate;
+}
+
+/* Luces naranjas fijas que se ven a través de los paneles. */
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 82% 10%, rgba(240, 90, 36, 0.3), transparent 62%),
+    radial-gradient(560px circle at 6% 92%, rgba(240, 90, 36, 0.26), transparent 62%),
+    radial-gradient(480px circle at 48% 52%, rgba(255, 176, 138, 0.09), transparent 65%),
+    #0a0b0e;
+}
+
+.app .menu-lateral {
+  background: rgba(18, 20, 28, 0.55);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.app .menu-lateral nav a {
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.app .menu-lateral nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.app .menu-lateral nav a.activo,
+.app .menu-lateral nav a.activo:hover {
+  background: linear-gradient(135deg, rgba(240, 90, 36, 0.95), rgba(240, 90, 36, 0.6));
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 8px 22px rgba(240, 90, 36, 0.28);
+}
+
+.app .sesion-lateral {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.app .tarjeta {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.app input,
+.app select,
+.app textarea {
+  background-color: rgba(10, 11, 14, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.app select option {
+  background: #12141c;
+}
+
+.app button {
+  border-radius: 10px;
+}
+
+.app button.secundario {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.app button.secundario:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.app .tabla th {
+  background: rgba(255, 255, 255, 0.07);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.app .tabla td {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.app .tabla tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.app .mensaje-error,
+.app .mensaje-exito {
+  border-radius: 12px;
+}
+
+.app .barra-superior {
+  background: rgba(18, 20, 28, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.app .pie-pagina {
+  background: rgba(18, 20, 28, 0.45);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* En el panel móvil el vidrio es más opaco para que se lea sobre el contenido. */
+@media (max-width: 768px) {
+  .app .menu-lateral {
+    background: rgba(18, 20, 28, 0.9);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .app .menu-lateral,
   .app.menu-oculto .menu-lateral,
+  .app .zona-principal,
   .app .contenido {
     transition: none;
   }

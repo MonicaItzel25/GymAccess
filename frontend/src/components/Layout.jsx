@@ -1,8 +1,9 @@
 // components/Layout.jsx
 // Shell de la zona autenticada (US-S2-10, FR-041, FR-043, FR-045): menú
 // lateral izquierdo con las opciones permitidas para el rol y el contenido de la
-// ruta activa. El botón de tres puntos lo muestra u oculta: en escritorio se
-// recuerda la elección; en pantallas ≤768 px se abre como panel. El rol que se filtra
+// ruta activa. El botón de líneas junto al icono lo muestra u oculta: en
+// escritorio queda fijo y se recuerda la elección; en pantallas ≤768 px se abre
+// como panel. El rol que se filtra
 // aquí solo gobierna la interfaz: los permisos reales siempre los valida el
 // backend (FR-045, RN-001).
 // Con el panel abierto actúa como diálogo modal: recibe el foco, lo retiene
@@ -43,7 +44,7 @@ const OPCIONES = [
 
 // Mismo punto de corte que la hoja de estilos para el panel colapsable.
 const CONSULTA_MOVIL = '(max-width: 768px)';
-const ENFOCABLES = 'a[href], button:not([disabled])';
+const ENFOCABLES = 'a[href], button:not([disabled]):not(.plegar-menu)';
 // Preferencia de interfaz: menú lateral oculto en escritorio.
 const CLAVE_MENU_OCULTO = 'menuLateralOculto';
 
@@ -138,6 +139,21 @@ export default function Layout() {
     setMenuAbierto(false);
   }
 
+  // Un solo botón: junto al icono dentro del menú, o flotante si está oculto.
+  const botonPlegar = (
+    <button
+      type="button"
+      className="plegar-menu"
+      aria-label={menuOculto ? 'Mostrar menú lateral' : 'Ocultar menú lateral'}
+      title={menuOculto ? 'Mostrar menú' : 'Ocultar menú'}
+      aria-expanded={!menuOculto}
+      aria-controls="menu-lateral"
+      onClick={alternarMenuEscritorio}
+    >
+      <span aria-hidden="true">☰</span>
+    </button>
+  );
+
   return (
     <div className={`app${menuAbierto ? ' menu-abierto' : ''}${menuOculto ? ' menu-oculto' : ''}`}>
       <aside
@@ -151,6 +167,7 @@ export default function Layout() {
         <div className="marca-lateral">
           <img src="/img/gimnasio-manuerna.svg" alt="" aria-hidden="true" className="marca-icono" />
           <span className="marca">GymAccess</span>
+          {!menuOculto && botonPlegar}
         </div>
 
         <nav aria-label="Navegación principal">
@@ -200,24 +217,18 @@ export default function Layout() {
             aria-controls="menu-lateral"
             onClick={() => setMenuAbierto((abierto) => !abierto)}
           >
-            <span aria-hidden="true">⋮</span>
+            <span aria-hidden="true">☰</span>
           </button>
+          <img src="/img/gimnasio-manuerna.svg" alt="" aria-hidden="true" className="marca-icono" />
           <span className="marca-movil">GymAccess</span>
         </header>
 
-        <div className="barra-escritorio">
-          <button
-            type="button"
-            className="plegar-menu"
-            aria-label={menuOculto ? 'Mostrar menú lateral' : 'Ocultar menú lateral'}
-            title={menuOculto ? 'Mostrar menú' : 'Ocultar menú'}
-            aria-expanded={!menuOculto}
-            aria-controls="menu-lateral"
-            onClick={alternarMenuEscritorio}
-          >
-            <span aria-hidden="true">⋮</span>
-          </button>
-        </div>
+        {menuOculto && (
+          <div className="barra-escritorio">
+            <img src="/img/gimnasio-manuerna.svg" alt="" aria-hidden="true" className="marca-icono" />
+            {botonPlegar}
+          </div>
+        )}
 
         <main className="contenido">
           <Outlet />
