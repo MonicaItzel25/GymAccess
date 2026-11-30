@@ -842,3 +842,231 @@ label.opcion input {
 .pagina-login .pie-pagina {
   grid-column: 1 / -1;
 }
+
+/* --- Pantalla de inicio: marca y anuncios animados --- */
+.pagina-login .marca-inicio {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: login-aparecer 0.5s ease both;
+}
+
+.pagina-login .marca-inicio img {
+  width: 84px;
+  height: 84px;
+}
+
+.pagina-login .marca-inicio .marca-gran {
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.pagina-login .carrusel {
+  width: 100%;
+  max-width: 560px;
+}
+
+.pagina-login .carrusel-escena {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #232734;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.pagina-login .diapositiva {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.pagina-login .diapositiva.activa {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pagina-login .diapositiva img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pagina-login .diapositiva.activa img {
+  animation: acercar 6s ease-out both;
+}
+
+.pagina-login .diapositiva figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 2.5rem 1.25rem 1rem;
+  background: linear-gradient(transparent, rgba(5, 6, 9, 0.92));
+}
+
+.pagina-login .diapositiva figcaption strong {
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.pagina-login .diapositiva figcaption span {
+  color: #cbd2d9;
+  font-size: 0.9rem;
+}
+
+.pagina-login .diapositiva.activa figcaption > * {
+  animation: subir 0.7s ease both;
+}
+
+.pagina-login .diapositiva.activa figcaption > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.pagina-login .carrusel-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.pagina-login .carrusel-controles .punto {
+  width: 12px;
+  height: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #3e4c59;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.pagina-login .carrusel-controles .punto.activo {
+  width: 30px;
+  background: #f05a24;
+}
+
+.pagina-login .carrusel-controles .pausa {
+  margin-left: auto;
+  padding: 0.25rem 0.8rem;
+  background: transparent;
+  border: 1px solid #3e4c59;
+  color: #cbd2d9;
+  font-size: 0.8rem;
+}
+
+@keyframes acercar {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-login .marca-inicio,
+  .pagina-login .diapositiva.activa img,
+  .pagina-login .diapositiva.activa figcaption > * {
+    animation: none;
+  }
+
+  .pagina-login .diapositiva,
+  .pagina-login .carrusel-controles .punto {
+    transition: none;
+  }
+}
+
+/* --- Glasmorfismo en la pantalla de inicio --- */
+.pagina-login .presentacion {
+  position: relative;
+  isolation: isolate;
+}
+
+.pagina-login .presentacion::before,
+.pagina-login .presentacion::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  background: #f05a24;
+  opacity: 0.28;
+  animation: deriva 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.pagina-login .presentacion::before {
+  width: 260px;
+  height: 260px;
+  top: 4%;
+  left: 38%;
+}
+
+.pagina-login .presentacion::after {
+  width: 200px;
+  height: 200px;
+  bottom: 2%;
+  left: 2%;
+  animation-delay: -6s;
+}
+
+.pagina-login .carrusel-escena {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(240, 90, 36, 0.16);
+}
+
+.pagina-login .diapositiva figcaption {
+  inset: auto 0.7rem 0.7rem;
+  padding: 0.7rem 1rem;
+  background: rgba(15, 17, 23, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.pagina-login .carrusel-controles {
+  width: fit-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pagina-login .zona-formulario .tarjeta {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes deriva {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-40px, 30px) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-login .presentacion::before,
+  .pagina-login .presentacion::after {
+    animation: none;
+  }
+}
+
+.pagina-login .carrusel-controles button {
+  margin-top: 0;
+  margin-bottom: 0;
+}
