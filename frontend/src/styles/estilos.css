@@ -762,3 +762,45 @@ a:focus-visible {
     padding: 1rem;
   }
 }
+
+/* --- Privacidad (Sprint 5) --- */
+/* El aviso y su aceptación se muestran fuera del contenedor `.app`: necesitan
+   su propio fondo y color para ser legibles. */
+.pagina-aviso {
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  background: #0a0b0e;
+  color: #e5e7eb;
+}
+
+.pagina-aviso .tarjeta {
+  max-width: 52rem;
+  margin: 0 auto;
+  background: #111216;
+  border-color: #262a33;
+  line-height: 1.55;
+}
+
+.pagina-aviso a,
+.consentimiento a {
+  color: #ff8a5b;
+}
+
+.pagina-aviso label {
+  color: #e5e7eb;
+}
+
+input[type='checkbox'] {
+  width: auto;
+}
+
+label.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+label.opcion input {
+  flex: none;
+  margin-top: 0.2rem;
+}

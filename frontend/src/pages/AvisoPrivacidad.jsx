@@ -17,6 +17,7 @@ export default function AvisoPrivacidad() {
   useEffect(() => { load(); }, [load]);
 
   return (
+    <div className="pagina-aviso">
     <main className="tarjeta">
       {error && (
         <div className="mensaje mensaje-error" role="alert">
@@ -28,5 +29,6 @@ export default function AvisoPrivacidad() {
       {notice && <AvisoTexto notice={notice} />}
       <p><a href="/">Volver al sistema</a></p>
     </main>
+    </div>
   );
 }

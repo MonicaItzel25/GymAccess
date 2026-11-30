@@ -52,22 +52,24 @@ export default function AceptacionAviso({ children }) {
   if (!pending) return children;
 
   return (
+    <div className="pagina-aviso">
     <main className="tarjeta">
       <AvisoTexto notice={pending} />
       {error && <div className="mensaje mensaje-error" role="alert">{error}</div>}
-      <label htmlFor="aviso-acepto">
+      <label className="opcion" htmlFor="aviso-acepto">
         <input
           id="aviso-acepto"
           type="checkbox"
           checked={accepted}
           onChange={(e) => setAccepted(e.target.checked)}
-        />{' '}
-        He leído y acepto el aviso de privacidad
+        />
+        <span>He leído y acepto el aviso de privacidad</span>
       </label>
       <div className="fila">
         <button type="button" onClick={accept} disabled={!accepted || saving}>Continuar</button>
         <button type="button" className="secundario" onClick={cerrarSesion}>Cerrar sesión</button>
       </div>
     </main>
+    </div>
   );
 }

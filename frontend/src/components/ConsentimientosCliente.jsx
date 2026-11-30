@@ -3,7 +3,7 @@
 // administración y recepción; historial y revocación solo para el
 // administrador. El backend valida cada permiso.
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../services/api';
 import ConsentimientoCampo from './ConsentimientoCampo';
 
@@ -31,6 +31,12 @@ export default function ConsentimientosCliente({ client, isAdmin, onClose }) {
   }, [id, isAdmin]);
 
   useEffect(() => { load(); }, [load]);
+
+  const panel = useRef(null);
+  const ready = status !== null;
+  useEffect(() => {
+    if (ready) panel.current?.scrollIntoView?.({ block: 'start' });
+  }, [ready]);
 
   async function run(action) {
     if (saving) return;
@@ -60,7 +66,7 @@ export default function ConsentimientosCliente({ client, isAdmin, onClose }) {
   }
 
   return (
-    <section className="tarjeta" aria-label="Privacidad del cliente">
+    <section ref={panel} className="tarjeta" aria-label="Privacidad del cliente">
       <h2>{`Privacidad de ${client.nombre} ${client.apellido}`}</h2>
       <button type="button" className="secundario" onClick={onClose}>Cerrar</button>
       {error && <div className="mensaje mensaje-error" role="alert">{error}</div>}

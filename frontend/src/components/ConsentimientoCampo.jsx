@@ -4,15 +4,15 @@
 
 export default function ConsentimientoCampo({ id, label, checked, onChange }) {
   return (
-    <div className="campo">
-      <label htmlFor={id}>
+    <div className="campo consentimiento">
+      <label className="opcion" htmlFor={id}>
         <input
           id={id}
           type="checkbox"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
-        />{' '}
-        {label}
+        />
+        <span>{label}</span>
       </label>
       <a href="/aviso-privacidad" target="_blank" rel="noreferrer">Ver aviso de privacidad</a>
     </div>
