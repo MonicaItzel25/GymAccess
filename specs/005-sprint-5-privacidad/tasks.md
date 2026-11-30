@@ -41,7 +41,7 @@
 
 - [X] T018 Verificar que ninguna respuesta ni registro incluye descriptores
 - [X] T019 Suites completas y recorrido en el navegador
-- [ ] T020 Alinear documentación, Jira y Notion
+- [X] T020 Alinear documentación, Jira y Notion
 
 ## Dependencias
 
@@ -52,5 +52,5 @@ Fase 1 antes que todo. US2 y US3 antes que US4. US6 al final, porque afecta a to
 - Migración `009` aplicada solo en `gym_db_pruebas`, con respaldo previo.
 - Backend y frontend: suites completas aprobadas; script de validación con datos 58/58.
 - T019: recorrido en Chrome sin ventana, 21/21, con cámara simulada. Detectó que el aviso era ilegible; se corrigió.
-- T020 abierta: falta alinear Jira y Notion.
-- Antes de publicar: aplicar `008` y `009` en la base de producción con `npm run init:produccion` (requiere autorización).
+- T020: documentos, Jira y Notion actualizados el 30 nov.
+- Publicado el 30 nov: migraciones `008` y `009` aplicadas en producción y PR #5 fusionado.
