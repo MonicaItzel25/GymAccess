@@ -4,7 +4,7 @@
 
 **Rama de la función**: `004-sprint-4-notificaciones-reportes`
 
-**Estado**: Borrador para revisión
+**Estado**: Aprobada; implementada y publicada. Cierre aprobado el 30 de noviembre de 2026
 
 **Entrada**: Borrador de alcance de Sprint 4 en `docs/sprint-4.md` y decisiones confirmadas expresamente por el usuario en las sesiones de aclaración. La aprobación formal y la versión oficial del insumo siguen pendientes de confirmación (G-01).
 
@@ -190,7 +190,7 @@ Como administrador, quiero filtrar los reportes y exportar sus resultados a Word
 
 **Notificaciones de membresías próximas a vencer y vencidas (US-S4-01, US-S4-02)**
 
-- **FR-001**: El sistema DEBE identificar membresías activas cuyo vencimiento corresponda exactamente a tres días naturales después de la fecha local de revisión, calculada con la zona IANA explícitamente configurada para el gimnasio.
+- **FR-001**: El sistema DEBE identificar membresías activas que vencen en tres días naturales respecto de la fecha local de revisión, calculada con la zona IANA configurada para el gimnasio. Si ese aviso se omitió, DEBE generarlo mientras la membresía no haya vencido (FR-030), es decir, cuando falten de cero a tres días.
 - **FR-002**: El sistema DEBE generar notificaciones internas para membresías próximas a vencer.
 - **FR-003**: El sistema DEBE identificar y notificar membresías vencidas cuando no exista una renovación vigente que las sustituya.
 - **FR-004**: El sistema DEBE mantener como máximo una notificación por tipo, membresía y fecha de vencimiento; las revisiones repetidas NO DEBEN recrearla aunque ya haya sido atendida.
@@ -235,9 +235,9 @@ Como administrador, quiero filtrar los reportes y exportar sus resultados a Word
 
 ### Reglas de negocio
 
-- **RN-001**: Las notificaciones de próximo vencimiento corresponden a una fecha de vencimiento exactamente tres días naturales después de la fecha local de revisión.
+- **RN-001**: El aviso de próximo vencimiento se genera tres días naturales antes; si se omitió, mientras falten de cero a tres días.
 - **RN-002**: El cálculo de los tres días naturales usa la zona IANA local del gimnasio almacenada en configuración explícita; la revisión se realiza diariamente a una hora configurable en esa zona. Los valores de configuración deben establecerse antes de implementar.
-- **RN-003**: Una membresía vencida es aquella cuya fecha de vencimiento pasó y que no tiene renovación vigente que la sustituya.
+- **RN-003**: Una membresía vencida es aquella cuya fecha de vencimiento pasó y que no fue sustituida. Un periodo está **sustituido** cuando el cliente tiene un periodo registrado después que no esté cancelado.
 - **RN-004**: Para membresías, la clave de unicidad funcional es tipo + membresía + fecha de vencimiento; para accesos rechazados, es el registro de acceso. La repetición no recrea la notificación aunque esté atendida.
 - **RN-005**: Las notificaciones se presentan dentro de GymAccess; correo, SMS y servicios externos quedan fuera de este sprint.
 - **RN-006**: Una alerta de acceso rechazado se relaciona con un intento real rechazado; las autorizaciones no generan esa alerta.
@@ -270,7 +270,7 @@ La siguiente matriz aplica las decisiones confirmadas; los permisos no concedido
 
 ### Entidades clave
 
-- **Notificación**: aviso interno con tipo, título o descripción, fecha de generación, estado, referencia opcional a cliente, membresía o acceso, y datos de atención cuando corresponda. Los estados funcionales son pendiente, atendida y no aplicable (cuando una renovación sustituye el periodo de una notificación pendiente). Su modelo físico queda pendiente de diseño.
+- **Notificación**: aviso interno con tipo, descripción, fecha de generación, estado, referencia a la membresía o al acceso de origen (el cliente se obtiene de ese origen) y datos de atención cuando corresponda. Los estados funcionales son pendiente, atendida y no aplicable.
 - **Atención de notificación**: acción que cambia una notificación pendiente a atendida y conserva el usuario responsable y la fecha/hora.
 - **Membresía**: entidad existente que aporta cliente, periodo, vencimiento y estado para las notificaciones y reportes; se reutiliza sin duplicar su fuente de datos.
 - **Registro de acceso**: entidad existente que conserva cada intento autorizado o rechazado; una alerta referencia el registro sin modificarlo.
@@ -281,14 +281,14 @@ La siguiente matriz aplica las decisiones confirmadas; los permisos no concedido
 
 ### Resultados medibles
 
-- **SC-001**: El 100% de las membresías activas que cumplan la condición confirmada de vencimiento a tres días naturales generan una notificación interna, y las revisiones repetidas no crean duplicados equivalentes.
+- **SC-001**: El 100% de las membresías activas a las que falten de cero a tres días naturales para vencer tienen una notificación interna tras la revisión, y las revisiones repetidas no crean duplicados equivalentes.
 - **SC-002**: El 100% de las membresías vencidas que no tengan renovación vigente que las sustituya se identifican y notifican conforme a la regla definida.
 - **SC-003**: El 100% de intentos rechazados probados genera alerta relacionada con el registro original y ningún intento autorizado probado genera alerta de rechazo.
 - **SC-004**: El 100% de las notificaciones atendidas probadas conserva usuario responsable y fecha/hora, y permanece consultable según permisos.
 - **SC-005**: El 100% de intentos de la recepcionista para consultar reportes financieros globales, consultar o atender alertas de accesos rechazados, y consultar o exportar reportes operativos globales son denegados por el backend.
 - **SC-006**: El 100% de los intentos de entrenadores y clientes de acceder al módulo administrativo son denegados por el backend.
 - **SC-007**: El 100% de los reportes financieros probados coincide con sus registros fuente; pagos separan importes por estado sin total combinado y adeudos muestran saldos actuales por membresía sin suma global ni histórico. No se presenta utilidad neta sin datos de gastos y costos.
-- **SC-008**: El 100% de filtros temporales probados incluye ambos límites del periodo, rechaza rangos invertidos y aplica la zona IANA configurada a los días completos de campos `DATETIME`; membresías filtran por `fecha_inicio`, clientes por `fecha_registro` y adeudos no aceptan periodo histórico.
+- **SC-008**: El 100% de filtros temporales probados incluye ambos límites del periodo y rechaza rangos invertidos. Los días completos de campos `DATETIME` se interpretan en la zona horaria de la sesión de base de datos (`DB_TIME_ZONE`, `-06:00` en producción), que debe coincidir con la zona del gimnasio; membresías filtran por `fecha_inicio`, clientes por `fecha_registro` y adeudos no aceptan periodo histórico.
 - **SC-009**: El 100% de los documentos `.docx` probados es válido, legible y coincide con los resultados, filtros y totales de la consulta.
 - **SC-010**: Cero cambios en los registros de origen atribuibles a la consulta o exportación de reportes.
 - **SC-011**: Las pruebas de regresión aprobadas para el cierre no muestran regresiones en los módulos de sprints anteriores; los resultados solo se declararán cuando exista evidencia de ejecución.
@@ -297,31 +297,16 @@ La siguiente matriz aplica las decisiones confirmadas; los permisos no concedido
 
 ## Supuestos
 
-- El alcance aprobado se limita a US-S4-01 a US-S4-07 y a las decisiones de permisos expresas en esta especificación.
-- «Tres días naturales antes» es una decisión confirmada. La zona local se obtiene de configuración IANA explícita y la revisión diaria usa una hora configurable; los valores deben establecerse antes de implementar.
-- Las notificaciones son exclusivamente internas; no se incorporan correo, SMS ni mensajería externa.
-- Se reutilizan clientes, membresías, pagos, accesos, usuarios, roles y auditoría existentes; no se duplican sus fuentes de datos.
-- La recepcionista puede consultar y atender notificaciones de membresías; no consulta reportes financieros globales, alertas de acceso rechazado ni reportes operativos globales.
-- La revisión de vencimientos se ejecuta diariamente a una hora configurable en la zona IANA local del gimnasio, configurada explícitamente antes de implementar.
-- «Acceso completo» del administrador se interpreta dentro del alcance aprobado del Sprint 4 y no amplía otros módulos.
-- El dashboard de Sprint 3 se debe revisar para evitar duplicar indicadores o reportes. La especificación no cambia ni completa el alcance de Sprint 3.
-- El formato de exportación aprobado es Word `.docx`; la biblioteca o mecanismo técnico no se decide en esta especificación.
-- No se asume una estructura de persistencia de notificaciones; su diseño y la verificación de los mecanismos existentes corresponden a etapas posteriores.
-- Los pagos se reportan por el periodo seleccionado; los adeudos se reportan como fotografía actual usando la regla existente. No se reconstruyen saldos históricos ni se constituye un sistema contable completo.
-- No se crea una nueva migración ni se aplica ninguna migración durante esta etapa.
-- No se ejecutan pruebas ni operaciones sobre `gym_db` o `gym_db_pruebas` durante esta etapa.
+- El alcance aprobado se limita a US-S4-01 a US-S4-07 y a las decisiones de permisos de esta especificación.
+- Zona del gimnasio `America/Mexico_City` y revisión diaria a las 06:00 y al arrancar (aprobadas el 30 de noviembre de 2026), configurables.
+- Las notificaciones son exclusivamente internas.
+- Se reutilizan clientes, membresías, pagos, accesos, usuarios, roles y auditoría existentes.
+- Los pagos se reportan por periodo; los adeudos, como fotografía actual con la regla existente.
+- El formato de exportación es Word `.docx`.
 
-## Preguntas pendientes de validación técnica
+## Validaciones técnicas resueltas
 
-Las decisiones funcionales de las siete historias se resolvieron en Clarify. Los siguientes puntos no cambian su alcance y deberán verificarse o decidirse durante la revisión técnica y la planificación, sin inventar capacidades existentes:
-
-- Revisar el código y esquema autorizados para identificar la persistencia disponible de notificaciones y atención.
-- Establecer los valores de configuración concretos de zona IANA del gimnasio y hora diaria antes de implementar la revisión.
-- Mantener el criterio de pagos válidos y la regla existente de adeudo: pagos por periodo; saldo de adeudo actual, no histórico.
-- Confirmar el conjunto de filtros que permiten los datos y contratos existentes.
-- Evaluar un mecanismo compatible para generar `.docx` sin introducir dependencias injustificadas.
-- Determinar cómo se integra el registro de atención con la auditoría existente.
-- Comparar los indicadores agregados implementados en el dashboard de Sprint 3 con los informes detallados definidos para Sprint 4.
+La persistencia (migración `010`), los filtros, la librería de exportación, la auditoría de la atención y la comparación con el dashboard se documentan en [data-model.md](./data-model.md), [research.md](./research.md) y [revision-cierre.md](./revision-cierre.md).
 
 ## Fuera de alcance
 
@@ -332,4 +317,3 @@ Las decisiones funcionales de las siete historias se resolvieron en Clarify. Los
 - Duplicación de dashboards, indicadores o reportes equivalentes del Sprint 3.
 - Ampliar permisos de recepcionista sobre alertas de acceso o reportes operativos sin aprobación expresa.
 - Cambiar contraseñas, credenciales, usuarios o permisos de bases de datos.
-- Crear migraciones o código como parte de esta etapa documental. `plan.md`, `tasks.md`, contratos y los demás documentos de esta carpeta son artefactos de planificación, no evidencia de implementación ni de aprobación formal.
