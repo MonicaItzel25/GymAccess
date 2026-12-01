@@ -64,6 +64,9 @@ const DESCRIPTIONS = {
 async function createForMembership(tipo, idMembresia, dates) {
   const connection = await obtenerPool().getConnection();
   try {
+    // Tras obtener el bloqueo se debe ver lo confirmado por una renovación
+    // simultánea, también en TiDB (solo afecta a esta transacción).
+    await connection.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
     await connection.beginTransaction();
     const row = await modelo.bloquearElegible(tipo, idMembresia, dates, connection);
     if (row) {
@@ -151,7 +154,12 @@ export async function attend(id, usuario) {
     await connection.commit();
   } catch (error) {
     await connection.rollback().catch(() => {});
-    throw error;
+    if (error instanceof ErrorServicio) throw error;
+    // El mensaje original puede incluir SQL: solo se registra su código.
+    console.error(
+      `${new Date().toISOString()} | ATENCION | notificación #${id} | ${error.code || error.name}`
+    );
+    throw new ErrorServicio('No se pudo atender la notificación', 500);
   } finally {
     connection.release();
   }
