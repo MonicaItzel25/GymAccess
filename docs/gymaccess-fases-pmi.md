@@ -2,7 +2,7 @@
 
 > **Proyecto:** GymAccess, Sistema de Gestión de Acceso y Control Financiero para Gimnasio con Reconocimiento Facial. **Corte:** 2026-11-30.
 > **Sistema desplegado:** https://gymaccess-2pt1.onrender.com · **Repositorio:** https://github.com/MonicaItzel25/GymAccess · **Tablero:** proyecto `GYM02` en Jira.
-> **Calendario:** acta de constitución el **7 de octubre de 2026**, entrega el **30 de noviembre** y holgura del **1 al 5 de diciembre**.
+> **Calendario:** acta de constitución el **7 de octubre de 2026**, revisión del alojamiento el **30 de noviembre** y **entrega definitiva el jueves 3 de diciembre**.
 > **Formato:** estilo Jira. Cada fase del PMI es una **épica** con su ventana de fechas y cada entregable es una **historia de usuario** con sus criterios de aceptación.
 > **Estado:** ✅ Listo · 🔄 En curso · ⬜ Por hacer · ❓ Por decidir.
 > **Fechas:** las del 14 de octubre al 30 de noviembre salen del historial real de commits y de las fechas de los archivos del repositorio; las del 1 al 7 de octubre y las posteriores al 30 de noviembre son planificadas.
@@ -23,14 +23,16 @@
 | Noviembre | 25 nov | Propuestas de los sprints 5 (privacidad) y 6 (despliegue) | ✅ |
 | Noviembre | 29 al 30 nov | Sprint 6 (parcial): despliegue en Render y TiDB Cloud con HTTPS | 🔄 |
 | Noviembre | 30 nov | Sprint 5: privacidad y consentimientos, publicado | ✅ |
-| Noviembre | Sin construir | Sprint 4 (notificaciones y reportes): pendiente declarado | ⬜ |
-| Noviembre | 30 nov | Auditoría final, cierre y **entrega** | 🔄 |
-| Diciembre | 1 al 5 dic | **Holgura** (reserva: no se trabaja en nada, salvo que el tiempo esté muy justo) | ⬜ |
+| Noviembre | 30 nov | Sprint 4: notificaciones, reportes y exportación a Word, publicado | ✅ |
+| Noviembre | 30 nov | Rediseño: inicio de sesión, menú, bienvenida y aviso de privacidad | ✅ |
+| Noviembre | 30 nov | Revisión del sistema alojado | ✅ |
+| Diciembre | 1 al 3 dic | Auditoría final, cierre y **entrega definitiva** (3 dic) | 🔄 |
+| Diciembre | 4 al 5 dic | **Holgura** (reserva) | ⬜ |
 
 ```text
 Oct ──────────────────────────────── Nov ─────────────────────────────── Dic
-1     7  8   14 15  18 19              4 5      11      20      25 27 29 30 1     5
-[Inicio][Planif.][S1][S2][Spec S3]......[Spec S4][Reporte y QA S4][S3][S5][S6 parcial][Cierre][Holgura]
+1     7  8   14 15  18 19              4 5      11      20      25 27 29 30 1   3 4 5
+[Inicio][Planif.][S1][S2][Spec S3]......[Spec S4][Reporte y QA S4][S3][S5][S4][S6 parcial][Cierre][Holgura]
 ```
 
 **Resumen por fase**
@@ -40,8 +42,8 @@ Oct ─────────────────────────�
 | PMI-E1 | Inicio | 1 al 7 oct | PMI-1 a PMI-3 | ✅ |
 | PMI-E2 | Planificación | 8 oct al 5 nov | PMI-4 a PMI-7 | ✅ |
 | PMI-E3 | Ejecución | 14 oct al 30 nov | PMI-8 a PMI-13 | 🔄 |
-| PMI-E4 | Monitoreo y control | 18 oct al 30 nov | PMI-14 a PMI-16 | 🔄 |
-| PMI-E5 | Cierre | 30 nov | PMI-17 a PMI-19 | 🔄 |
+| PMI-E4 | Monitoreo y control | 18 oct al 3 dic | PMI-14 a PMI-16 | 🔄 |
+| PMI-E5 | Cierre | 30 nov al 3 dic | PMI-17 a PMI-19 | 🔄 |
 
 **Roles:** gestor del proyecto (la alumna), docente, administrador, recepcionista, entrenador y cliente.
 
@@ -79,7 +81,7 @@ Oct ─────────────────────────�
 ## PMI-E2 · Planificación (Planning) · 8 oct al 5 nov · ✅
 
 ### PMI-4 · Especificación del sistema
-- **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 8 al 14 oct (Sprint 1); 18 al 19 oct (Sprint 3); 4 al 5 nov (Sprint 4); 25 nov (propuestas de los sprints 5 y 6) · **Estado:** ✅ Hecho (sprints 1 a 4); ⬜ sprints 5 y 6 en propuesta
+- **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 8 al 14 oct (Sprint 1); 18 al 19 oct (Sprint 3); 4 al 5 nov (Sprint 4); 25 nov (propuestas de los sprints 5 y 6) · **Estado:** ✅ Hecho (sprints 1 a 5); ⬜ Sprint 6 en propuesta
 - **Historia:** Como gestora del proyecto, quiero especificar cada sprint antes de construirlo para que la IA implemente lo pedido y no lo que inventó.
 - **Criterios de aceptación:**
   - Cada sprint tiene en `specs/` su especificación, plan, investigación, modelo de datos, contratos de API, quickstart y lista de tareas.
@@ -126,12 +128,14 @@ Oct ─────────────────────────�
 | 2 | Contratiempos operativos: versiones de Node, Docker y WSL | M | No se puede avanzar ni demostrar | Fijar Node 24 en `.nvmrc` y documentar el entorno | Antes de cada sprint | Mitigado |
 | 3 | Bajo desempeño del código generado por IA | M | Errores en pagos, accesos o permisos | Pruebas automáticas y validación manual por sprint | Cada sprint | Mitigado |
 | 4 | Falta de claridad en lo que se pide a la IA | A | Se implementa algo distinto de lo pedido | Aclarar decisiones antes de planear (D-01 a D-12) y reglas en `AGENTS.md` | Antes de programar | Mitigado |
-| 5 | Corrupción del alcance: se especificaron 6 sprints y solo 2 están construidos | A | El cierre del 30 nov no incluye lo especificado | Se cerró el Sprint 3, se desplegó y se publicó el Sprint 5; el Sprint 4 queda declarado como pendiente | 30 nov | Materializado y controlado |
+| 5 | Corrupción del alcance: se especificaron 6 sprints y no todos se construyeron a tiempo | A | El cierre no incluye lo especificado | Se cerró el Sprint 3, se desplegó y se publicaron los sprints 5 y 4; queda parte del Sprint 6 | 3 dic | Reducido |
 | 6 | Costos y tiempo sin registro de horas | M | Se subestima el costo | Reserva del 15% y registro de horas desde el 26 nov | Continuo | Abierto |
-| 7 | Exportación a Word sin dependencia validada (H-21) y auditoría fuera de la transacción (H-22) | M | Reportes que no abren o atenciones sin rastro | Validar `docx` y auditoría transaccional antes de construir el Sprint 4 | Al iniciar el Sprint 4 | Abierto |
+| 7 | Exportación a Word sin dependencia validada (H-21) y auditoría fuera de la transacción (H-22) | M | Reportes que no abren o atenciones sin rastro | `docx` 9.5.1 validado con Microsoft Word; atención y auditoría en una transacción | 30 nov | Reducido: falta probar fallos de actualización y confirmación, y la revisión formal |
 | 8 | El plan gratuito suspende el servicio o agota cuotas | M | La demostración falla o tarda | Abrir la aplicación antes de presentarla y revisar los paneles | Antes de la entrega | Abierto |
 | 9 | TiDB no usa bloqueos de rango: dos altas simultáneas podrían dejar dos membresías vigentes | B | Datos inconsistentes | Registrar desde una sola sesión; corregir bloqueando la ficha del cliente | Siguiente iteración | Abierto |
 | 10 | Datos biométricos expuestos en Internet sin respaldo legal completo | M | Incumplimiento y daño a personas | Publicados aviso, consentimientos y revocación; faltan domicilio, contacto y revisión legal | Antes de uso real | Reducido |
+| 11 | Dependencias con vulnerabilidades conocidas (7 en producción según `npm audit`) | M | Explotación de un paquete vulnerable | Revisar y actualizar en la revisión de seguridad | Antes de uso real | Abierto |
+| 12 | Documentos Word grandes agotan la memoria del plan gratuito | B | La aplicación se reinicia | Límite de 5,000 filas y tabla ligera (unos 393 MiB en la medición local) | Continuo | Reducido |
 
 ---
 
@@ -171,13 +175,13 @@ Oct ─────────────────────────�
   - Historial de versiones de las rutinas (FR-015).
 
 ### PMI-11 · Sprint 4: notificaciones y reportes
-- **Tipo:** Historia · **Prioridad:** Media · **Fechas:** planeado 28 al 29 nov · **Estado:** ⬜ Pendiente declarado (0 de 63 tareas) · **Producto:** `specs/004-sprint-4-notificaciones-reportes`
+- **Tipo:** Historia · **Prioridad:** Media · **Fechas:** 30 nov · **Estado:** ✅ Funciones publicadas (44 de 63 tareas; faltan pruebas adicionales y revisiones) · **Producto:** `specs/004-sprint-4-notificaciones-reportes` · **Evidencia:** [PR #12](https://github.com/MonicaItzel25/GymAccess/pull/12), [PR #15](https://github.com/MonicaItzel25/GymAccess/pull/15)
 - **Historia:** Como administrador, quiero avisos de membresías por vencer o vencidas, alertas de accesos rechazados y reportes exportables para actuar a tiempo y tomar decisiones.
 - **Criterios de aceptación:**
   - Notificaciones de membresías próximas a vencer y vencidas, y alertas de accesos rechazados.
   - Consulta y atención de notificaciones con auditoría en la misma transacción.
-  - Reportes financieros y operativos con filtros y exportación a Word.
-  - Queda fuera de esta entrega: está especificado, no construido.
+  - Reportes de pagos, adeudos, clientes, membresías y accesos con filtros y exportación a Word.
+  - Observación: en producción se comprobó que las rutas exigen sesión y que se generaron alertas; falta recorrer los reportes en el sistema publicado.
 
 ### PMI-12 · Sprint 5: privacidad y protección de datos biométricos
 - **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 30 nov · **Estado:** ✅ Hecho · **Producto:** `specs/005-sprint-5-privacidad` · **Evidencia:** [PR #5](https://github.com/MonicaItzel25/GymAccess/pull/5) y [PR #6](https://github.com/MonicaItzel25/GymAccess/pull/6)
@@ -185,27 +189,27 @@ Oct ─────────────────────────�
 - **Criterios de aceptación:**
   - Aviso de privacidad público, consentimiento en el alta y consentimiento expreso antes del rostro.
   - Aceptación del personal, revocación con eliminación del dato biométrico y consulta de consentimientos.
-  - Observación: el aviso es una propuesta académica; faltan domicilio, contacto y revisión legal.
+  - Observación: el aviso es una propuesta académica; faltan domicilio, contacto y revisión legal. Su presentación se mejoró sin cambiar el texto ([PR #11](https://github.com/MonicaItzel25/GymAccess/pull/11)).
 
 ### PMI-13 · Sprint 6: despliegue y seguridad de producción
 - **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 29 al 30 nov · **Estado:** 🔄 En curso (parcial) · **Producto:** `docs/despliegue-render-tidb.md` · **Evidencia:** [PR #3](https://github.com/MonicaItzel25/GymAccess/pull/3) y https://gymaccess-2pt1.onrender.com
 - **Historia:** Como gestora del proyecto, quiero desplegar el sistema con HTTPS, base de datos de producción y respaldos para que el gimnasio lo use fuera del entorno local.
 - **Criterios de aceptación:**
   - Hecho: acceso público con HTTPS, y compilación y despliegue documentados.
-  - Parcial: base de producción propia con las 7 migraciones; faltan respaldos y un usuario con permisos mínimos.
+  - Parcial: base de producción propia con las 10 migraciones; faltan respaldos automáticos y un usuario con permisos mínimos.
   - Parcial: secretos fuera del repositorio y administrador con credenciales propias; falta revisar el resto de la configuración segura.
   - Pendiente: auditoría de seguridad, video y paquete de entrega final.
 
 ---
 
-## PMI-E4 · Monitoreo y control (Monitoring & Controlling) · 18 oct al 30 nov · 🔄
+## PMI-E4 · Monitoreo y control (Monitoring & Controlling) · 18 oct al 3 dic · 🔄
 
 ### PMI-14 · Auditoría de calidad del MVP
 - **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 18 oct · **Estado:** 🔄 Casi hecho
 - **Historia:** Como gestora del proyecto, quiero auditar el Sprint 1 para demostrar que cumple sus requisitos.
 - **Criterios de aceptación:**
   - Cada requisito tiene su criterio verificable, su prueba, su resultado, su prioridad y sus observaciones (`specs/001-sprint1-base-auth/validacion-manual.md`).
-  - Las pruebas automáticas pasan: el 30 nov, 629 de 629 del backend y 196 de 196 del frontend (incluyen todos los sprints construidos).
+  - Las pruebas automáticas pasan: el 30 nov, 681 de 681 del backend y 224 de 224 del frontend (incluyen todos los sprints construidos).
   - Pendiente: registrar la verificación manual T029 y T030.
 
 ### PMI-15 · Auditoría de calidad de la fase 2 (avance al 20 de noviembre)
@@ -214,32 +218,33 @@ Oct ─────────────────────────�
 - **Criterios de aceptación:**
   - Validación manual del Sprint 2 (`validacion-manual.md`) y de la US5 del Sprint 3 (`validacion-manual-us5.md`).
   - Aseguramiento de calidad documental del Sprint 4 con puertas G-01 a G-08, decisiones, riesgos, trazabilidad y hallazgos (`docs/aseguramiento-calidad-sprint-4.md`, 20 nov).
-  - Hallazgos abiertos: H-21 (exportación DOCX) y H-22 (auditoría transaccional).
+  - Hallazgos pendientes de cierre: H-21 (exportación DOCX, con evidencia) y H-22 (auditoría transaccional, parcialmente probada).
 
 ### PMI-16 · Auditoría de calidad de la fase 3 (cierre, 30 de noviembre)
 - **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 27 al 30 nov · **Estado:** 🔄 En curso · **Producto:** `docs/aseguramiento-calidad-cierre.md`
 - **Historia:** Como gestora del proyecto, quiero auditar las últimas integraciones para cerrar el semestre con lo construido verificado.
 - **Criterios de aceptación:**
-  - Cada criterio del Sprint 3, y del Sprint 4 si se construye, queda con prueba y resultado.
+  - Cada criterio de los sprints 3 y 4 queda con prueba y resultado.
   - Los defectos se registran con su prioridad.
 
 ---
 
-## PMI-E5 · Cierre (Closing) · 30 nov · 🔄
+## PMI-E5 · Cierre (Closing) · 30 nov al 3 dic · 🔄
 
 ### PMI-17 · Entrega final del software
-- **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 30 nov · **Estado:** 🔄 En curso · **Evidencia:** https://gymaccess-2pt1.onrender.com
+- **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 30 nov al 3 dic · **Estado:** 🔄 En curso · **Evidencia:** https://gymaccess-2pt1.onrender.com
 - **Historia:** Como gestora del proyecto, quiero entregar el sistema con las fases concluidas para que el docente lo evalúe.
 - **Criterios de aceptación:**
   - El sistema funciona desplegado en Internet con los sprints entregados.
-  - El Sprint 4 y el resto del Sprint 6 se declaran como pendientes.
+  - El resto del Sprint 6 se declara como pendiente.
+  - Rediseño entregado: inicio de sesión, menú lateral por secciones y bienvenida del administrador ([PR #7](https://github.com/MonicaItzel25/GymAccess/pull/7), [PR #9](https://github.com/MonicaItzel25/GymAccess/pull/9), [PR #10](https://github.com/MonicaItzel25/GymAccess/pull/10), [PR #13](https://github.com/MonicaItzel25/GymAccess/pull/13), [PR #14](https://github.com/MonicaItzel25/GymAccess/pull/14)).
   - El reporte final enlaza repositorio, tablero y sistema desplegado.
 
 ### PMI-18 · Viabilidad y deuda técnica
 - **Tipo:** Historia · **Prioridad:** Media · **Fechas:** 30 nov · **Estado:** 🔄 En curso
 - **Historia:** Como gestora del proyecto, quiero un dictamen de viabilidad y de deuda técnica para decir si el sistema está listo para producción.
 - **Criterios de aceptación:**
-  - Deuda: sin respaldos automáticos de producción; aviso de privacidad sin domicilio, contacto ni revisión legal; sin revisión de seguridad formal; Sprint 4 sin construir (H-21 y H-22 abiertos); posible doble membresía simultánea en TiDB.
+  - Deuda: sin respaldos automáticos de producción; aviso de privacidad sin domicilio, contacto ni revisión legal; sin revisión de seguridad formal (incluye dependencias vulnerables); pruebas adicionales del Sprint 4; posible doble membresía simultánea en TiDB.
   - Dictamen propuesto: **apto para demostración académica; no apto para operar con datos reales** hasta completar el aviso con revisión legal, los respaldos y la revisión de seguridad.
 
 ### PMI-19 · Lecciones aprendidas
@@ -247,7 +252,7 @@ Oct ─────────────────────────�
 - **Historia:** Como gestora del proyecto, quiero reflexionar sobre el ciclo completo para dejar documentado qué funcionó y qué mejorar.
 - **Criterios de aceptación:**
   - Registra aciertos y mejoras de la gestión con IA, del alcance, de la calidad y de los costos.
-  - La alumna confirma el texto antes del 30 de noviembre.
+  - La alumna confirma el texto antes de la entrega.
 
 | Qué funcionó | Qué mejorar |
 |---|---|
@@ -259,10 +264,10 @@ Oct ─────────────────────────�
 
 ---
 
-**Holgura · 1 al 5 de diciembre (no es parte de las 5 fases ni del cierre)**
+**Holgura · 4 al 5 de diciembre (no es parte de las 5 fases ni del cierre)**
 
-> La holgura es una reserva de tiempo aparte; el Cierre termina el 30 de noviembre.
+> La holgura es una reserva de tiempo aparte, posterior a la entrega definitiva del 3 de diciembre.
 
-- **Regla:** en la holgura no se hace nada. Es una reserva y no forma parte del plan de trabajo.
-- **Excepción:** solo si el tiempo está muy justo el 30 de noviembre, se usa para terminar lo que falte del Sprint 3 y para corregir los defectos críticos de la auditoría final.
+- **Regla:** no forma parte del plan de trabajo.
+- **Excepción:** solo para corregir defectos críticos detectados en la entrega.
 - **Nunca:** funciones nuevas fuera del backlog.
