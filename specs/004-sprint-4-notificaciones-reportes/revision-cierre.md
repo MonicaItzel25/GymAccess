@@ -50,4 +50,6 @@
 
 El 30 de noviembre de 2026 el responsable del proyecto aprobó el cierre del Sprint 4, con H-21 y H-22 cerrados.
 
-Observaciones aceptadas: `/speckit.analyze` no se ejecutó; los avisos de membresía no se probaron en el sistema publicado porque no había membresías por vencer ni vencidas; H-24 (dependencias) pasa al Sprint 6.
+Actualización posterior: el análisis de consistencia se ejecutó después del cierre; ver [analisis.md](./analisis.md).
+
+Observaciones aceptadas al aprobar: el análisis aún no se había ejecutado; los avisos de membresía no se probaron en el sistema publicado porque no había membresías por vencer ni vencidas; H-24 (dependencias) pasa al Sprint 6.
