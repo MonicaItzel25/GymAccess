@@ -4,6 +4,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import { crearApp } from '../../src/app.js';
 import { consultar } from '../../src/config/db.js';
+import { getNotice } from '../../src/services/aviso.service.js';
 import {
   vaciarTablas,
   insertarUsuario,
@@ -48,7 +49,7 @@ describe('Contrato de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' },
+      .send({ consentimiento: { version: getNotice().version },
         nombre: 'María',
         apellido: 'López',
         correo: 'maria@prueba.com',
@@ -64,7 +65,7 @@ describe('Contrato de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenAdmin}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Juan', apellido: 'Pérez', correo: 'juan@prueba.com' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Juan', apellido: 'Pérez', correo: 'juan@prueba.com' });
 
     expect(respuesta.status).toBe(201);
   });
@@ -73,7 +74,7 @@ describe('Contrato de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenEntrenador}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Ana', apellido: 'Torres' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Ana', apellido: 'Torres' });
 
     expect(respuesta.status).toBe(403);
     expect(respuesta.body.message).toContain('permisos');
@@ -83,7 +84,7 @@ describe('Contrato de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenCliente}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Eva', apellido: 'Ruiz' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Eva', apellido: 'Ruiz' });
 
     expect(respuesta.status).toBe(403);
   });
@@ -92,7 +93,7 @@ describe('Contrato de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' }, apellido: 'SinNombre' });
+      .send({ consentimiento: { version: getNotice().version }, apellido: 'SinNombre' });
 
     expect(respuesta.status).toBe(400);
     expect(respuesta.body.ok).toBe(false);
@@ -102,7 +103,7 @@ describe('Contrato de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Raro', apellido: 'Correos', correo: 'no-es-correo' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Raro', apellido: 'Correos', correo: 'no-es-correo' });
 
     expect(respuesta.status).toBe(400);
   });
@@ -111,7 +112,7 @@ describe('Contrato de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Duplicado', apellido: 'Correo', correo: 'existente@prueba.com' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Duplicado', apellido: 'Correo', correo: 'existente@prueba.com' });
 
     expect(respuesta.status).toBe(409);
     expect(respuesta.body.message).toContain('registrado');
@@ -123,7 +124,7 @@ describe('Contrato de registro de clientes', () => {
     const creacion = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Auditor', apellido: 'Cliente', correo: 'auditar@prueba.com' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Auditor', apellido: 'Cliente', correo: 'auditar@prueba.com' });
     expect(creacion.status).toBe(201);
     const idAuditor = creacion.body.data.id_cliente;
 

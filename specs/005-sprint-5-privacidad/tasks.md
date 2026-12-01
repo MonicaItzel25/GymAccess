@@ -50,6 +50,7 @@
 - [X] T023 Completar `research.md`, `data-model.md`, `contracts/api.md`, `quickstart.md` y las listas de revisión — `specs/005-sprint-5-privacidad/`
 
 - [X] T024 Registrar las aclaraciones del 1 de diciembre y las políticas del responsable — `specs/005-sprint-5-privacidad/spec.md`
+- [X] T025 Publicar la versión 2 del aviso con menores, conservación y plazo de respuesta, y probarla — `backend/src/content/aviso-privacidad/v2.md`, `backend/tests/contract/privacidad.contract.test.js`
 
 ## Estrategia de implementación
 

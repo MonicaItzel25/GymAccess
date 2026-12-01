@@ -175,7 +175,7 @@ No son funciones de este sprint y **el sistema no las aplica automáticamente**.
 | PR-02 | Las solicitudes de acceso, rectificación, cancelación u oposición se responden en un máximo de 20 días hábiles (D-08) |
 | PR-03 | Las personas menores de edad se inscriben solo con autorización de su madre, padre o tutor, recabada fuera del sistema (D-09) |
 
-El aviso publicado (versión 1) **todavía no menciona estas políticas**. Incluirlas exige publicar la versión 2.
+El aviso **versión 2** (vigente desde el 1 de diciembre de 2026) informa estas políticas. La versión 1 se conserva.
 
 ### Entidades clave
 

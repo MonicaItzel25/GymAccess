@@ -49,7 +49,7 @@ specs/005-sprint-5-privacidad/
 
 ```text
 backend/src/
-├── content/aviso-privacidad/v1.md
+├── content/aviso-privacidad/v1.md, v2.md
 ├── models/consentimiento.model.js, rostro.model.js
 ├── services/aviso.service.js, privacidad.service.js, rostro.service.js, cliente.service.js
 ├── controllers/privacidad.controller.js
@@ -77,5 +77,5 @@ Sin violaciones de la constitución que justificar.
 | Riesgo | Respuesta |
 |---|---|
 | Rostros guardados antes del sprint dejan de abrir | Registrar el consentimiento desde la ficha; autorización manual mientras tanto |
-| El aviso no está revisado legalmente ni incluye las políticas PR-01 a PR-03 | Declararlo; publicar la versión 2 tras revisión |
+| El aviso (versión 2) no está revisado legalmente | Marcarlo como propuesta académica |
 | La conservación de un año no se aplica automáticamente | Procedimiento manual del responsable; función futura |

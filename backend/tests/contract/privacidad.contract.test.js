@@ -60,7 +60,7 @@ describe('Privacidad y datos biométricos', () => {
     const r = await pedir('get', '/api/privacidad/aviso', null);
 
     expect(r.status).toBe(200);
-    expect(r.body.data).toMatchObject({ version: 'v1', fecha: '2026-11-30' });
+    expect(r.body.data).toMatchObject({ version: 'v2', fecha: '2026-12-01' });
     expect(r.body.data.texto).toContain('Gimnasio Vida Fitness');
   });
 
@@ -75,6 +75,15 @@ describe('Privacidad y datos biométricos', () => {
     expect(r.status).toBe(400);
     const [{ n }] = await consultar("SELECT COUNT(*) AS n FROM clientes WHERE correo = 'sin-permiso@prueba.com'");
     expect(n).toBe(0);
+  });
+
+  it('test_el_aviso_vigente_informa_menores_conservacion_y_plazo_de_respuesta', async () => {
+    const r = await request(app).get('/api/privacidad/aviso');
+
+    for (const esperado of [
+      '## Menores de edad', 'un año después de su baja', '20 días hábiles',
+      'Domicilio y medio de contacto: por definir.',
+    ]) expect(r.body.data.texto).toContain(esperado);
   });
 
   it('test_el_alta_guarda_cliente_y_consentimiento_con_responsable', async () => {

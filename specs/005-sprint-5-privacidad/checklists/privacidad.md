@@ -37,4 +37,4 @@ La marca quien revisa. Marcar un punto no significa que una función esté termi
 - [ ] CHK016 ¿Es coherente la anonimización con la prohibición de borrar historial? [Consistencia, PR-01, constitución III]
 - [ ] CHK017 ¿Se define dónde se reciben las solicitudes para poder contar los 20 días? [Falta, PR-02, D-10]
 - [ ] CHK018 ¿Se define cómo se acredita la autorización del tutor? [Claridad, PR-03]
-- [ ] CHK019 ¿Informa el aviso de privacidad estas tres políticas? [Brecha: la versión 1 no las incluye]
+- [ ] CHK019 ¿Informa el aviso de privacidad estas tres políticas? [Aviso versión 2]

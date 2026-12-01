@@ -19,7 +19,7 @@ Tras las aclaraciones y la reorganización.
 
 | ID | Categoría | Severidad | Hallazgo | Estado |
 |---|---|---|---|---|
-| B7 | Cobertura | Media | El aviso versión 1 no informa las políticas PR-01 a PR-03 | Abierto: requiere versión 2 y revisión legal |
+| B7 | Cobertura | Media | El aviso versión 1 no informa las políticas PR-01 a PR-03 | Corregido con el aviso versión 2; falta revisión legal |
 | B8 | Constitución (III) | Baja | PR-01 debe cumplirse anonimizando, no borrando historial | Redactado así; falta procedimiento |
 
-**Cobertura**: 15 requisitos funcionales con tareas (100%), 24 tareas. Sin hallazgos críticos abiertos.
+**Cobertura**: 15 requisitos funcionales con tareas (100%), 25 tareas. Sin hallazgos críticos abiertos.

@@ -25,4 +25,3 @@
 
 - Domicilio y medio de contacto del responsable.
 - Revisión legal del aviso y de las políticas.
-- Publicar la versión 2 del aviso con las políticas.
