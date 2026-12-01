@@ -19,12 +19,11 @@
     "usuario:app": "node --env-file=.env.production ../database/crear-usuario-app.mjs"
   },
   "dependencies": {
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "docx": "9.5.1",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
     "express-validator": "^7.2.0",
-    "face-api.js": "^0.22.2",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.11.5"
   },

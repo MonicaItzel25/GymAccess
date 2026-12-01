@@ -28,4 +28,4 @@
 | FR-013 | T014 |
 | FR-014 | T017–T019 |
 
-14 de 14 requisitos con tareas; 19 tareas. Sin hallazgos críticos.
+14 de 14 requisitos con tareas; 19 tareas al analizar; después se agregó T020 (D-05). Sin hallazgos críticos.

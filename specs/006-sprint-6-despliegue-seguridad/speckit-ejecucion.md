@@ -8,10 +8,10 @@
 | 2 | `speckit.specify` | Especificación con el punto de partida comprobado |
 | 3 | `speckit.clarify` | Cuatro preguntas respondidas (D-01 a D-04), planteadas juntas |
 | 4 | `speckit.plan` | Plan, investigación, modelo de datos, contrato y guía de validación |
-| 5 | `speckit.tasks` | 19 tareas |
+| 5 | `speckit.tasks` | 20 tareas |
 | 6 | `speckit.analyze` | Antes de implementar; sin hallazgos críticos |
 | 7 | `speckit.checklist` | Requisitos y seguridad; la de seguridad queda sin marcar para quien revisa |
-| 8 | `speckit.implement` | 14 de 19 tareas. Se continuó con la lista de seguridad sin revisar |
+| 8 | `speckit.implement` | 15 de 20 tareas. Se continuó con la lista de seguridad sin revisar |
 | 9 | `speckit.converge` | Pendiente respecto de los requisitos: FR-009 (T011) y FR-014 (T017 a T019); ya tienen tarea, no se agregaron otras |
 | 10 | `speckit.taskstoissues` | Pendiente de autorización |
 

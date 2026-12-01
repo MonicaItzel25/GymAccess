@@ -30,6 +30,8 @@
 - [X] T012 [US5] Actualizar las dependencias compatibles — `backend/package-lock.json`
 - [X] T013 [US5] Informe de auditoría con severidad y resolución — `specs/006-sprint-6-despliegue-seguridad/auditoria-seguridad.md`
 
+- [X] T020 [US5] Actualizar `bcrypt` a la versión 6 y quitar `face-api.js` del servidor, con pruebas (D-05) — `backend/package.json`, `backend/src/utils/matchRostro.js`, `backend/tests/unit/dependencias.test.js`
+
 ## Fase 6: US4 Despliegue (P2)
 
 - [X] T014 [US4] Completar la guía y probar compilación y arranque desde una copia limpia — `docs/despliegue-render-tidb.md`

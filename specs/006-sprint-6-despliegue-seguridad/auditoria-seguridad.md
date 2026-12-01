@@ -4,7 +4,7 @@
 
 ## Dictamen
 
-**Apto para demostración académica. No listo para producción real**: queda un aviso crítico de dependencias sin resolver (S-06), no hay usuario de base con permisos mínimos y el aviso de privacidad no tiene revisión legal.
+**Apto para demostración académica. No listo para producción real**: no hay usuario de base con permisos mínimos, los respaldos no se cifran y el aviso de privacidad no tiene revisión legal. El servidor no tiene avisos de dependencias.
 
 ## Comprobaciones
 
@@ -27,8 +27,8 @@
 | S-03 | Sin encabezados de seguridad | Media | Corregido, por publicar | Encabezados propios. Residual bajo: la política de contenido no restringe scripts |
 | S-04 | Sin límite de solicitudes en rutas sin sesión | Media | Corregido, por publicar | 20 y 60 por minuto y dirección; en memoria |
 | S-05 | Un cuerpo mal formado devolvía el error del analizador | Media | Corregido, por publicar | Mensaje genérico |
-| S-06 | `tar` (vía `bcrypt` → `node-pre-gyp`) | Crítica según `npm audit` | **Abierto** | Se usa al instalar, no al atender solicitudes. Se corrige con `bcrypt` 6 (cambio de versión mayor) |
-| S-07 | `node-fetch` (vía `face-api.js` y `node-pre-gyp`) | Alta | Abierto | La corrección propuesta baja la versión de reconocimiento facial. El servidor solo usa una función de esa librería |
+| S-06 | `tar` (vía `bcrypt` → `node-pre-gyp`) | Crítica según `npm audit` | Corregido, por publicar | `bcrypt` 6; las contraseñas guardadas siguen siendo válidas |
+| S-07 | `node-fetch` (vía `face-api.js`) | Alta | Corregido en el servidor; abierto en el navegador | El servidor ya no usa esa librería; en el frontend la corrección propuesta baja la versión del reconocimiento facial |
 | S-08 | `react-router` en el frontend | Media | Abierto | Requiere la versión mayor 7 |
 | S-09 | `body-parser` y `qs` | Alta y media | Corregido, por publicar | Actualización compatible |
 | S-10 | La aplicación usa el usuario administrador de la base | Media | Pendiente de autorización | Script listo: `npm run usuario:app` |
@@ -41,5 +41,5 @@
 
 | Parte | Antes | Después (producción) |
 |---|---|---|
-| Backend | 7 avisos | 5: 1 crítico, 2 altos, 2 bajos |
+| Backend | 7 avisos | 0 |
 | Frontend | 5 avisos | 5: 1 alto, 2 medios, 2 bajos; sin corrección compatible |

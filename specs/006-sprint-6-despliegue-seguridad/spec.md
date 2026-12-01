@@ -16,6 +16,7 @@
 - Q: ¿Se aplica en la nube un usuario de base con permisos mínimos? → A: Sí, con autorización previa y posibilidad de volver al anterior (D-02).
 - Q: ¿Qué se hace con las dependencias vulnerables? → A: Actualizar solo las que no cambian versiones incompatibles y documentar el resto (D-03).
 - Q: ¿Cómo se agregan las protecciones web? → A: Con código propio, sin librerías nuevas (D-04).
+- Q: ¿Se corrigen en el servidor los avisos que exigen un cambio mayor? → A: Sí: actualizar la librería de contraseñas y quitar del servidor la de reconocimiento facial (D-05, amplía D-03).
 
 ## Punto de partida (revisado el 1 de diciembre de 2026)
 
