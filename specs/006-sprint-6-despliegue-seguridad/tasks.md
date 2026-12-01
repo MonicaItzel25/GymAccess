@@ -32,6 +32,9 @@
 
 - [X] T020 [US5] Actualizar `bcrypt` a la versión 6 y quitar `face-api.js` del servidor, con pruebas (D-05) — `backend/package.json`, `backend/src/utils/matchRostro.js`, `backend/tests/unit/dependencias.test.js`
 
+- [X] T021 [US8] Pruebas y endpoint de cambio de contraseña propia, con bloqueo y auditoría (FR-015) — `backend/src/services/auth.service.js`, `backend/tests/contract/password.contract.test.js`
+- [X] T022 [US8] Pantalla «Cambiar contraseña» para todos los roles, con pruebas — `frontend/src/pages/ChangePassword.jsx`
+
 ## Fase 6: US4 Despliegue (P2)
 
 - [X] T014 [US4] Completar la guía y probar compilación y arranque desde una copia limpia — `docs/despliegue-render-tidb.md`

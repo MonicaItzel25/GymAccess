@@ -17,6 +17,7 @@
 - Q: ¿Qué se hace con las dependencias vulnerables? → A: Actualizar solo las que no cambian versiones incompatibles y documentar el resto (D-03).
 - Q: ¿Cómo se agregan las protecciones web? → A: Con código propio, sin librerías nuevas (D-04).
 - Q: ¿Se corrigen en el servidor los avisos que exigen un cambio mayor? → A: Sí: actualizar la librería de contraseñas y quitar del servidor la de reconocimiento facial (D-05, amplía D-03).
+- Q: ¿Cómo cambian o recuperan su contraseña las personas? → A: Cada persona cambia la suya escribiendo la actual (D-06). La recuperación y el restablecimiento por el administrador quedan fuera.
 
 ## Punto de partida (revisado el 1 de diciembre de 2026)
 
@@ -206,3 +207,19 @@ Se aplican RN-S6-01 a RN-S6-15 de [docs/sprint-6.md](../../docs/sprint-6.md).
 ## Fuera del alcance
 
 Aplicación móvil, modo sin conexión, pagos en línea, varias sucursales, balanceo, alta disponibilidad, escalamiento automático, monitoreo avanzado y módulos nuevos.
+
+## Ampliación: US-S6-08 Cambiar mi contraseña (P2)
+
+Como persona usuaria de GymAccess, quiero cambiar mi contraseña para proteger mi cuenta.
+
+**Escenarios de aceptación**
+
+1. **Dado** que tengo sesión con cualquier rol, **cuando** escribo mi contraseña actual y una nueva válida, **entonces** se actualiza y solo la nueva permite iniciar sesión.
+2. **Dado** que escribo mal la actual, **cuando** envío el cambio, **entonces** se rechaza sin cerrar mi sesión.
+3. **Dado** que fallo 5 veces la actual, **cuando** vuelvo a intentarlo, **entonces** la cuenta queda bloqueada 15 minutos.
+
+**Requisito**
+
+- **FR-015**: El sistema DEBE permitir que cada persona cambie únicamente su propia contraseña, exigiendo la actual, aplicando la política de contraseñas (8 a 72 caracteres, con mayúscula y número, distinta de la actual) y auditando el resultado sin registrar contraseñas.
+
+**Límites**: no hay recuperación de contraseña olvidada; las sesiones ya abiertas siguen vigentes hasta vencer (8 horas).

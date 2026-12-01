@@ -77,6 +77,7 @@ const SECCIONES = [
       { ruta: '/mis-pagos', texto: 'Mis pagos', icono: 'cash', roles: ['cliente'] },
       { ruta: '/mis-accesos', texto: 'Mis accesos', icono: 'list', roles: ['cliente'] },
       { ruta: '/perfil', texto: 'Mi perfil', icono: 'userCheck', roles: ['cliente'] },
+      { ruta: '/cambiar-contrasena', texto: 'Cambiar contraseña', icono: 'shield', roles: ['administrador', 'recepcionista', 'entrenador', 'cliente'] },
     ],
   },
 ];

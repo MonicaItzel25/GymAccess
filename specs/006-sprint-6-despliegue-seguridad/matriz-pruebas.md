@@ -13,7 +13,7 @@
 | CP-07 | Ruta protegida sin sesión | Producción | 401 en siete rutas | Aprobado |
 | CP-08 | Rol no autorizado | Local | `matriz-denegaciones-s3`, `reportes`, `notificaciones` | Aprobado |
 | CP-09 | Biometría por la API | Local | `privacidad`, `rostros` | Aprobado |
-| CP-10 | Error sin detalles internos | Producción | Hoy un cuerpo mal formado muestra el error del analizador. En local ya responde genérico | **No aprobado en producción** (S-05, por publicar) |
+| CP-10 | Error sin detalles internos | Producción | Cuerpo mal formado: 400 «La solicitud no es válida» tras publicar | Aprobado |
 | CP-11 | Repositorio sin secretos | Repositorio | Búsqueda en archivos e historial | Aprobado |
 | CP-12 | Datos inválidos | Producción | 400 con mensaje claro | Aprobado |
 | CP-13 | Rutas administrativas | Local | Pruebas de permisos por rol | Aprobado |
@@ -27,10 +27,18 @@
 
 | Suite | Resultado |
 |---|---|
-| Backend (62 archivos) | 727 de 727 |
-| Frontend (28 archivos) | 224 de 224 |
+| Backend (63 archivos) | 744 de 744 |
+| Frontend (29 archivos) | 228 de 228 |
 | Copia limpia: instalar, compilar y arrancar | Correcto |
 
 ## Resumen
 
-16 aprobadas y 2 no aprobadas (CP-10 hasta publicar; CP-17 hasta cambiar el usuario). La publicación y la comprobación posterior (T016) están pendientes.
+17 aprobadas y 1 no aprobada (CP-17, hasta cambiar el usuario).
+
+## Comprobación posterior a la publicación (1 de diciembre)
+
+- Despliegue de Render correcto sobre `main` (a624870) y endpoint de salud en 200.
+- Encabezados de seguridad presentes y sin anuncio de la tecnología del servidor.
+- Límite de inicio de sesión: la solicitud 20 de la ráfaga respondió 429.
+- Rutas protegidas sin sesión: 401. Modelos faciales: 200.
+- Falta confirmar un inicio de sesión real con la versión nueva.
