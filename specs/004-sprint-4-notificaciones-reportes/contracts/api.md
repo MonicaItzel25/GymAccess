@@ -1,5 +1,7 @@
 # Contrato propuesto de API: Sprint 4
 
+> **Estado al 30 de noviembre de 2026**: implementado y publicado. Donde este documento hable de propuestas o pendientes anteriores, prevalece [revision-cierre.md](../revision-cierre.md).
+
 **Plan**: [../plan.md](../plan.md) | **Especificación**: [../spec.md](../spec.md)
 
 Contrato de diseño para revisión; no corresponde a endpoints implementados. Todas las operaciones pasan por backend, formato de respuesta del proyecto y middleware `autenticar`/`autorizar(...)`. Los filtros que requieran nuevos parámetros deben validarse con `express-validator` y consultas parametrizadas.

@@ -1,5 +1,7 @@
 # Lista de calidad de requisitos — Sprint 4
 
+> **Estado al 30 de noviembre de 2026**: implementado y publicado. Donde este documento hable de propuestas o pendientes anteriores, prevalece [revision-cierre.md](../revision-cierre.md).
+
 **Especificación**: `specs/004-sprint-4-notificaciones-reportes/spec.md`
 **Etapa**: `/speckit.checklist`
 **Resultado de reevaluación documental integral (2026-11-04)**: 20 de 20 criterios del checklist cumplen al contrastarlos nuevamente con `spec.md` después de D-10, D-11, D-12 y las aclaraciones de esta sesión. La reevaluación fue manual; no se invocó el comando `/speckit.checklist`. Este resultado no equivale a aprobación formal de G-02 ni acredita implementación, pruebas o comparación ejecutada con el dashboard.

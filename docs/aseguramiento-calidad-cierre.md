@@ -10,7 +10,7 @@
 
 ## 1. Resultado general
 
-Los sprints 1 a 5 están construidos y publicados, y pasan las pruebas automáticas. El Sprint 4 tiene pendientes 19 de sus 63 tareas, sobre todo pruebas adicionales y revisiones. El Sprint 6 está parcial: el sistema está publicado con HTTPS.
+Los sprints 1 a 5 están construidos y publicados, y pasan las pruebas automáticas. El Sprint 4 completó sus 63 tareas y espera aprobación. El Sprint 6 está parcial: el sistema está publicado con HTTPS.
 
 **Dictamen:** apto para demostración académica. No apto para operar con datos reales mientras falten la revisión legal del aviso, los respaldos y la revisión de seguridad.
 
@@ -18,7 +18,7 @@ Los sprints 1 a 5 están construidos y publicados, y pasan las pruebas automáti
 
 | Comprobación | Fecha | Entorno | Resultado |
 |---|---|---|---|
-| Pruebas del backend (56 archivos) | 30 nov | Local, `gym_db_pruebas` | 681 de 681 |
+| Pruebas del backend (57 archivos) | 30 nov | Local, `gym_db_pruebas` | 698 de 698 |
 | Pruebas del frontend (28 archivos) | 30 nov | Local | 224 de 224 |
 | Compilación del frontend | 30 nov | Local | Correcta |
 | Recorrido en navegador (Sprint 3 y corrección de rutinas) | 29 nov | Local | 57 de 57 |
@@ -26,7 +26,8 @@ Los sprints 1 a 5 están construidos y publicados, y pasan las pruebas automáti
 | Migraciones en producción | 29 y 30 nov | TiDB Cloud | 10 de 10, con copia previa a las tres últimas |
 | Comprobación del sistema publicado | 30 nov | Render | Salud, páginas, modelos faciales, HTTPS, aviso y diseño correctos; aceptación del aviso por el personal registrada |
 | Rutas del Sprint 4 publicadas | 30 nov | Render | Notificaciones y reportes exigen sesión; 4 alertas de acceso generadas |
-| Recorrido de reportes en navegador | 30 nov | Local, `gym_db_pruebas` | Consulta y descarga de pagos y adeudos; los documentos abren en Microsoft Word |
+| Recorrido del Sprint 4 en navegador | 30 nov | Local, `gym_db_pruebas` | 12 de 12; los cinco documentos abren en Microsoft Word |
+| Consultas del Sprint 4 en la nube | 30 nov | TiDB Cloud, solo lectura | Sin errores |
 
 Las pruebas automáticas se ejecutan contra MySQL local, no contra TiDB. GitHub no ejecuta verificaciones automáticas.
 
@@ -55,9 +56,9 @@ Las pruebas citadas están en `backend/tests/` y `frontend/src/`. «Producción�
 | Q-17 | Privacidad | Sin consentimiento no hay alta ni uso del rostro; revocación elimina el dato | `privacidad`, `Privacidad` | Aprobado en local | Alta | En producción solo se verificó la aceptación del personal |
 | Q-18 | Inicio y aviso al pie | Anuncios que se detienen al pasar el cursor y enlace al aviso | `CarruselInicio`, `PiePagina` | Aprobado | Media | Publicado |
 | Q-19 | Avisos de membresías y alertas | Un aviso por periodo y una alerta por rechazo, sin duplicados | `notificaciones` | Aprobado en local | Alta | En producción se generaron alertas; atender una no se ha probado allí |
-| Q-20 | Atención de notificaciones | Atención y auditoría juntas; recepción solo membresías | `notificaciones`, `Notificaciones` | Aprobado parcial | Alta | Falta probar fallos de actualización y confirmación (H-22) |
+| Q-20 | Atención de notificaciones | Atención y auditoría juntas; recepción solo membresías | `notificaciones`, `notificaciones-fallos` | Aprobado en local | Alta | Sin prueba de atención en producción |
 | Q-21 | Reportes | Filtros inclusivos, importes separados y solo administrador | `reportes`, `Reportes` | Aprobado en local | Alta | Sin recorrido en producción |
-| Q-22 | Exportación a Word | Mismos datos que la consulta y límite de 5,000 filas | `reportes`, apertura en Word | Aprobado en local | Media | Cierre formal de H-21 pendiente |
+| Q-22 | Exportación a Word | Mismos datos que la consulta y límite de 5,000 filas | `reportes`, apertura en Word | Aprobado en local | Media | Pendiente de aprobación |
 | Q-23 | Menú y bienvenida | Opciones por rol agrupadas; indicadores con datos reales | `Layout`, `InicioAdmin` | Aprobado | Media | Publicado |
 
 ## 4. Defectos
@@ -74,7 +75,7 @@ Las pruebas citadas están en `backend/tests/` y `frontend/src/`. «Producción�
 
 | Pendiente | Situación |
 |---|---|
-| Sprint 4: 19 de 63 tareas (pruebas adicionales, revisiones y documentación) | Abierto; H-21 y H-22 sin cierre formal |
+| Sprint 4: aprobación formal (H-21 y H-22) | Pendiente del usuario |
 | Reportes: recorrido en el sistema publicado | Abierto |
 | Dependencias de producción: 7 vulnerabilidades reportadas por `npm audit` | Abierto |
 | Sprint 6: respaldos, configuración segura, auditoría de seguridad y paquete final | Parcial |

@@ -1,5 +1,7 @@
 # Especificación de la función: Notificaciones, reportes y seguimiento administrativo (Sprint 4)
 
+> **Estado al 30 de noviembre de 2026**: implementado y publicado. Donde este documento hable de propuestas o pendientes anteriores, prevalece [revision-cierre.md](./revision-cierre.md).
+
 **Rama de la función**: `004-sprint-4-notificaciones-reportes`
 
 **Estado**: Borrador para revisión
