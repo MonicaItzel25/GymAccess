@@ -1,0 +1,36 @@
+# Matriz de pruebas y evidencias (US-S6-06)
+
+**Fecha**: 1 de diciembre de 2026. «Producción»: sistema publicado, solo lectura. «Local»: `gym_db_pruebas` o copia limpia.
+
+| ID | Prueba | Entorno | Evidencia | Resultado |
+|---|---|---|---|---|
+| CP-01 | Abrir la URL pública | Producción | Respuesta 200 | Aprobado |
+| CP-02 | HTTPS | Producción | Certificado verificado; 301 desde HTTP | Aprobado |
+| CP-03 | Frontend con backend | Producción | Recorrido del 30 nov con sesión y reportes | Aprobado |
+| CP-04 | Origen no autorizado | Producción y local | Sin encabezado de autorización de origen | Aprobado |
+| CP-05 | Arrancar sin variables críticas | Local | «Falta la variable JWT_SECRET»; `seguridad.contract` | Aprobado |
+| CP-06 | Credenciales predeterminadas | Producción | Cuenta y contraseña de las semillas: 401 | Aprobado |
+| CP-07 | Ruta protegida sin sesión | Producción | 401 en siete rutas | Aprobado |
+| CP-08 | Rol no autorizado | Local | `matriz-denegaciones-s3`, `reportes`, `notificaciones` | Aprobado |
+| CP-09 | Biometría por la API | Local | `privacidad`, `rostros` | Aprobado |
+| CP-10 | Error sin detalles internos | Producción | Hoy un cuerpo mal formado muestra el error del analizador. En local ya responde genérico | **No aprobado en producción** (S-05, por publicar) |
+| CP-11 | Repositorio sin secretos | Repositorio | Búsqueda en archivos e historial | Aprobado |
+| CP-12 | Datos inválidos | Producción | 400 con mensaje claro | Aprobado |
+| CP-13 | Rutas administrativas | Local | Pruebas de permisos por rol | Aprobado |
+| CP-14 | Migraciones sobre base vacía | Producción | La base se creó vacía el 29 nov y se migró en orden hasta la 010 | Aprobado |
+| CP-15 | Crear respaldo | Producción (lectura) | 20 tablas, 94 filas | Aprobado |
+| CP-16 | Restaurar en entorno aislado | Local | 20 de 20 tablas con las mismas filas; base temporal eliminada | Aprobado |
+| CP-17 | Permisos del usuario de conexión | Producción | La aplicación usa el usuario administrador | **No aprobado** (S-10) |
+| CP-18 | Producción independiente | Producción | Base en la nube con TLS; no usa bases locales | Aprobado |
+
+## Regresión
+
+| Suite | Resultado |
+|---|---|
+| Backend (62 archivos) | 727 de 727 |
+| Frontend (28 archivos) | 224 de 224 |
+| Copia limpia: instalar, compilar y arrancar | Correcto |
+
+## Resumen
+
+16 aprobadas y 2 no aprobadas (CP-10 hasta publicar; CP-17 hasta cambiar el usuario). La publicación y la comprobación posterior (T016) están pendientes.

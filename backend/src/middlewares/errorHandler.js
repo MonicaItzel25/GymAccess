@@ -18,8 +18,9 @@ export function errorHandler(error, req, res, next) {
   }
 
   const estado = Number.isInteger(error.statusCode) ? error.statusCode : 500;
-  const mensaje =
-    estado === 500 ? 'Error interno del servidor' : error.message;
+  let mensaje = estado === 500 ? 'Error interno del servidor' : error.message;
+  // Los errores al leer el cuerpo traen detalles internos del analizador.
+  if (error.type && estado < 500) mensaje = 'La solicitud no es válida';
 
   return res.status(estado).json({ ok: false, message: mensaje });
 }

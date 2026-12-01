@@ -29,13 +29,23 @@ import notificacionRoutes from './routes/notificacion.routes.js';
 import reporteRoutes from './routes/reporte.routes.js';
 import { privacidadRoutes, consentimientoRoutes } from './routes/privacidad.routes.js';
 import { requirePrivacyNotice } from './middlewares/privacyNotice.js';
+import { securityHeaders, rateLimit } from './middlewares/security.js';
 
 /**
  * @param {{ frontendDir?: string | null }} [opciones] Carpeta del frontend
  *   compilado; solo en producción el backend entrega también la aplicación.
  */
-export function crearApp({ frontendDir = null } = {}) {
+export function crearApp({ frontendDir = null, production = false, now = Date.now } = {}) {
   const app = express();
+
+  // Protecciones web (Sprint 6).
+  app.disable('x-powered-by');
+  app.use(securityHeaders({ production }));
+  if (production) {
+    // Operaciones sensibles que no exigen sesión.
+    app.post('/api/auth/login', rateLimit({ max: 20, now }));
+    app.post('/api/acceso/intento', rateLimit({ max: 60, now }));
+  }
 
   app.use(express.json());
 
