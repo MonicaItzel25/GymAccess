@@ -10,6 +10,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
+import InicioAdmin from '../components/InicioAdmin';
 
 const formateadorMoneda = new Intl.NumberFormat('es-MX', {
   style: 'currency',
@@ -22,7 +23,6 @@ function moneda(valor) {
 }
 
 const DESCRIPCIONES = {
-  administrador: 'Gestiona usuarios, roles y clientes del gimnasio.',
   recepcionista: 'Registra y consulta clientes del gimnasio.',
   entrenador: 'Consulta la información básica de los clientes.',
   cliente: 'Consulta tu información personal desde "Mi perfil".',
@@ -32,11 +32,6 @@ const DESCRIPCIONES = {
 // `suma` indica la columna monetaria a totalizar; `principalDinero` muestra el
 // importe como valor principal de la tarjeta.
 const TARJETAS_POR_ROL = {
-  administrador: [
-    { clave: 'clientes', titulo: 'Clientes', obtener: () => api.listarClientes(), nota: 'registrados' },
-    { clave: 'adeudos', titulo: 'Adeudos pendientes', obtener: () => api.listarAdeudos(), suma: 'adeudo', notaTotal: true },
-    { clave: 'accesos', titulo: 'Intentos de acceso', obtener: () => api.listarAccesos(), nota: 'registrados' },
-  ],
   recepcionista: [
     { clave: 'clientes', titulo: 'Clientes', obtener: () => api.listarClientes(), nota: 'registrados' },
     { clave: 'accesos', titulo: 'Intentos de acceso', obtener: () => api.listarAccesos(), nota: 'registrados' },
@@ -83,6 +78,12 @@ function calcularTarjeta(tarjeta, datos) {
 
 export default function Inicio() {
   const { usuario } = useAuth();
+  // El administrador tiene su propio panel de inicio.
+  if (usuario?.rol === 'administrador') return <InicioAdmin nombre={usuario.nombre} />;
+  return <InicioGeneral usuario={usuario} />;
+}
+
+function InicioGeneral({ usuario }) {
   const [tarjetas, setTarjetas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
