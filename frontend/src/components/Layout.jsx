@@ -208,7 +208,7 @@ export default function Layout() {
           : {})}
       >
         <div className="marca-lateral">
-          <img src="/img/gimnasio-manuerna.svg" alt="" aria-hidden="true" className="marca-icono" />
+          <img src="/img/logo-gymaccess-icono.png" alt="" aria-hidden="true" className="marca-icono" />
           <span className="marca">GymAccess</span>
           {!menuOculto && botonPlegar}
         </div>
@@ -274,13 +274,13 @@ export default function Layout() {
           >
             <span aria-hidden="true">☰</span>
           </button>
-          <img src="/img/gimnasio-manuerna.svg" alt="" aria-hidden="true" className="marca-icono" />
+          <img src="/img/logo-gymaccess-icono.png" alt="" aria-hidden="true" className="marca-icono" />
           <span className="marca-movil">GymAccess</span>
         </header>
 
         {menuOculto && (
           <div className="barra-escritorio">
-            <img src="/img/gimnasio-manuerna.svg" alt="" aria-hidden="true" className="marca-icono" />
+            <img src="/img/logo-gymaccess-icono.png" alt="" aria-hidden="true" className="marca-icono" />
             {botonPlegar}
           </div>
         )}

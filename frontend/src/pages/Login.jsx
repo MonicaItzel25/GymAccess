@@ -41,7 +41,7 @@ export default function Login() {
           demostración visual; nunca afirma un resultado real de verificación. */}
       <section className="presentacion" aria-label="Presentación del sistema">
         <div className="marca-inicio">
-          <img src="/img/logo-codecraft.png" alt="Logo del equipo CodeCraft" />
+          <img src="/img/logo-gymaccess-icono.png" alt="Logo de GymAccess" />
           <p className="marca-gran">GymAccess</p>
         </div>
         <h2 className="titulo-principal">
