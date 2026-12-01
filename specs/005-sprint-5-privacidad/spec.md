@@ -83,6 +83,17 @@ Como usuario del personal, quiero aceptar el aviso al entrar por primera vez par
 - Una versión nueva del aviso exige que el personal acepte de nuevo; las aceptaciones anteriores se conservan.
 - Un cliente anterior sin consentimiento puede completarlo desde su ficha; no se genera ninguno automáticamente.
 - La revocación sin consentimiento vigente responde 409 sin cambios.
+- Si se registra un rostro mientras se revoca su consentimiento, no queda ningún descriptor guardado.
+
+## Supuestos y dependencias
+
+- Depende de clientes, usuarios, roles, acceso facial y auditoría de los sprints anteriores.
+- El cliente acepta en el equipo del gimnasio, frente al personal.
+- El aviso es una propuesta académica; faltan datos del responsable y revisión legal.
+
+## Revisión de ambigüedades (`/speckit.clarify`, 30 de noviembre de 2026)
+
+Sin marcadores pendientes en el alcance construido. Quedan sin decidir, porque requieren al responsable y no cambian lo implementado: domicilio y contacto, plazo de conservación, plazo de respuesta a solicitudes de derechos y tratamiento de menores. Ver [research.md](./research.md).
 
 ## Matriz de permisos
 

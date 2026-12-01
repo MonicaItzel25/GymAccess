@@ -43,6 +43,12 @@
 - [X] T019 Suites completas y recorrido en el navegador
 - [X] T020 Alinear documentación, Jira y Notion
 
+## Fase 8: Convergencia (revisión posterior)
+
+- [X] T021 [US3] Prueba de revocación simultánea y de fallo de auditoría al registrar un rostro (`backend/tests/contract/rostros-revocacion.contract.test.js`)
+- [X] T022 [US3] Registrar el rostro en una transacción que bloquea el consentimiento vigente y escribe la auditoría (SC-003, FR-012)
+- [X] T023 Completar `research.md`, `data-model.md`, `contracts/api.md`, `quickstart.md` y las listas de revisión
+
 ## Dependencias
 
 Fase 1 antes que todo. US2 y US3 antes que US4. US6 al final, porque afecta a todas las rutas.

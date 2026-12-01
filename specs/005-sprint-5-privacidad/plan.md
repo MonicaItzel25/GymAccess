@@ -50,6 +50,10 @@ Exactamente un titular por fila, validado por la aplicación. Revocar no borra l
 
 El personal sin aceptación vigente recibe 403 con `codigo: "AVISO_PENDIENTE"` en todo lo demás, salvo sesión y privacidad. El punto de acceso identifica solo rostros con consentimiento biométrico vigente.
 
+## Artefactos del plan
+
+[research.md](./research.md) · [data-model.md](./data-model.md) · [contracts/api.md](./contracts/api.md) · [quickstart.md](./quickstart.md). Se elaboraron después de implementar.
+
 ## Estructura
 
 ```text
