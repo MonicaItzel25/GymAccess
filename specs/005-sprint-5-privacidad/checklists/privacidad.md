@@ -30,3 +30,11 @@ La marca quien revisa. Marcar un punto no significa que una función esté termi
 - [ ] CHK012 ¿Se prohíbe exponer descriptores en respuestas y registros? [FR-015, SC-004]
 - [ ] CHK013 ¿Se define el comportamiento ante revocación y registro simultáneos? [SC-003, casos límite]
 - [ ] CHK014 ¿Los permisos por rol están completos y sin contradicciones? [Matriz de permisos]
+
+## Políticas aclaradas el 1 de diciembre
+
+- [ ] CHK015 ¿Se define cómo y quién anonimiza los datos al cumplirse un año de la baja? [Completitud, PR-01]
+- [ ] CHK016 ¿Es coherente la anonimización con la prohibición de borrar historial? [Consistencia, PR-01, constitución III]
+- [ ] CHK017 ¿Se define dónde se reciben las solicitudes para poder contar los 20 días? [Falta, PR-02, D-10]
+- [ ] CHK018 ¿Se define cómo se acredita la autorización del tutor? [Claridad, PR-03]
+- [ ] CHK019 ¿Informa el aviso de privacidad estas tres políticas? [Brecha: la versión 1 no las incluye]

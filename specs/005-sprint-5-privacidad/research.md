@@ -13,10 +13,16 @@
 | R-07 | Consentimiento, rostro y auditoría en una transacción con bloqueo | Una revocación simultánea no puede dejar un rostro guardado | Comprobar antes de escribir, sin bloqueo (versión anterior, con fallo) |
 | R-08 | Middleware para exigir la aceptación del personal | Cubre todas las rutas sin repetir la regla | Validar en cada controlador |
 
-## Pendientes que requieren al responsable
+## Decisiones del responsable (1 de diciembre de 2026)
+
+| Tema | Decisión | Efecto en el sistema |
+|---|---|---|
+| Conservación | Un año tras la baja (PR-01) | Ninguno: anonimización manual |
+| Solicitudes de derechos | 20 días hábiles (PR-02) | Ninguno |
+| Menores | Autorización del tutor fuera del sistema (PR-03) | Ninguno: no se pide fecha de nacimiento |
+
+## Pendientes
 
 - Domicilio y medio de contacto del responsable.
-- Plazo de conservación de los datos personales.
-- Plazo y procedimiento para responder solicitudes de acceso, rectificación, cancelación u oposición.
-- Tratamiento de datos de personas menores de edad.
-- Revisión legal del aviso.
+- Revisión legal del aviso y de las políticas.
+- Publicar la versión 2 del aviso con las políticas.

@@ -5,9 +5,9 @@
 
 ## Calidad del contenido
 
-- [ ] Sin detalles de implementación — *no se cumple: los escenarios citan rutas y códigos HTTP*
+- [x] Sin detalles de implementación
 - [x] Centrada en el valor para las personas usuarias
-- [ ] Escrita para personas no técnicas — *parcial, por la misma razón*
+- [x] Escrita para personas no técnicas
 - [x] Secciones obligatorias completas
 
 ## Completitud de los requisitos
@@ -26,8 +26,8 @@
 - [x] Cada requisito se relaciona con historias y tareas
 - [x] Los escenarios cubren los flujos principales
 - [x] La función cumple los criterios de éxito, según las pruebas automáticas
-- [ ] Sin filtración de implementación en la especificación — *ver el primer punto*
+- [x] Sin filtración de implementación en la especificación
 
 ## Notas
 
-Los puntos sin marcar son de redacción y se dejan abiertos: la especificación aprobada no se reescribe. Las decisiones que faltan (contacto, conservación y plazos) están en [../research.md](../research.md).
+Revalidada el 1 de diciembre de 2026, tras reescribir los escenarios sin rutas ni códigos (el detalle técnico está en [../contracts/api.md](../contracts/api.md)). La tabla de requisitos cita tareas para la trazabilidad. Domicilio y contacto del responsable siguen sin definir (D-10).

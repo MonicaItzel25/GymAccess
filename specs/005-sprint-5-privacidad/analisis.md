@@ -12,3 +12,14 @@
 | B6 | Constitución (III) y SC-003 | Alta | Un registro facial simultáneo a la revocación podía dejar el descriptor guardado, y se guardaba aunque fallara la auditoría; no detectado en el primer análisis | Corregido, con pruebas que reprodujeron ambos fallos |
 
 **Cobertura**: 15 requisitos funcionales con tareas asociadas (100%), 23 tareas.
+
+## Segunda pasada (1 de diciembre de 2026)
+
+Tras las aclaraciones y la reorganización.
+
+| ID | Categoría | Severidad | Hallazgo | Estado |
+|---|---|---|---|---|
+| B7 | Cobertura | Media | El aviso versión 1 no informa las políticas PR-01 a PR-03 | Abierto: requiere versión 2 y revisión legal |
+| B8 | Constitución (III) | Baja | PR-01 debe cumplirse anonimizando, no borrando historial | Redactado así; falta procedimiento |
+
+**Cobertura**: 15 requisitos funcionales con tareas (100%), 24 tareas. Sin hallazgos críticos abiertos.
