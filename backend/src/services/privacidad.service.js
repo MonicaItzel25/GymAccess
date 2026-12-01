@@ -51,10 +51,6 @@ export async function estadoCliente(idCliente) {
   };
 }
 
-export async function tieneBiometrico(idCliente) {
-  return (await modelo.tiposVigentes(idCliente)).includes('biometrico');
-}
-
 export async function registrarDeCliente(idCliente, { tipo, version }, idUsuario) {
   await exigirCliente(idCliente);
   exigirVersionVigente(version);
