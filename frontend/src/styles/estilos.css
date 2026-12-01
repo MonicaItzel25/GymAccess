@@ -2127,3 +2127,12 @@ label.opcion input {
     transform: none;
   }
 }
+
+/* Logo completo en la pantalla de inicio de sesión. */
+.pagina-login .marca-inicio img {
+  width: clamp(280px, 30vw, 460px);
+  height: auto;
+  border-radius: 0;
+  animation: none;
+  filter: drop-shadow(0 8px 26px rgba(240, 90, 36, 0.28));
+}
