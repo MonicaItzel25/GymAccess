@@ -1,7 +1,7 @@
 # Tareas de implementación: Notificaciones, reportes y seguimiento administrativo (Sprint 4)
 
 **Especificación**: [spec.md](./spec.md) · **Plan**: [plan.md](./plan.md)
-**Estado**: notificaciones (US-S4-01 a US-S4-04) implementadas; reportes y exportación (US-S4-05 a US-S4-07) pendientes. La generación de tareas fue manual porque `/speckit.tasks` no está disponible en esta sesión.
+**Estado**: las siete historias están implementadas; faltan pruebas y revisiones de las tareas sin marcar. La generación de tareas fue manual porque `/speckit.tasks` no está disponible en esta sesión.
 
 **Decisiones aprobadas el 30 de noviembre de 2026**: zona `America/Mexico_City`; revisión a las 06:00 y al arrancar; temporizador propio sin dependencia nueva; migración `010_crear_notificaciones.sql` (en lugar de la `008` propuesta). Para la exportación: librería `docx` si es compatible con Node 24 y límite de 5,000 filas.
 
@@ -47,9 +47,9 @@ Las tareas T001–T005 son decisiones, inspección y gates previos; T006–T012 
 ## Fase 0: Aprobaciones y preparación
 
 - [x] T001 Solicitar autorización para la zona IANA del gimnasio, la hora de ejecución diaria y la dependencia/mecanismo del scheduler; no fijar configuración hasta recibir respuesta. Referencias: `spec.md` D-01/D-02, `plan.md` y `research.md` R-01.
-- [ ] T002 Solicitar decisiones sobre la dependencia y versión DOCX y sobre límites de filas/bytes; conservar H-21 abierto hasta autorización y validación efectiva. Referencias: `plan.md`, decisión 7; `research.md` R-07; `contracts/api.md`, exportación.
-- [ ] T003 [P] Inspeccionar el estado vigente de `backend/src/`, `frontend/src/`, `backend/tests/`, pruebas frontend, `database/migrations/`, manifests y lockfiles; mapear puntos de integración y preservar los cambios locales antes de editar.
-- [ ] T004 [P] Reconfirmar la matriz de indicadores de `frontend/src/pages/Inicio.jsx` frente a los reportes detallados, y documentar cualquier solapamiento antes de implementar US-S4-06. Referencias: `research.md` R-06, FR-017/FR-019.
+- [x] T002 Solicitar decisiones sobre la dependencia y versión DOCX y sobre límites de filas/bytes; conservar H-21 abierto hasta autorización y validación efectiva. Referencias: `plan.md`, decisión 7; `research.md` R-07; `contracts/api.md`, exportación.
+- [x] T003 [P] Inspeccionar el estado vigente de `backend/src/`, `frontend/src/`, `backend/tests/`, pruebas frontend, `database/migrations/`, manifests y lockfiles; mapear puntos de integración y preservar los cambios locales antes de editar.
+- [x] T004 [P] Reconfirmar la matriz de indicadores de `frontend/src/pages/Inicio.jsx` frente a los reportes detallados, y documentar cualquier solapamiento antes de implementar US-S4-06. Referencias: `research.md` R-06, FR-017/FR-019.
 - [ ] T005 Revisar y aprobar este plan de tareas y sus gates; acordar que las pruebas con datos se limiten a `gym_db_pruebas` y preservar la guarda del entorno de pruebas. Dependencias: T001–T004.
 
 ## Fase 1: Base compartida, persistencia y seguridad
@@ -60,7 +60,7 @@ Las tareas T001–T005 son decisiones, inspección y gates previos; T006–T012 
 - [x] T009 Crear el modelo/repositorio de notificaciones bajo `backend/src/models/` con consultas parametrizadas, validación de tipo/referencias, transición condicional e idempotencia mediante las restricciones persistentes. Dependencias: T008.
 - [x] T010 Crear un escritor estricto de auditoría que reciba y use la conexión transaccional; no reutilizar para esta operación el servicio que absorbe errores ni el modelo que usa el pool global. Componentes: `backend/src/models/` y `backend/src/services/` según la estructura revisada. Dependencias: T003, T008.
 - [ ] T011 [P] Preparar fixtures y utilidades de pruebas unitarias/integración usando los patrones existentes de `backend/tests/` y las carpetas de pruebas frontend ya existentes; no inventar rutas de archivos antes de inspeccionarlas. Preservar y comprobar la guarda de base de datos de pruebas; no ejecutar pruebas en esta fase. Dependencias: T003, T005.
-- [ ] T012 [P] Preparar validadores compartidos de filtros y fechas en `backend/src/validators/` para formatos, rangos invertidos, valores permitidos y consultas parametrizadas, usando la zona autorizada al interpretar `DATETIME`. Dependencias: T001, T003, T005.
+- [x] T012 [P] Preparar validadores compartidos de filtros y fechas en `backend/src/validators/` para formatos, rangos invertidos, valores permitidos y consultas parametrizadas, usando la zona autorizada al interpretar `DATETIME`. Dependencias: T001, T003, T005.
 
 ## Fase 2: US-S4-01 — Notificaciones de membresías próximas a vencer
 
@@ -100,38 +100,38 @@ Las tareas T001–T005 son decisiones, inspección y gates previos; T006–T012 
 
 ## Fase 6: US-S4-05 — Reportes financieros
 
-- [ ] T037 [US5] Implementar consultas parametrizadas de pagos por `fecha_pago` y filtros permitidos, con importes separados por `pagado`, `pendiente` y `cancelado`, sin total combinado. Implementar adeudos solo como fotografía actual por membresía usando la regla existente, sin periodo histórico ni suma global. Componentes: `backend/src/models/` y `backend/src/services/`. Dependencias: T012.
-- [ ] T038 [US5] Implementar las rutas/controladores financieros propuestos en `contracts/api.md` para pagos y adeudos, con validación, mensajes de error y autorización exclusiva de administrador. Dependencias: T037.
-- [ ] T039 [US5] Implementar las vistas/componentes financieros en `frontend/src/pages/` y llamadas en `frontend/src/services/api.js`, incluyendo periodo/filtros para pagos, estado vacío y reporte separado de adeudos actuales. Dependencias: T038.
+- [x] T037 [US5] Implementar consultas parametrizadas de pagos por `fecha_pago` y filtros permitidos, con importes separados por `pagado`, `pendiente` y `cancelado`, sin total combinado. Implementar adeudos solo como fotografía actual por membresía usando la regla existente, sin periodo histórico ni suma global. Componentes: `backend/src/models/` y `backend/src/services/`. Dependencias: T012.
+- [x] T038 [US5] Implementar las rutas/controladores financieros propuestos en `contracts/api.md` para pagos y adeudos, con validación, mensajes de error y autorización exclusiva de administrador. Dependencias: T037.
+- [x] T039 [US5] Implementar las vistas/componentes financieros en `frontend/src/pages/` y llamadas en `frontend/src/services/api.js`, incluyendo periodo/filtros para pagos, estado vacío y reporte separado de adeudos actuales. Dependencias: T038.
 - [ ] T040 [P] [US5] Añadir pruebas unitarias de límites de fecha, filtros, sumas separadas por estado, datos vacíos y regla de adeudo vigente, sin introducir fórmulas o estados nuevos. Dependencias: T011, T012, T037.
-- [ ] T041 [US5] Añadir pruebas de integración comparando filas/importes con las fuentes autorizadas, verificando rangos inclusivos, ausencia de total combinado/histórico y no modificación de pagos o membresías. Dependencias: T038, T040.
-- [ ] T042 [US5] Añadir pruebas de autorización para recepcionista, entrenador y cliente en las rutas financieras y de descarga directa; comprobar denegación backend y ausencia de exposición de datos. Dependencias: T038.
+- [x] T041 [US5] Añadir pruebas de integración comparando filas/importes con las fuentes autorizadas, verificando rangos inclusivos, ausencia de total combinado/histórico y no modificación de pagos o membresías. Dependencias: T038, T040.
+- [x] T042 [US5] Añadir pruebas de autorización para recepcionista, entrenador y cliente en las rutas financieras y de descarga directa; comprobar denegación backend y ausencia de exposición de datos. Dependencias: T038.
 
 ## Fase 7: US-S4-06 — Reportes operativos
 
-- [ ] T043 [US6] Implementar consultas parametrizadas de clientes por `fecha_registro`, membresías por cohorte `fecha_inicio` y accesos por fecha/cliente/resultado; mostrar estados actuales y preservar accesos con cliente nulo. Componentes: `backend/src/models/` y `backend/src/services/`. Dependencias: T004, T012.
-- [ ] T044 [US6] Implementar las rutas/controladores operativos propuestos para clientes, membresías y accesos, con filtros, resultados vacíos y autorización exclusiva de administrador. Dependencias: T043.
-- [ ] T045 [US6] Implementar vistas/componentes operativos en `frontend/src/pages/` y llamadas en `frontend/src/services/api.js`, con filtros, conteos/desgloses y estados vacíos. Dependencias: T044.
+- [x] T043 [US6] Implementar consultas parametrizadas de clientes por `fecha_registro`, membresías por cohorte `fecha_inicio` y accesos por fecha/cliente/resultado; mostrar estados actuales y preservar accesos con cliente nulo. Componentes: `backend/src/models/` y `backend/src/services/`. Dependencias: T004, T012.
+- [x] T044 [US6] Implementar las rutas/controladores operativos propuestos para clientes, membresías y accesos, con filtros, resultados vacíos y autorización exclusiva de administrador. Dependencias: T043.
+- [x] T045 [US6] Implementar vistas/componentes operativos en `frontend/src/pages/` y llamadas en `frontend/src/services/api.js`, con filtros, conteos/desgloses y estados vacíos. Dependencias: T044.
 - [ ] T046 [P] [US6] Añadir pruebas unitarias de rangos inclusivos, `DATE`/`DATETIME`, cohortes, filtros combinados, estados actuales, resultados vacíos y cliente nulo en accesos. Dependencias: T011, T012, T043.
-- [ ] T047 [US6] Añadir pruebas de integración de conteos y filas frente a las fuentes; comparar y documentar complementariedad con `Inicio.jsx` antes de cerrar el reporte, sin duplicar indicadores agregados. Dependencias: T004, T044, T046.
-- [ ] T048 [US6] Añadir pruebas de seguridad para denegar a recepcionista, entrenador y cliente en todas las consultas operativas, sin depender de controles de interfaz. Dependencias: T044.
+- [x] T047 [US6] Añadir pruebas de integración de conteos y filas frente a las fuentes; comparar y documentar complementariedad con `Inicio.jsx` antes de cerrar el reporte, sin duplicar indicadores agregados. Dependencias: T004, T044, T046.
+- [x] T048 [US6] Añadir pruebas de seguridad para denegar a recepcionista, entrenador y cliente en todas las consultas operativas, sin depender de controles de interfaz. Dependencias: T044.
 
 ## Fase 8: US-S4-07 — Filtros y exportación Word DOCX
 
-- [ ] T049 [US7] Confirmar la autorización de versión DOCX y de límites de exportación; documentar el resultado. Si no hay autorización, mantener la selección bloqueada y H-21 abierto. Dependencias: T002.
-- [ ] T050 [US7] Validar la compatibilidad de la versión autorizada con Node.js 24.x y revisar manifest/lockfile y árbol de dependencias; no instalar nada antes de autorización. Registrar evidencia y mantener H-21 abierto hasta generar y abrir un DOCX real. Dependencias: T049.
-- [ ] T051 [US7] Implementar la generación backend de DOCX reutilizando la misma consulta normalizada que alimenta la vista; construir el Buffer antes de headers y aplicar solo límites autorizados, sin truncamiento. Componentes: `backend/src/services/` y capa de exportación identificada en la estructura vigente. Dependencias: T037–T038, T043–T044, T050.
-- [ ] T052 [US7] Implementar las rutas de descarga propuestas en `contracts/api.md` con MIME DOCX, nombre ASCII sin PII, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, autorización de administrador y manejo seguro de errores antes/después de iniciar respuesta. Dependencias: T051.
-- [ ] T053 [US7] Integrar controles de exportación/descarga con los filtros de las vistas financieras y operativas usando `frontend/src/services/api.js`; no permitir alterar el conjunto de datos entre consulta y exportación. Dependencias: T039, T045, T052.
-- [ ] T054 [P] [US7] Añadir pruebas unitarias del contenido del documento, filtros normalizados, estado vacío, nombre seguro y límites finalmente aprobados. Dependencias: T011, T050–T052.
+- [x] T049 [US7] Confirmar la autorización de versión DOCX y de límites de exportación; documentar el resultado. Si no hay autorización, mantener la selección bloqueada y H-21 abierto. Dependencias: T002.
+- [x] T050 [US7] Validar la compatibilidad de la versión autorizada con Node.js 24.x y revisar manifest/lockfile y árbol de dependencias; no instalar nada antes de autorización. Registrar evidencia y mantener H-21 abierto hasta generar y abrir un DOCX real. Dependencias: T049.
+- [x] T051 [US7] Implementar la generación backend de DOCX reutilizando la misma consulta normalizada que alimenta la vista; construir el Buffer antes de headers y aplicar solo límites autorizados, sin truncamiento. Componentes: `backend/src/services/` y capa de exportación identificada en la estructura vigente. Dependencias: T037–T038, T043–T044, T050.
+- [x] T052 [US7] Implementar las rutas de descarga propuestas en `contracts/api.md` con MIME DOCX, nombre ASCII sin PII, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, autorización de administrador y manejo seguro de errores antes/después de iniciar respuesta. Dependencias: T051.
+- [x] T053 [US7] Integrar controles de exportación/descarga con los filtros de las vistas financieras y operativas usando `frontend/src/services/api.js`; no permitir alterar el conjunto de datos entre consulta y exportación. Dependencias: T039, T045, T052.
+- [x] T054 [P] [US7] Añadir pruebas unitarias del contenido del documento, filtros normalizados, estado vacío, nombre seguro y límites finalmente aprobados. Dependencias: T011, T050–T052.
 - [ ] T055 [US7] Añadir pruebas de integración que generen y abran DOCX, comparen filas, filtros y totales con la consulta, validen MIME/headers y cubran errores previos y posteriores a enviar headers. Evidencia requerida para H-21. Dependencias: T052, T054.
-- [ ] T056 [US7] Medir memoria/latencia y probar límites aprobados y respuestas 413 sin truncamiento; revisar contenido sin PII innecesaria, exposición de errores, acceso directo por rol y compatibilidad con Node 24.x. Mantener H-21 abierto hasta revisión de evidencia y cierre autorizado. Dependencias: T050, T052, T055.
+- [x] T056 [US7] Medir memoria/latencia y probar límites aprobados y respuestas 413 sin truncamiento; revisar contenido sin PII innecesaria, exposición de errores, acceso directo por rol y compatibilidad con Node 24.x. Mantener H-21 abierto hasta revisión de evidencia y cierre autorizado. Dependencias: T050, T052, T055.
 
 ## Fase 9: Integración, regresión y cierre
 
-- [ ] T057 Integrar los routers S4 en `backend/src/app.js`, la inicialización de reconciliación/scheduler en `backend/src/server.js` y las rutas de UI en `frontend/src/App.jsx`/`frontend/src/components/Layout.jsx`, solo según los puntos de integración confirmados. Mantener middleware de autenticación/autorización y no iniciar scheduler al construir `crearApp()`. Dependencias: T015, T019, T025, T028–T030, T038, T044, T052.
+- [x] T057 Integrar los routers S4 en `backend/src/app.js`, la inicialización de reconciliación/scheduler en `backend/src/server.js` y las rutas de UI en `frontend/src/App.jsx`/`frontend/src/components/Layout.jsx`, solo según los puntos de integración confirmados. Mantener middleware de autenticación/autorización y no iniciar scheduler al construir `crearApp()`. Dependencias: T015, T019, T025, T028–T030, T038, T044, T052.
 - [ ] T058 Añadir pruebas de integración de extremo a extremo para los flujos de las siete historias, inicio/reconciliación/ciclo diario, filtros, atención, permisos y descargas; configurar y comprobar el entorno autorizado antes de ejecutar cualquier prueba con datos. Dependencias: T017, T022, T027, T033–T036, T041–T042, T047–T048, T055–T057.
-- [ ] T059 Ejecutar y documentar la suite de regresión aprobada para backend/frontend y módulos de sprints anteriores, incluyendo renovación, accesos, pagos, membresías, auditoría, dashboard y permisos; investigar fallos sin revertir cambios locales ajenos. Dependencias: T058.
+- [x] T059 Ejecutar y documentar la suite de regresión aprobada para backend/frontend y módulos de sprints anteriores, incluyendo renovación, accesos, pagos, membresías, auditoría, dashboard y permisos; investigar fallos sin revertir cambios locales ajenos. Dependencias: T058.
 - [ ] T060 Realizar revisión de seguridad integrada: rutas y exportaciones con acceso directo, validación/consultas parametrizadas, autorización por rol, minimización de datos, logs sanitizados, cabeceras de descarga y ausencia de cambios en fuentes. Dependencias: T036, T042, T048, T056, T058.
 - [ ] T061 Revisar evidencia H-22: migración `notificaciones` y tabla `auditoria` transaccionales, escritor estricto con conexión compartida, concurrencia, rollback ante fallos y éxito solo tras commit; registrar límites de durabilidad de logs. No cerrar H-22 sin evidencia revisada. Dependencias: T008, T029, T034–T035, T058.
 - [ ] T062 Actualizar los artefactos de planificación de esta carpeta (`plan.md`, `research.md`, `data-model.md`, `contracts/api.md`, `quickstart.md` y checklist) con decisiones autorizadas, resultados y evidencia; no registrar pruebas no ejecutadas ni cambiar documentos fuera del alcance autorizado. Dependencias: T059–T061.

@@ -64,6 +64,7 @@ const SECCIONES = [
     titulo: 'Análisis y control',
     opciones: [
       { ruta: '/dashboard', texto: 'Dashboard', icono: 'chart', roles: ['administrador'] },
+      { ruta: '/reportes', texto: 'Reportes', icono: 'file', roles: ['administrador'] },
       { ruta: '/notificaciones', texto: 'Notificaciones', icono: 'bell', roles: ['administrador', 'recepcionista'] },
       { ruta: '/auditoria', texto: 'Auditoría', icono: 'shield', roles: ['administrador'] },
     ],

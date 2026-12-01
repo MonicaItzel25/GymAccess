@@ -31,6 +31,7 @@ import PersonalAsignado from './pages/PersonalAsignado';
 import Auditoria from './pages/Auditoria';
 import AvisoPrivacidad from './pages/AvisoPrivacidad';
 import Notificaciones from './pages/Notificaciones';
+import Reportes from './pages/Reportes';
 import AceptacionAviso from './components/AceptacionAviso';
 
 /** Envuelve las rutas que requieren sesión iniciada. */
@@ -84,6 +85,15 @@ export default function App() {
           element={
             <RutaRol roles={['administrador', 'recepcionista']}>
               <Notificaciones />
+            </RutaRol>
+          }
+        />
+        {/* Reportes (Sprint 4, US-S4-05 a US-S4-07): solo administrador. */}
+        <Route
+          path="/reportes"
+          element={
+            <RutaRol roles={['administrador']}>
+              <Reportes />
             </RutaRol>
           }
         />

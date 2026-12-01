@@ -91,3 +91,17 @@ La implementación encontrada es `frontend/src/pages/Inicio.jsx`, que calcula ta
 ## R-10. Entorno y evidencia
 
 No se consultaron `gym_db` ni `gym_db_pruebas`, no se ejecutaron pruebas, no se creó una migración ni se instalaron dependencias. La configuración de producción no se infiere del repositorio; implementación, pruebas e inspección real de esquema requieren autorización/etapas posteriores.
+
+## Implementación de reportes (30 de noviembre de 2026)
+
+**Comparación con el dashboard y el inicio (FR-017, FR-019)**: ambos muestran cifras agregadas (clientes, membresías, pagos y accesos). Los reportes aportan lo que no existe allí: el detalle por registro, filtros por campo, conteos limitados a las filas filtradas y la exportación. No añaden tarjetas nuevas.
+
+**Dependencia**: `docx` 9.5.1 con versión exacta, compatible con Node.js 24.20.0. Se descartó la versión más reciente por tener pocos días publicada. Los documentos generados se abrieron con Microsoft Word.
+
+**Límite**: 5,000 filas por documento (HTTP 413 si se supera). No se aplica límite de bytes: 5,000 filas ocupan cerca de 93 KiB.
+
+**Medición local**: la primera versión de la tabla agotaba la memoria con 5,000 filas. Con el formato definido una vez en la tabla, 5,000 filas tardan 1.5 s y alcanzan unos 393 MiB de memoria; 1,000 filas, 169 MiB. El plan gratuito de Render dispone de 512 MB, por lo que varias descargas grandes simultáneas podrían reiniciar el servicio.
+
+**Adeudos**: el reporte incluye solo las membresías con saldo pendiente.
+
+**Datos mínimos**: los documentos no incluyen correo, teléfono ni dirección.

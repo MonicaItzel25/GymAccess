@@ -24,7 +24,7 @@ export function readSchedule(env = process.env) {
   return { timeZone, hour };
 }
 
-const { timeZone: TIME_ZONE, hour: RUN_HOUR } = readSchedule();
+export const { timeZone: TIME_ZONE, hour: RUN_HOUR } = readSchedule();
 const WARNING_DAYS = 3;
 export const MEMBERSHIP_TYPES = ['membresia_por_vencer', 'membresia_vencida'];
 export const ALL_TYPES = [...MEMBERSHIP_TYPES, 'acceso_rechazado'];

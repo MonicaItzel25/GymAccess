@@ -29,6 +29,14 @@ async function solicitudSinToken(ruta, opciones = {}) {
   return datos.data;
 }
 
+/** Cadena de consulta sin los filtros vacíos. */
+function consultaDe(filtros = {}) {
+  const consulta = new URLSearchParams(
+    Object.entries(filtros).filter(([, valor]) => valor !== '' && valor !== undefined)
+  ).toString();
+  return consulta ? `?${consulta}` : '';
+}
+
 /** Guarda la sesión después de un login exitoso. */
 export function guardarSesion(token, usuario) {
   localStorage.setItem('token', token);
@@ -325,6 +333,29 @@ export const api = {
   },
   atenderNotificacion: (id) =>
     solicitud(`/notificaciones/${id}/atencion`, { method: 'PATCH' }),
+  // --- Reportes (Sprint 4, US-S4-05 a US-S4-07) ---
+  obtenerReporte: (ruta, filtros) => solicitud(`/reportes/${ruta}${consultaDe(filtros)}`),
+  descargarReporte: async (ruta, filtros) => {
+    let respuesta;
+    try {
+      respuesta = await fetch(`${API_BASE}/reportes/${ruta}/docx${consultaDe(filtros)}`, {
+        headers: { Authorization: `Bearer ${obtenerToken()}` },
+      });
+    } catch {
+      throw new Error('No se pudo conectar con el servidor');
+    }
+    if (!respuesta.ok) {
+      const datos = await respuesta.json().catch(() => ({}));
+      throw new Error(datos.message || 'No se pudo generar el documento');
+    }
+    const nombre = /filename="([^"]+)"/.exec(respuesta.headers.get('Content-Disposition') ?? '');
+    const url = URL.createObjectURL(await respuesta.blob());
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = nombre?.[1] ?? 'reporte.docx';
+    enlace.click();
+    URL.revokeObjectURL(url);
+  },
   // --- Dashboard administrativo (Sprint 3, US-S3-06) ---
   obtenerDashboard: ({ desde, hasta } = {}) => {
     const consulta = new URLSearchParams();
