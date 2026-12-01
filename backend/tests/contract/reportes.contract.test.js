@@ -2,12 +2,35 @@
 // operativos, filtros, permisos y exportación a Word.
 
 import { inflateRawSync } from 'node:zlib';
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
 import { crearApp } from '../../src/app.js';
 import { consultar, ejecutar } from '../../src/config/db.js';
 import { toDocx, MAX_ROWS } from '../../src/services/reportDocx.service.js';
 import { vaciarTablas, insertarUsuario, insertarCliente, cerrarPool } from '../helpers/baseDatos.js';
+
+// Permite simular fallos de consulta y de generación del documento.
+const fallo = vi.hoisted(() => ({ consulta: false, documento: false }));
+vi.mock('../../src/models/reporte.model.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return {
+    ...real,
+    accesos: (...args) => (fallo.consulta
+      ? Promise.reject(new Error('SELECT secreto FROM accesos'))
+      : real.accesos(...args)),
+  };
+});
+vi.mock('docx', async (importOriginal) => {
+  const real = await importOriginal();
+  return {
+    ...real,
+    Packer: {
+      toBuffer: (...args) => (fallo.documento
+        ? Promise.reject(new Error('detalle interno del generador'))
+        : real.Packer.toBuffer(...args)),
+    },
+  };
+});
 
 const app = crearApp();
 const MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -251,6 +274,52 @@ describe('Reportes', () => {
 
     await expect(toDocx({ titulo: 'x', columnas: [], resultados, filtros: [] }))
       .rejects.toMatchObject({ statusCode: 413 });
+  });
+
+  it.each([
+    ['clientes', ''], ['membresias', ''], ['accesos', '&resultado=rechazado'],
+  ])('test_el_word_de_%s_contiene_las_mismas_filas_que_la_consulta', async (tipo, filtro) => {
+    const ruta = `${tipo}`;
+    const consulta = await pedir(`/operativos/${ruta}?desde=2026-02-01&hasta=2026-04-30${filtro}`);
+    const r = await descargar(`/operativos/${ruta}/docx?desde=2026-02-01&hasta=2026-04-30${filtro}`);
+    const texto = textoDocx(r.body);
+    const { resultados, columnas } = consulta.body.data;
+
+    expect(resultados.length).toBeGreaterThan(0);
+    expect(texto).toContain(`Registros: ${resultados.length}`);
+    for (const fila of resultados) {
+      for (const columna of columnas) {
+        expect(texto).toContain(String(fila[columna.clave] ?? columna.vacio));
+      }
+    }
+    expect(texto).not.toContain('@prueba.com');
+  });
+
+  it.each(['consulta', 'documento'])('test_un_fallo_de_%s_responde_json_sin_detalles', async (origen) => {
+    fallo[origen] = true;
+    const registro = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const r = await pedir(`/operativos/accesos/docx?${MARZO}`);
+    fallo[origen] = false;
+    registro.mockRestore();
+
+    expect(r.status).toBe(500);
+    expect(r.body).toEqual({ ok: false, message: 'Error interno del servidor' });
+    expect(r.headers['content-disposition']).toBeUndefined();
+  });
+
+  it('test_los_importes_decimales_no_acumulan_error', async () => {
+    for (const monto of [0.1, 0.2]) {
+      await ejecutar(
+        `INSERT INTO pagos (id_cliente, id_membresia, monto, fecha_pago, metodo_pago, estado)
+         VALUES (?, ?, ?, '2027-05-10 12:00:00', 'efectivo', 'pagado')`,
+        [ids.ana, ids.conAdeudo, monto]
+      );
+    }
+
+    const r = await pedir('/financieros/pagos?desde=2027-05-10&hasta=2027-05-10');
+
+    expect(r.body.data.totales_por_estado.pagado).toBe(0.3);
   });
 
   it('test_consultar_y_exportar_no_modifica_los_datos_de_origen', async () => {

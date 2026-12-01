@@ -1,5 +1,7 @@
 # Plan de implementación: Notificaciones, reportes y seguimiento administrativo (Sprint 4)
 
+> **Estado al 30 de noviembre de 2026**: implementado y publicado. Donde este documento hable de propuestas o pendientes anteriores, prevalece [revision-cierre.md](./revision-cierre.md).
+
 **Rama prevista**: `004-sprint-4-notificaciones-reportes` (la rama Git actual sigue siendo `main`)
 **Fecha**: 2026-11-04
 **Especificación**: [spec.md](./spec.md)

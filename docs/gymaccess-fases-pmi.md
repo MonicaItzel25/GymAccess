@@ -130,7 +130,7 @@ Oct ─────────────────────────�
 | 4 | Falta de claridad en lo que se pide a la IA | A | Se implementa algo distinto de lo pedido | Aclarar decisiones antes de planear (D-01 a D-12) y reglas en `AGENTS.md` | Antes de programar | Mitigado |
 | 5 | Corrupción del alcance: se especificaron 6 sprints y no todos se construyeron a tiempo | A | El cierre no incluye lo especificado | Se cerró el Sprint 3, se desplegó y se publicaron los sprints 5 y 4; queda parte del Sprint 6 | 3 dic | Reducido |
 | 6 | Costos y tiempo sin registro de horas | M | Se subestima el costo | Reserva del 15% y registro de horas desde el 26 nov | Continuo | Abierto |
-| 7 | Exportación a Word sin dependencia validada (H-21) y auditoría fuera de la transacción (H-22) | M | Reportes que no abren o atenciones sin rastro | `docx` 9.5.1 validado con Microsoft Word; atención y auditoría en una transacción | 30 nov | Reducido: falta probar fallos de actualización y confirmación, y la revisión formal |
+| 7 | Exportación a Word sin dependencia validada (H-21) y auditoría fuera de la transacción (H-22) | M | Reportes que no abren o atenciones sin rastro | `docx` 9.5.1 validado con Microsoft Word; atención y auditoría en una transacción, probada ante fallos | 30 nov | Controlado; pendiente de aprobación |
 | 8 | El plan gratuito suspende el servicio o agota cuotas | M | La demostración falla o tarda | Abrir la aplicación antes de presentarla y revisar los paneles | Antes de la entrega | Abierto |
 | 9 | TiDB no usa bloqueos de rango: dos altas simultáneas podrían dejar dos membresías vigentes | B | Datos inconsistentes | Registrar desde una sola sesión; corregir bloqueando la ficha del cliente | Siguiente iteración | Abierto |
 | 10 | Datos biométricos expuestos en Internet sin respaldo legal completo | M | Incumplimiento y daño a personas | Publicados aviso, consentimientos y revocación; faltan domicilio, contacto y revisión legal | Antes de uso real | Reducido |
@@ -175,7 +175,7 @@ Oct ─────────────────────────�
   - Historial de versiones de las rutinas (FR-015).
 
 ### PMI-11 · Sprint 4: notificaciones y reportes
-- **Tipo:** Historia · **Prioridad:** Media · **Fechas:** 30 nov · **Estado:** ✅ Funciones publicadas (44 de 63 tareas; faltan pruebas adicionales y revisiones) · **Producto:** `specs/004-sprint-4-notificaciones-reportes` · **Evidencia:** [PR #12](https://github.com/MonicaItzel25/GymAccess/pull/12), [PR #15](https://github.com/MonicaItzel25/GymAccess/pull/15)
+- **Tipo:** Historia · **Prioridad:** Media · **Fechas:** 30 nov · **Estado:** 🔄 63 de 63 tareas; pendiente de aprobación · **Producto:** `specs/004-sprint-4-notificaciones-reportes` · **Evidencia:** [PR #12](https://github.com/MonicaItzel25/GymAccess/pull/12), [PR #15](https://github.com/MonicaItzel25/GymAccess/pull/15)
 - **Historia:** Como administrador, quiero avisos de membresías por vencer o vencidas, alertas de accesos rechazados y reportes exportables para actuar a tiempo y tomar decisiones.
 - **Criterios de aceptación:**
   - Notificaciones de membresías próximas a vencer y vencidas, y alertas de accesos rechazados.
@@ -209,7 +209,7 @@ Oct ─────────────────────────�
 - **Historia:** Como gestora del proyecto, quiero auditar el Sprint 1 para demostrar que cumple sus requisitos.
 - **Criterios de aceptación:**
   - Cada requisito tiene su criterio verificable, su prueba, su resultado, su prioridad y sus observaciones (`specs/001-sprint1-base-auth/validacion-manual.md`).
-  - Las pruebas automáticas pasan: el 30 nov, 681 de 681 del backend y 224 de 224 del frontend (incluyen todos los sprints construidos).
+  - Las pruebas automáticas pasan: el 30 nov, 698 de 698 del backend y 224 de 224 del frontend (incluyen todos los sprints construidos).
   - Pendiente: registrar la verificación manual T029 y T030.
 
 ### PMI-15 · Auditoría de calidad de la fase 2 (avance al 20 de noviembre)
@@ -218,7 +218,7 @@ Oct ─────────────────────────�
 - **Criterios de aceptación:**
   - Validación manual del Sprint 2 (`validacion-manual.md`) y de la US5 del Sprint 3 (`validacion-manual-us5.md`).
   - Aseguramiento de calidad documental del Sprint 4 con puertas G-01 a G-08, decisiones, riesgos, trazabilidad y hallazgos (`docs/aseguramiento-calidad-sprint-4.md`, 20 nov).
-  - Hallazgos pendientes de cierre: H-21 (exportación DOCX, con evidencia) y H-22 (auditoría transaccional, parcialmente probada).
+  - H-21 (exportación DOCX) y H-22 (auditoría transaccional) con evidencia completa, pendientes de aprobación.
 
 ### PMI-16 · Auditoría de calidad de la fase 3 (cierre, 30 de noviembre)
 - **Tipo:** Historia · **Prioridad:** Alta · **Fechas:** 27 al 30 nov · **Estado:** 🔄 En curso · **Producto:** `docs/aseguramiento-calidad-cierre.md`
@@ -244,7 +244,7 @@ Oct ─────────────────────────�
 - **Tipo:** Historia · **Prioridad:** Media · **Fechas:** 30 nov · **Estado:** 🔄 En curso
 - **Historia:** Como gestora del proyecto, quiero un dictamen de viabilidad y de deuda técnica para decir si el sistema está listo para producción.
 - **Criterios de aceptación:**
-  - Deuda: sin respaldos automáticos de producción; aviso de privacidad sin domicilio, contacto ni revisión legal; sin revisión de seguridad formal (incluye dependencias vulnerables); pruebas adicionales del Sprint 4; posible doble membresía simultánea en TiDB.
+  - Deuda: sin respaldos automáticos de producción; aviso de privacidad sin domicilio, contacto ni revisión legal; sin revisión de seguridad formal (incluye dependencias vulnerables); aprobación del Sprint 4; posible doble membresía simultánea en TiDB.
   - Dictamen propuesto: **apto para demostración académica; no apto para operar con datos reales** hasta completar el aviso con revisión legal, los respaldos y la revisión de seguridad.
 
 ### PMI-19 · Lecciones aprendidas

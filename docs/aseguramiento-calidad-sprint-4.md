@@ -9,7 +9,7 @@ Al cierre no debe quedar ningún < >, «Pendiente» ni «Captura pendiente» com
 
 Este documento es el registro de calidad del Sprint 4 de GymAccess. Reúne las puertas de calidad, las decisiones, los riesgos, la trazabilidad de los criterios de aceptación, los hallazgos, la regresión de los sprints anteriores y el control de calidad final, con sus evidencias.
 
-Resultado general (30 de noviembre de 2026): las siete historias están implementadas, publicadas y pasan las pruebas automáticas. El sprint **no se ha cerrado ni aprobado formalmente**: quedan 19 tareas y hallazgos por revisar.
+Resultado general (30 de noviembre de 2026): las siete historias están implementadas, publicadas y verificadas; las 63 tareas están completadas. Falta la **aprobación formal** y el recorrido en el sistema publicado.
 
 ## 0. Datos del documento
 
@@ -21,7 +21,7 @@ Resultado general (30 de noviembre de 2026): las siete historias están implemen
 | Responsable | Equipo CodeCraft |
 | Fecha de inicio | 30 de noviembre de 2026 (implementación) |
 | Fecha de cierre | Sin cerrar |
-| Estado general | Publicado; pendiente de revisión y aprobación |
+| Estado general | Publicado; listo para aprobación |
 
 ## 1. Objetivo y alcance
 
@@ -66,7 +66,7 @@ Estado al 30 de noviembre de 2026.
 | G-03 | Aclaraciones (`/speckit.clarify`) | Aprobada con observaciones | Preguntas funcionales de las siete historias respondidas expresamente por el usuario y registradas como D-01 a D-10 en `specs/004-sprint-4-notificaciones-reportes/spec.md`. Para planificación se propusieron `America/Mexico_City` y 00:30 como valores iniciales configurables; deben quedar configurados/verificados antes de implementar. |
 | G-04 | Lista de calidad de requisitos (`/speckit.checklist`) | Aprobada con observaciones | `specs/004-sprint-4-notificaciones-reportes/checklists/requirements.md`: 20/20 criterios documentales cumplen. El inventario comparativo de la pantalla `Inicio.jsx` y su complementariedad se documenta ahora en `specs/004-sprint-4-notificaciones-reportes/research.md`, R-06; debe revalidarse contra el código vigente antes de implementar. No se ejecutaron pruebas. |
 | G-05 | Plan (`/speckit.plan`) | Sin aprobación formal | Los hallazgos H-16 a H-20 se atendieron durante la construcción; ver sección 7. |
-| G-06 | Tareas (`/speckit.tasks`) | Aprobada con observaciones | `tasks.md`: 44 de 63 tareas completadas. |
+| G-06 | Tareas (`/speckit.tasks`) | Aprobada con observaciones | `tasks.md`: 63 de 63 tareas completadas. |
 | G-07 | Consistencia (`/speckit.analyze`) | No ejecutada | No se ejecutó `/speckit.analyze`. |
 | G-08 | Pruebas planeadas y línea base | Aprobada con observaciones | Línea base y resultado final en la sección 8; las pruebas se escribieron junto con el código. |
 
@@ -128,17 +128,17 @@ Estas decisiones reflejan directrices del usuario y propuestas técnicas de dise
 | R-03 | Exponer notificaciones o reportes a roles no autorizados | Alto: acceso indebido a información administrativa/financiera | Aplicar D-07/D-08 y validar autorización en backend en rutas nuevas; no inferir permisos de endpoints existentes | `backend/src/middlewares/auth.js`, `backend/src/middlewares/authorize.js`, rutas actuales; `spec.md`, D-07/D-08; verificación de rutas S4 y pruebas pendientes | Mitigado |
 | R-04 | Diferencias entre totales reportados y pagos/adeudos existentes | Alto: reportes financieros incorrectos | Aplicar D-10 y contrastar cálculos y estados con el módulo existente; no presentar pagos como utilidad neta | `backend/src/services/pago.service.js`, `backend/src/models/pago.model.js`; `spec.md`, D-10; pruebas pendientes | Mitigado |
 | R-05 | Divergencia entre dos documentos titulados como insumo del Sprint 4 | Medio: requisitos o decisiones inconsistentes | Comparar documentos y establecer cuál es la fuente vigente, sin sobrescribirlos | `docs/sprint-3.md`; `docs/sprint-4.md`; aclaración pendiente | Abierto |
-| R-06 | Renovación y generación concurrente pueden dejar avisos pendientes obsoletos o duplicados | Alto: historial de notificaciones inconsistente | Definir coordinación transaccional con renovación y una garantía de unicidad/idempotencia por las claves aprobadas | `backend/src/services/membresia.service.js`, `backend/src/models/membresia.model.js`; `spec.md`, FR-004/FR-005/RN-004; diseño y pruebas pendientes | Reducido: sin prueba de carrera |
+| R-06 | Renovación y generación concurrente pueden dejar avisos pendientes obsoletos o duplicados | Alto: historial de notificaciones inconsistente | Definir coordinación transaccional con renovación y una garantía de unicidad/idempotencia por las claves aprobadas | `backend/src/services/membresia.service.js`, `backend/src/models/membresia.model.js`; `spec.md`, FR-004/FR-005/RN-004; diseño y pruebas pendientes | Mitigado |
 | R-07 | Los filtros existentes no cubren necesariamente los reportes por periodo | Alto: reportes incompletos o totales incorrectos | Precisar filtros por reporte y validar fechas; no asumir que los listados actuales satisfacen el contrato | `backend/src/models/acceso.model.js` admite fechas/cliente; `backend/src/models/pago.model.js` no expone filtro por fecha; especificación FR-020/FR-021 | Mitigado |
 | R-08 | Los fallos al registrar auditoría no se propagan al flujo de negocio | Medio: una atención podría concluir sin evidencia durable en auditoría | Definir el nivel de garantía requerido y diseñar la integración de atención con el servicio existente | `backend/src/services/auditoria.service.js`; revisión estática; decisión de diseño pendiente | Mitigado |
 | R-09 | No se identificó mecanismo de exportación Word `.docx` | Medio: riesgo de dependencia inadecuada o exportación no conforme | Evaluar mecanismo compatible, contenido y validación del documento antes de implementar; no instalar dependencias en esta etapa | `backend/package.json`, `frontend/package.json`; evaluación pendiente | Mitigado |
 | R-10 | Archivos compartidos del backend/frontend tienen cambios locales ajenos a esta etapa | Alto: riesgo de sobrescribir o incluir trabajo no autorizado al integrar S4 | Inspeccionar cada diff antes de editar; preservar cambios ajenos y limitar cualquier commit a archivos autorizados de Sprint 4 | `git status --short` observado al iniciar esta revisión; `backend/src/app.js`, `frontend/src/App.jsx`, `frontend/src/services/api.js` y otros archivos modificados localmente | Cerrado |
 | R-11 | La tarea programada en memoria puede omitir revisiones si el proceso está detenido | Alto: membresías próximas a vencer pueden no generar aviso el día previsto | Definir recuperación/checkpoint de ejecuciones perdidas; mantener unicidad persistente y no solapamiento | `research.md`, R-01; candidata `node-cron`; no hay política de recuperación implementada | Mitigado |
 | R-12 | La recuperación diaria no cubre claramente avisos de acceso rechazado y puede duplicar trabajo en varias instancias | Alto: alertas perdidas durante caídas o ejecuciones redundantes | Definir reconciliación por registros rechazados sin notificación, política de aviso tardío y ejecución única distribuida o topología de una instancia; mantener restricción UNIQUE | `research.md`, R-04/R-01; `plan.md`, decisiones 1 y 4; alcance del job aún no especificado | Mitigado con una sola instancia |
-| R-13 | Las claves únicas propuestas no bastan si la aplicación maneja conflictos como fallos, las referencias no corresponden al tipo o la renovación no comparte bloqueo con el generador | Alto: carreras, errores 500 o aviso obsoleto duplicado | Definir inserción idempotente ante conflicto, invariantes tipo/referencia y un protocolo de bloqueo común con renovación; probar concurrencia | `data-model.md`, sección 2; `research.md`, R-02/R-03; `membresia.service.js` lee antes de iniciar la transacción | Reducido: sin prueba de carrera |
+| R-13 | Las claves únicas propuestas no bastan si la aplicación maneja conflictos como fallos, las referencias no corresponden al tipo o la renovación no comparte bloqueo con el generador | Alto: carreras, errores 500 o aviso obsoleto duplicado | Definir inserción idempotente ante conflicto, invariantes tipo/referencia y un protocolo de bloqueo común con renovación; probar concurrencia | `data-model.md`, sección 2; `research.md`, R-02/R-03; `membresia.service.js` lee antes de iniciar la transacción | Mitigado |
 | R-14 | Los filtros y totales por periodo no tienen semántica completa por fuente | Alto: conjuntos distintos o totales financieros engañosos | Definir campo de fecha por reporte, límites del periodo y significado de total pagado frente a pendiente/cancelado; conservar el adeudo como saldo actual salvo aprobación explícita | `spec.md`, FR-015/FR-016/FR-020/FR-021; `contracts/api.md`; `pago.model.js`, `acceso.model.js` | Mitigado |
 | R-15 | Exportación DOCX no tiene contrato de transporte ni validación de compatibilidad completa | Medio: archivos no descargables, inconsistentes o demasiado grandes | Verificar librería/licencia con runtime real y definir MIME, `Content-Disposition`, límites y equivalencia de consulta/exportación | `research.md`, R-07; `contracts/api.md`, rutas DOCX; manifests sin dependencia DOCX | Mitigado |
-| R-16 | Atenciones concurrentes o error de auditoría podrían no producir una única transición con trazabilidad fiable | Alto: doble auditoría, resultado ambiguo o atención sin rastro durable | Usar transición condicional/lock y auditoría estricta en la misma transacción; definir log de error seguro y respuesta para solicitudes concurrentes | `research.md`, R-08; `auditoria.service.js` absorbe errores; `auditoria.model.js` no acepta conexión | Reducido |
+| R-16 | Atenciones concurrentes o error de auditoría podrían no producir una única transición con trazabilidad fiable | Alto: doble auditoría, resultado ambiguo o atención sin rastro durable | Usar transición condicional/lock y auditoría estricta en la misma transacción; definir log de error seguro y respuesta para solicitudes concurrentes | `research.md`, R-08; `auditoria.service.js` absorbe errores; `auditoria.model.js` no acepta conexión | Mitigado |
 
 ## 6. Trazabilidad
 
@@ -147,9 +147,9 @@ Cada criterio de aceptación (CA) se enlaza con su requisito, su tarea, su prueb
 | CA | Criterio de aceptación (resumen) | Requisito (FR) | Tarea | Prueba | Resultado | Evidencia |
 |:--:|---|---|---|---|---|---|-
 | US-S4-01, CA 1–6 | Aviso a tres días; deduplicación; renovación preserva historial y estado atendido | FR-001, FR-002, FR-004–FR-006, FR-014 | T013–T017 | `notificaciones.contract` | Aprobado en local | Pruebas de generación, repetición y renovación |
-| US-S4-02, CA 1–4 | Avisos de vencimiento sin renovación sustituta y sin duplicados | FR-003–FR-006 | T018–T022 | `notificaciones.contract` | Aprobado parcial: sin prueba de carrera con la renovación | Pruebas de periodo vencido y sustituido |
+| US-S4-02, CA 1–4 | Avisos de vencimiento sin renovación sustituta y sin duplicados | FR-003–FR-006 | T018–T022 | `notificaciones.contract` | Aprobado en local | Pruebas de periodo vencido y sustituido |
 | US-S4-03, CA 1–5 | Alerta por acceso rechazado, sin duplicar ni alterar registro fuente | FR-007–FR-009 | T023–T027 | `notificaciones.contract` | Aprobado en local; alertas generadas en producción | Pruebas de kiosco y reconciliación |
-| US-S4-04, CA 1–6 | Consulta, filtros, atención trazable e imposición de permisos | FR-010–FR-014, FR-024–FR-025, FR-028 | T028–T036 | `notificaciones.contract`, `Notificaciones` | Aprobado parcial: ver H-22 | Pruebas de roles, concurrencia y fallo de auditoría |
+| US-S4-04, CA 1–6 | Consulta, filtros, atención trazable e imposición de permisos | FR-010–FR-014, FR-024–FR-025, FR-028 | T028–T036 | `notificaciones.contract`, `Notificaciones` | Aprobado en local | Pruebas de roles, concurrencia y fallo de auditoría |
 | US-S4-05, CA 1–6 | Reportes de pagos y adeudos según fuentes y reglas existentes | FR-015–FR-016, FR-018, FR-020–FR-023 | T037–T042 | `reportes.contract`, `Reportes` | Aprobado en local | Importes por estado, saldos actuales y permisos |
 | US-S4-06, CA 1–7 | Reportes operativos detallados, filtrables, exportables y complementarios al dashboard | FR-017–FR-019, FR-020–FR-027 | T043–T048 | `reportes.contract` | Aprobado en local | Filtros, límites de fecha y permisos |
 | US-S4-07, CA 1–7 | Validación de filtros, exportación DOCX y control de acceso | FR-020–FR-029 | T049–T056 | `reportes.contract`, recorrido en navegador, Microsoft Word | Aprobado en local | Contenido, encabezados, límite y apertura |
@@ -178,10 +178,10 @@ Se registra todo lo que se encuentre, sea en los documentos, en el análisis o e
 | H-16 | La historia financiera solicita pagos y adeudos por periodo, pero el módulo existente solo calcula adeudo actual y no guarda saldos históricos | Alta | G-05 | Resuelto | El adeudo es una fotografía actual, separada del periodo de pagos | `spec.md`, US-S4-05 y FR-015/FR-016/FR-020; `backend/src/services/pago.service.js`; `research.md`, R-05; `contracts/api.md` |
 | H-17 | La reconciliación de accesos rechazados se menciona dentro del proceso diario sin incluirse explícitamente en el alcance del job ni definir su recuperación | Alta | G-05 | Resuelto | La revisión busca accesos rechazados sin alerta | `backend/src/services/acceso.service.js` (guarda acceso); `backend/src/models/acceso.model.js` (devuelve ID); `research.md`, R-04; `plan.md`, decisiones 1 y 4 |
 | H-18 | El diseño de unicidad no define estrategia de inserción idempotente ni manejo de colisiones/referencias por tipo | Alta | G-05 | Resuelto | Claves únicas y colisión tratada como resultado ya satisfecho; probado con revisiones simultáneas | `data-model.md`, sección 2; `research.md`, R-02 |
-| H-19 | El bloqueo propuesto no coordina de forma explícita generador y renovación; la renovación actual lee la membresía antes de abrir su transacción | Alta | G-05 | Resuelto con observación | Bloqueo de la membresía y descarte dentro de la renovación; falta prueba de carrera | `backend/src/services/membresia.service.js`, renovarMembresia; `backend/src/models/membresia.model.js`; `research.md`, R-03 |
+| H-19 | El bloqueo propuesto no coordina de forma explícita generador y renovación; la renovación actual lee la membresía antes de abrir su transacción | Alta | G-05 | Resuelto | Bloqueo de la membresía, descarte dentro de la renovación y pruebas de carrera y reversión | `backend/src/services/membresia.service.js`, renovarMembresia; `backend/src/models/membresia.model.js`; `research.md`, R-03 |
 | H-20 | El contrato no define de forma completa campos temporales y totales para reportes por periodo | Alta | G-05 | Resuelto | Campo de fecha, límites inclusivos y totales por estado definidos y probados | `spec.md`, FR-015/FR-016/FR-020/FR-021; `contracts/api.md`; `pago.model.js`, `acceso.model.js` |
-| H-21 | La biblioteca DOCX está evaluada solo a nivel de metadata; falta contrato de descarga y evaluación de uso | Media | G-05 | Con evidencia; cierre pendiente de revisión | Documentos generados y abiertos en Word; tipo, nombre, límite y equivalencia probados | `research.md`, R-07; `contracts/api.md`, reportes DOCX; manifests actuales |
-| H-22 | La atención no define competencia entre dos atenciones simultáneas ni registro durable del fallo de auditoría | Alta | G-05 | Abierto (parcial) | Probados transacción, dos atenciones simultáneas y fallo de auditoría; faltan fallos de actualización y confirmación | `research.md`, R-08; `backend/src/services/auditoria.service.js`; `backend/src/models/auditoria.model.js` |
+| H-21 | La biblioteca DOCX está evaluada solo a nivel de metadata; falta contrato de descarga y evaluación de uso | Media | G-05 | Resuelto; pendiente de aprobación | Evidencia completa en `revision-cierre.md` | `research.md`, R-07; `contracts/api.md`, reportes DOCX; manifests actuales |
+| H-22 | La atención no define competencia entre dos atenciones simultáneas ni registro durable del fallo de auditoría | Alta | G-05 | Resuelto; pendiente de aprobación | Probados concurrencia y fallos de auditoría, actualización y confirmación | `research.md`, R-08; `backend/src/services/auditoria.service.js`; `backend/src/models/auditoria.model.js` |
 | H-23 | Un documento de 5,000 filas agotaba la memoria | Alta | Medición local | Resuelto con observación | Formato definido una vez en la tabla; varias descargas grandes simultáneas aún podrían superar 512 MB | `research.md`, implementación de reportes |
 | H-24 | `npm audit` reporta 7 vulnerabilidades en dependencias de producción (ninguna en `docx`) | Alta | Instalación de dependencias | Abierto | Revisar en la revisión de seguridad del Sprint 6 | `backend/package-lock.json` |
 
@@ -191,7 +191,7 @@ Se ejecuta la suite completa **antes** de tocar el código y de nuevo **al cierr
 
 | Suite | Comando | Antes del sprint | Después del sprint | Diferencia | Evidencia |
 |---|---|---|---|---|---|
-| Backend (`gym_db_pruebas`) | `npm test` en `backend/` | 629 de 629 | 681 de 681 | +52 pruebas, sin fallos | Ejecución local |
+| Backend (`gym_db_pruebas`) | `npm test` en `backend/` | 629 de 629 | 698 de 698 | +69 pruebas, sin fallos | Ejecución local |
 | Frontend | `npx vitest run` en `frontend/` | 202 de 202 | 224 de 224 | +22 pruebas (incluye cambios de diseño), sin fallos | Ejecución local |
 
 **Fecha de la línea base y del cierre de pruebas:** 30 de noviembre de 2026. La línea base corresponde a `main` antes de la rama de notificaciones.
@@ -206,7 +206,7 @@ Cinco requisitos con alto riesgo de fallo, con prueba automática en `backend/te
 |:--:|---|---|---|---|---|
 | RF-01 | FR-004 | Repetir la revisión no duplica avisos | `test_repetir_la_revision_no_duplica_ni_cambia_los_atendidos` | Aprobado | `notificaciones.contract.test.js` |
 | RF-02 | FR-025 | La recepción no atiende alertas de acceso | `test_la_recepcion_no_atiende_alertas_de_acceso` | Aprobado | `notificaciones.contract.test.js` |
-| RF-03 | FR-028 | Sin auditoría no hay atención | `test_si_falla_la_auditoria_la_notificacion_sigue_pendiente` | Aprobado | `notificaciones.contract.test.js`; H-22 parcial |
+| RF-03 | FR-028 | Sin auditoría no hay atención | `test_si_falla_la_auditoria_la_notificacion_sigue_pendiente` | Aprobado | `notificaciones.contract.test.js` y `notificaciones-fallos.contract.test.js` |
 | RF-04 | FR-016 | Importes separados por estado | `test_pagos_incluye_ambos_limites_y_separa_importes_por_estado` | Aprobado | `reportes.contract.test.js` |
 | RF-05 | FR-023 | El Word coincide con la consulta | `test_exporta_pagos_a_word_con_los_mismos_datos` | Aprobado | `reportes.contract.test.js`; apertura en Microsoft Word |
 
@@ -214,8 +214,8 @@ Cinco requisitos con alto riesgo de fallo, con prueba automática en `backend/te
 
 | Campo | Valor |
 |---|---|
-| Criterios de salida cumplidos | Parcial: regresión aprobada; faltan tareas, puertas y revisión |
-| Defectos abiertos | H-22 (parcial), H-24; H-21 pendiente de cierre formal |
-| Observaciones | Publicado el 30 de noviembre. No se han recorrido los reportes en el sistema publicado. Quedan 19 tareas sin marcar. |
+| Criterios de salida cumplidos | Pruebas y tareas completas; faltan la aprobación y el recorrido publicado |
+| Defectos abiertos | H-24 (dependencias, Sprint 6); H-21 y H-22 pendientes de aprobación |
+| Observaciones | Evidencia en `specs/004-sprint-4-notificaciones-reportes/revision-cierre.md`. |
 | Aprobado por | Sin aprobación registrada |
 | Fecha | Sin cerrar |

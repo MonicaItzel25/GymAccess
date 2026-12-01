@@ -1,5 +1,7 @@
 # Guía de validación futura: Sprint 4
 
+> **Estado al 30 de noviembre de 2026**: implementado y publicado. Donde este documento hable de propuestas o pendientes anteriores, prevalece [revision-cierre.md](./revision-cierre.md).
+
 **Plan**: [plan.md](./plan.md) | **Contratos**: [contracts/api.md](./contracts/api.md) | **Modelo**: [data-model.md](./data-model.md)
 
 > Esta guía define validaciones para etapas posteriores. Ninguna se ejecutó en G-05. No ejecutar contra `gym_db`; cualquier futura prueba con datos requiere verificar y usar exclusivamente el entorno autorizado `gym_db_pruebas`.
