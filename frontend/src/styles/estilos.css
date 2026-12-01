@@ -459,7 +459,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: 250px;
+  width: var(--ancho-menu);
   flex-shrink: 0;
   height: 100vh;
   position: sticky;
@@ -1128,7 +1128,7 @@ label.opcion input {
   }
 
   .app .zona-principal {
-    margin-left: 250px;
+    margin-left: var(--ancho-menu);
     transition: margin-left 0.25s ease;
   }
 
@@ -1890,4 +1890,240 @@ label.opcion input {
   margin: 0.2rem 0 0;
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+/* ==========================================================================
+   Refinamiento de interfaz: marca nueva, menú lateral legible en pantallas
+   grandes y animaciones de entrada más sobrias. Va al final para prevalecer.
+   ========================================================================== */
+
+:root {
+  --ancho-menu: clamp(272px, 17vw, 340px);
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Marca --- */
+.marca-icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  box-shadow: 0 6px 16px rgba(190, 20, 20, 0.35);
+}
+
+.marca-lateral {
+  gap: 0.75rem;
+}
+
+.marca-lateral .marca,
+.marca-movil {
+  font-size: clamp(1.15rem, 0.95rem + 0.3vw, 1.4rem);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  background: linear-gradient(90deg, #ff3b2f 0%, #f26a21 55%, #cbd2d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- Menú lateral: tipografía y áreas de toque más grandes --- */
+.menu-lateral {
+  padding: 1.5rem 1.15rem;
+}
+
+.menu-titulo {
+  font-size: clamp(0.8rem, 0.72rem + 0.12vw, 0.9rem);
+  padding: 0 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.app .menu-lateral nav a {
+  gap: 0.9rem;
+  padding: 0.7rem 0.85rem;
+  font-size: clamp(1.02rem, 0.9rem + 0.28vw, 1.2rem);
+}
+
+.menu-icono {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.menu-seccion + .menu-seccion {
+  margin-top: 1.15rem;
+}
+
+.sesion-lateral {
+  font-size: clamp(0.98rem, 0.9rem + 0.2vw, 1.1rem);
+}
+
+.datos-sesion small {
+  font-size: 0.9em;
+}
+
+.app .menu-lateral nav a {
+  transition: background 0.25s var(--curva-suave), border-color 0.25s var(--curva-suave),
+    transform 0.25s var(--curva-suave), box-shadow 0.25s var(--curva-suave);
+}
+
+.app .menu-lateral nav a:hover {
+  transform: translateX(3px);
+}
+
+/* --- Entrada de las pantallas de la zona autenticada --- */
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes crecer-barra {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes brillo-marca {
+  0%, 100% { box-shadow: 0 10px 28px rgba(190, 20, 20, 0.35), 0 0 0 0 rgba(240, 90, 36, 0); }
+  50% { box-shadow: 0 14px 36px rgba(190, 20, 20, 0.5), 0 0 34px 4px rgba(240, 90, 36, 0.28); }
+}
+
+@keyframes flotar {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+.contenido > * {
+  animation: entrar 0.6s var(--curva-suave) backwards;
+}
+
+.pagina-inicio > *,
+.inicio-admin > *,
+.rejilla-estadisticas > *,
+.indicadores-inicio > *,
+.paneles-inicio > * {
+  animation: entrar 0.7s var(--curva-suave) backwards;
+}
+
+.pagina-inicio > :nth-child(2),
+.inicio-admin > :nth-child(2) { animation-delay: 0.08s; }
+.pagina-inicio > :nth-child(3),
+.inicio-admin > :nth-child(3) { animation-delay: 0.16s; }
+.inicio-admin > :nth-child(4) { animation-delay: 0.24s; }
+
+.rejilla-estadisticas > :nth-child(1), .indicadores-inicio > :nth-child(1), .paneles-inicio > :nth-child(1) { animation-delay: 0.12s; }
+.rejilla-estadisticas > :nth-child(2), .indicadores-inicio > :nth-child(2), .paneles-inicio > :nth-child(2) { animation-delay: 0.2s; }
+.rejilla-estadisticas > :nth-child(3), .indicadores-inicio > :nth-child(3), .paneles-inicio > :nth-child(3) { animation-delay: 0.28s; }
+.rejilla-estadisticas > :nth-child(4), .indicadores-inicio > :nth-child(4), .paneles-inicio > :nth-child(4) { animation-delay: 0.36s; }
+
+.app .estadistica,
+.app .indicador,
+.app .panel-inicio {
+  transition: transform 0.35s var(--curva-suave), box-shadow 0.35s var(--curva-suave),
+    border-color 0.35s var(--curva-suave);
+}
+
+.app .estadistica:hover,
+.app .indicador:hover,
+.app .panel-inicio:hover {
+  transform: translateY(-4px);
+  border-color: rgba(240, 90, 36, 0.45);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.42), 0 0 28px rgba(240, 90, 36, 0.14);
+}
+
+.grafica-barra {
+  transform-origin: bottom;
+  animation: crecer-barra 0.9s var(--curva-suave) 0.35s both;
+  background: linear-gradient(180deg, #ff7a3d, #f05a24 55%, #c93d10);
+}
+
+.grafica-barras li:nth-child(2) .grafica-barra { animation-delay: 0.43s; }
+.grafica-barras li:nth-child(3) .grafica-barra { animation-delay: 0.51s; }
+.grafica-barras li:nth-child(4) .grafica-barra { animation-delay: 0.59s; }
+.grafica-barras li:nth-child(5) .grafica-barra { animation-delay: 0.67s; }
+.grafica-barras li:nth-child(6) .grafica-barra { animation-delay: 0.75s; }
+
+/* --- Pantalla de inicio de sesión: marca y carrusel --- */
+.pagina-login .marca-inicio {
+  gap: 1rem;
+  animation: entrar 0.8s var(--curva-suave) backwards;
+}
+
+.pagina-login .marca-inicio img {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  animation: brillo-marca 4.5s ease-in-out infinite;
+}
+
+.pagina-login .marca-inicio .marca-gran {
+  font-size: clamp(1.9rem, 1.5rem + 0.8vw, 2.5rem);
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff3b2f 0%, #f26a21 55%, #e4e7eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pagina-login .titulo-principal {
+  animation: entrar 0.9s var(--curva-suave) 0.12s backwards;
+}
+
+.pagina-login .carrusel {
+  animation: entrar 1s var(--curva-suave) 0.24s backwards;
+}
+
+.pagina-login .zona-formulario .tarjeta {
+  animation: entrar 0.9s var(--curva-suave) 0.18s backwards;
+}
+
+.pagina-login .diapositiva {
+  transition: opacity 1.2s var(--curva-suave), visibility 1.2s;
+}
+
+.pagina-login .diapositiva.activa img {
+  animation: acercar 9s linear both;
+}
+
+.pagina-login .diapositiva.activa figcaption > * {
+  animation: subir 0.9s var(--curva-suave) 0.3s both;
+}
+
+.pagina-login .diapositiva.activa figcaption > :nth-child(2) {
+  animation-delay: 0.45s;
+}
+
+.pagina-login .carrusel-controles .punto {
+  transition: width 0.5s var(--curva-suave), background 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contenido > *,
+  .pagina-inicio > *,
+  .inicio-admin > *,
+  .rejilla-estadisticas > *,
+  .indicadores-inicio > *,
+  .paneles-inicio > *,
+  .grafica-barra,
+  .pagina-login .marca-inicio,
+  .pagina-login .marca-inicio img,
+  .pagina-login .titulo-principal,
+  .pagina-login .carrusel,
+  .pagina-login .zona-formulario .tarjeta,
+  .pagina-login .diapositiva.activa img,
+  .pagina-login .diapositiva.activa figcaption > * {
+    animation: none;
+  }
+
+  .app .menu-lateral nav a,
+  .app .estadistica,
+  .app .indicador,
+  .app .panel-inicio,
+  .pagina-login .diapositiva,
+  .pagina-login .carrusel-controles .punto {
+    transition: none;
+  }
+
+  .app .menu-lateral nav a:hover,
+  .app .estadistica:hover,
+  .app .indicador:hover,
+  .app .panel-inicio:hover {
+    transform: none;
+  }
 }
