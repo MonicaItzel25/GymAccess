@@ -4,6 +4,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import { crearApp } from '../../src/app.js';
 import { consultar } from '../../src/config/db.js';
+import { getNotice } from '../../src/services/aviso.service.js';
 import {
   vaciarTablas,
   insertarUsuario,
@@ -37,7 +38,7 @@ describe('Integración de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' },
+      .send({ consentimiento: { version: getNotice().version },
         nombre: 'Carla',
         apellido: 'Mendoza',
         correo: 'carla@prueba.com',
@@ -60,13 +61,13 @@ describe('Integración de registro de clientes', () => {
     const primero = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Otra', apellido: 'Persona', correo: 'dup@prueba.com' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Otra', apellido: 'Persona', correo: 'dup@prueba.com' });
     expect(primero.status).toBe(201);
 
     const segundo = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Otra', apellido: 'Persona', correo: 'dup@prueba.com' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Otra', apellido: 'Persona', correo: 'dup@prueba.com' });
     expect(segundo.status).toBe(409);
 
     const filas = await consultar('SELECT COUNT(*) AS total FROM clientes WHERE correo = ?', [
@@ -79,7 +80,7 @@ describe('Integración de registro de clientes', () => {
     const respuesta = await request(app)
       .post('/api/clientes')
       .set('Authorization', `Bearer ${tokenRecep}`)
-      .send({ consentimiento: { version: 'v1' }, nombre: 'Sin', apellido: 'Correo' });
+      .send({ consentimiento: { version: getNotice().version }, nombre: 'Sin', apellido: 'Correo' });
 
     expect(respuesta.status).toBe(201);
     expect(respuesta.body.data.correo).toBeNull();
