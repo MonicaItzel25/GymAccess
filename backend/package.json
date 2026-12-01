@@ -13,7 +13,10 @@
     "test": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs run",
     "test:watch": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs",
     "migrar": "node ../database/migrate.mjs",
-    "init:produccion": "node --env-file=.env.production ../database/init-produccion.mjs"
+    "init:produccion": "node --env-file=.env.production ../database/init-produccion.mjs",
+    "respaldo": "node --env-file=.env.production ../database/backup-produccion.mjs",
+    "respaldo:verificar": "node --env-file=.env.test ../database/verificar-respaldo.mjs",
+    "usuario:app": "node --env-file=.env.production ../database/crear-usuario-app.mjs"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
