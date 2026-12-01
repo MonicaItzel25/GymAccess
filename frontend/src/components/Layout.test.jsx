@@ -204,9 +204,9 @@ describe('Menú lateral por secciones', () => {
   const titulos = () => [...document.querySelectorAll('.menu-titulo')].map((t) => t.textContent);
 
   it.each([
-    ['administrador', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Entrenamiento', 'Análisis y control']],
-    ['recepcionista', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Análisis y control']],
-    ['entrenador', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Entrenamiento']],
+    ['administrador', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Entrenamiento', 'Análisis y control', 'Mi cuenta']],
+    ['recepcionista', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Análisis y control', 'Mi cuenta']],
+    ['entrenador', ['Personas', 'Membresías y pagos', 'Control de acceso', 'Entrenamiento', 'Mi cuenta']],
     ['cliente', ['Mi cuenta']],
   ])('test_agrupa_las_opciones_del_rol_%s', (rol, esperados) => {
     entrar(rol);
