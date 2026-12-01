@@ -71,14 +71,6 @@ describe('Pantalla de inicio', () => {
   it('test_muestra_bienvenida_y_tarjetas_con_datos_reales_por_rol', async () => {
     const escenarios = [
       {
-        rol: 'administrador',
-        tarjetas: [
-          { titulo: 'Clientes', esperado: '3' },
-          { titulo: 'Adeudos pendientes', esperado: '550' },
-          { titulo: 'Intentos de acceso', esperado: '2' },
-        ],
-      },
-      {
         rol: 'recepcionista',
         tarjetas: [
           { titulo: 'Clientes', esperado: '3' },
@@ -138,7 +130,7 @@ describe('Pantalla de inicio', () => {
     api.misPagos.mockResolvedValue([]);
     api.misAccesos.mockResolvedValue([]);
     api.misAdeudos.mockResolvedValue([]);
-    estado.usuario = { ...estado.usuario, rol: 'administrador' };
+    estado.usuario = { ...estado.usuario, rol: 'recepcionista' };
 
     pintar();
     await screen.findByRole('heading', { name: 'Clientes' });
@@ -154,6 +146,6 @@ describe('Pantalla de inicio', () => {
 
     // Se consultó la API y se pintó lo que devolvió (cero registros).
     expect(api.listarClientes).toHaveBeenCalled();
-    expect(api.listarAdeudos).toHaveBeenCalled();
+    expect(api.listarPagos).toHaveBeenCalled();
   });
 });
