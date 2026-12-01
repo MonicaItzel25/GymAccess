@@ -5,8 +5,9 @@
 
 import * as modelo from '../models/rostro.model.js';
 import * as clienteModelo from '../models/cliente.model.js';
-import * as auditoria from './auditoria.service.js';
-import { tieneBiometrico } from './privacidad.service.js';
+import * as consentimientoModelo from '../models/consentimiento.model.js';
+import * as auditoriaModelo from '../models/auditoria.model.js';
+import { obtenerPool } from '../config/db.js';
 import { ErrorServicio } from '../utils/errorServicio.js';
 import { distancia, obtenerUmbral } from '../utils/matchRostro.js';
 
@@ -19,20 +20,30 @@ export async function registrarRostro(idCliente, descriptor, idUsuario = null) {
     throw new ErrorServicio('Cliente no encontrado', 404);
   }
 
-  // Sin consentimiento biométrico vigente no se guarda nada (US-S5-03).
-  if (!(await tieneBiometrico(idCliente))) {
-    throw new ErrorServicio('El cliente no ha otorgado el consentimiento biométrico', 409);
+  // Consentimiento, rostro y auditoría en una transacción: o todo o nada.
+  const conexion = await obtenerPool().getConnection();
+  let esCreacion;
+  try {
+    await conexion.beginTransaction();
+    // Sin consentimiento biométrico vigente no se guarda nada (US-S5-03).
+    if (!(await consentimientoModelo.bloquearBiometrico(idCliente, conexion))) {
+      throw new ErrorServicio('El cliente no ha otorgado el consentimiento biométrico', 409);
+    }
+    esCreacion = await modelo.registrarOActualizar(idCliente, descriptor, conexion);
+    await auditoriaModelo.crear({
+      idUsuario,
+      accion: esCreacion ? 'registrar_rostro' : 'actualizar_rostro',
+      modulo: 'rostros',
+      resultado: 'exitoso',
+      descripcion: `Rostro ${esCreacion ? 'registrado' : 'actualizado'} del cliente #${idCliente}`,
+    }, conexion);
+    await conexion.commit();
+  } catch (error) {
+    await conexion.rollback().catch(() => {});
+    throw error;
+  } finally {
+    conexion.release();
   }
-
-  const esCreacion = await modelo.registrarOActualizar(idCliente, descriptor);
-
-  await auditoria.registrarAccion({
-    idUsuario,
-    accion: esCreacion ? 'registrar_rostro' : 'actualizar_rostro',
-    modulo: 'rostros',
-    resultado: 'exitoso',
-    descripcion: `Rostro ${esCreacion ? 'registrado' : 'actualizado'} del cliente #${idCliente}`,
-  });
 
   const estado = await obtenerEstadoRostro(idCliente);
   return { ...estado, es_creacion: esCreacion };

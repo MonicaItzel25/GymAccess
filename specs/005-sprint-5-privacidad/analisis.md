@@ -8,6 +8,7 @@
 | B2 | Inconsistencia | Alta | `spec.md` indicaba «sin publicar» | Corregido |
 | B3 | Subespecificación | Media | Los requisitos estaban en un párrafo, sin relación con tareas | Corregido: tabla de trazabilidad |
 | B4 | Subespecificación | Media | Faltaban casos límite | Corregido |
-| B5 | Artefactos | Baja | Sin `research.md`, `data-model.md`, contratos, guía ni lista de calidad; el plan incluye modelo y contrato | Abierto (no lo exige el análisis) |
+| B5 | Artefactos | Baja | Sin `research.md`, `data-model.md`, contratos, guía ni listas | Corregido después: artefactos agregados |
+| B6 | Constitución (III) y SC-003 | Alta | Un registro facial simultáneo a la revocación podía dejar el descriptor guardado, y se guardaba aunque fallara la auditoría; no detectado en el primer análisis | Corregido, con pruebas que reprodujeron ambos fallos |
 
-**Cobertura**: 15 requisitos funcionales con tareas asociadas (100%), 20 tareas.
+**Cobertura**: 15 requisitos funcionales con tareas asociadas (100%), 23 tareas.

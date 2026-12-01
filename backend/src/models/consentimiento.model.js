@@ -50,6 +50,18 @@ export async function listarPorCliente(idCliente) {
   );
 }
 
+/** Bloquea el consentimiento biométrico vigente hasta cerrar la transacción;
+ *  devuelve false si no lo hay. Una revocación simultánea espera o se adelanta. */
+export async function bloquearBiometrico(idCliente, conexion) {
+  const [filas] = await conexion.query(
+    `SELECT id_consentimiento FROM consentimientos
+     WHERE id_cliente = ? AND tipo = 'biometrico' AND fecha_revocacion IS NULL
+     FOR UPDATE`,
+    [idCliente]
+  );
+  return filas.length > 0;
+}
+
 /** Marca como revocados los biométricos vigentes; devuelve cuántos eran. */
 export async function revocarBiometricos(idCliente, idUsuario, conexion) {
   const [resultado] = await conexion.execute(

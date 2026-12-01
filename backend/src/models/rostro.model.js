@@ -4,12 +4,12 @@
 // (FR-024): este modelo solo lo expone a los servicios internos para la
 // comparación. ES Modules.
 
-import { consultar, ejecutar } from '../config/db.js';
+import { consultar } from '../config/db.js';
 
 /** Registra o actualiza el descriptor facial de un cliente (UNIQUE por cliente).
  *  Devuelve true si creó un registro nuevo y false si actualizó uno existente. */
-export async function registrarOActualizar(idCliente, descriptor) {
-  const resultado = await ejecutar(
+export async function registrarOActualizar(idCliente, descriptor, conexion) {
+  const [resultado] = await conexion.execute(
     `INSERT INTO rostros (id_cliente, descriptor_facial, estado)
      VALUES (?, ?, 'activo')
      ON DUPLICATE KEY UPDATE
