@@ -13,7 +13,7 @@
 | 7 | `speckit.checklist` | [Lista de privacidad](./checklists/privacidad.md) con 19 puntos, sin marcar: corresponde a quien revisa |
 | 8 | `speckit.implement` | Tareas completas; pruebas en la sección siguiente. Se continuó con la lista de privacidad sin revisar |
 | 9 | `speckit.converge` | Sin trabajo de código pendiente respecto de FR-001 a FR-015 y SC-001 a SC-004; no se agregaron tareas |
-| — | `speckit.taskstoissues` | No ejecutado: crea issues públicos en GitHub y requiere autorización expresa |
+| 10 | `speckit.taskstoissues` | Ejecutado con autorización del responsable: 25 issues en GitHub (#23 a #47), cerrados como completados |
 
 No hay `.specify/extensions.yml`, así que no hubo hooks.
 
