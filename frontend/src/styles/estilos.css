@@ -1845,3 +1845,49 @@ label.opcion input {
 .app .panel-inicio header a {
   color: #ff8a5c;
 }
+
+/* --- Reportes --- */
+.filtros-reporte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 1rem;
+}
+
+.filtros-reporte input,
+.filtros-reporte select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.acciones-reporte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.resumen-reporte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.resumen-reporte div {
+  min-width: 8rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.resumen-reporte dt {
+  color: #9aa5b1;
+  font-size: 0.75rem;
+}
+
+.resumen-reporte dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}

@@ -25,6 +25,7 @@ const PATHS = {
   clipboard: 'M9 4h6v3H9ZM9 5H5v16h14V5h-4M9 12h6M9 16h4',
   target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 12h.01',
   trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  file: 'M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7',
 };
 
 export default function MenuIcon({ name }) {

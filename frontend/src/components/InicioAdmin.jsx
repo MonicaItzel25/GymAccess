@@ -120,7 +120,7 @@ export default function InicioAdmin({ nombre }) {
       {
         title: 'Ingresos del mes', icon: 'cash', value: money.format(dashboard.pagos.ingresos),
         detail: `Adeudos: ${money.format(dashboard.pagos.adeudosPendientes)}`,
-        to: '/dashboard', link: 'Ver dashboard',
+        to: '/reportes', link: 'Ver reportes',
       },
       {
         title: 'Accesos de hoy', icon: 'list',
