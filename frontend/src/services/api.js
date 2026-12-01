@@ -92,6 +92,11 @@ export const api = {
       body: JSON.stringify({ correo, password }),
     }),
   perfil: () => solicitud('/auth/me'),
+  changePassword: (current, next) =>
+    solicitud('/auth/password', {
+      method: 'POST',
+      body: JSON.stringify({ current_password: current, new_password: next }),
+    }),
   // --- Privacidad (Sprint 5) ---
   obtenerAviso: () => solicitudSinToken('/privacidad/aviso'),
   miAceptacion: () => solicitud('/privacidad/mi-aceptacion'),

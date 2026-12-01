@@ -32,6 +32,7 @@ import Auditoria from './pages/Auditoria';
 import AvisoPrivacidad from './pages/AvisoPrivacidad';
 import Notificaciones from './pages/Notificaciones';
 import Reportes from './pages/Reportes';
+import ChangePassword from './pages/ChangePassword';
 import AceptacionAviso from './components/AceptacionAviso';
 
 /** Envuelve las rutas que requieren sesión iniciada. */
@@ -71,6 +72,8 @@ export default function App() {
       <Route path="/aviso-privacidad" element={<AvisoPrivacidad />} />
       <Route element={<RutaProtegida />}>
         <Route path="/" element={<Inicio />} />
+        {/* Cambio de la contraseña propia (Sprint 6, US-S6-08): todos los roles. */}
+        <Route path="/cambiar-contrasena" element={<ChangePassword />} />
         <Route
           path="/usuarios"
           element={

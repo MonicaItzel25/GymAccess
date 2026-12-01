@@ -27,8 +27,8 @@
 
 | Suite | Resultado |
 |---|---|
-| Backend (62 archivos) | 727 de 727 |
-| Frontend (28 archivos) | 224 de 224 |
+| Backend (63 archivos) | 744 de 744 |
+| Frontend (29 archivos) | 228 de 228 |
 | Copia limpia: instalar, compilar y arrancar | Correcto |
 
 ## Resumen

@@ -5,7 +5,8 @@
 
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { obtenerPorCorreo } from '../models/usuario.model.js';
+import { obtenerPorCorreo, obtenerPorId, modificar } from '../models/usuario.model.js';
+import { registrarAccion } from './auditoria.service.js';
 
 const MAX_INTENTOS = 5;
 const MINUTOS_BLOQUEO = 15;
@@ -104,4 +105,43 @@ export function firmarToken(usuario) {
     secreto,
     { expiresIn: `${horas}h` }
   );
+}
+
+/**
+ * Cambia la contraseña de la persona con sesión (Sprint 6, FR-015). Exige la
+ * actual y comparte el bloqueo por intentos del inicio de sesión. La auditoría
+ * nunca incluye contraseñas ni hashes.
+ */
+export async function changePassword(idUsuario, currentPassword, newPassword) {
+  const audit = (resultado) => registrarAccion({
+    idUsuario,
+    accion: 'cambiar_contrasena',
+    modulo: 'usuarios',
+    resultado,
+    descripcion: `Cambio de contraseña propia del usuario #${idUsuario}`,
+  });
+
+  try {
+    const profile = await obtenerPorId(idUsuario);
+    if (!profile) {
+      throw new ErrorAutenticacion('La cuenta no está disponible', 400);
+    }
+    try {
+      await intentarLogin(profile.correo, currentPassword);
+    } catch (error) {
+      // Un 401 cerraría la sesión en la interfaz: aquí es un dato incorrecto.
+      if (error.statusCode === 401) {
+        throw new ErrorAutenticacion('La contraseña actual no es correcta', 400);
+      }
+      throw error;
+    }
+    if (currentPassword === newPassword) {
+      throw new ErrorAutenticacion('La contraseña nueva debe ser distinta de la actual', 400);
+    }
+    await modificar(idUsuario, { password: await bcrypt.hash(newPassword, 10) });
+  } catch (error) {
+    await audit(error.statusCode ? 'rechazado' : 'error');
+    throw error;
+  }
+  await audit('exitoso');
 }
