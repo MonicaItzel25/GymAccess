@@ -57,6 +57,38 @@ nube**: sus semillas contienen credenciales públicas.
 
 Después de preparar producción, crea los tipos de membresía desde la aplicación.
 
+## 5. Respaldos
+
+Desde `backend/`, con `.env.production` completo:
+
+```bash
+npm run respaldo
+npm run respaldo:verificar -- "<archivo creado>"
+```
+
+- **Cuándo**: cada semana y antes de cualquier cambio en la base. En Windows, usa el Programador de tareas.
+- **Dónde**: `<tu carpeta personal>/gymAccess-respaldos`, fuera del repositorio. Se puede cambiar con `BACKUP_DIR`.
+- **Responsable**: quien administra el despliegue.
+- **Conservación**: 30 días; el comando borra solo sus propios archivos más antiguos.
+- **Verificación**: restaura en una base local temporal (`gym_db_restauracion`, requiere `.env.test`), compara cada tabla y la elimina.
+- Los archivos contienen datos personales y biométricos y **no van cifrados**: no los subas ni los compartas.
+
+## 6. Usuario de la aplicación con permisos mínimos
+
+Modifica producción: haz antes un respaldo.
+
+1. Añade `APP_DB_PASSWORD` (16 caracteres o más) a `backend/.env.production`.
+2. Ejecuta `npm run usuario:app`. Crea el usuario, le da solo lectura y escritura de datos y comprueba que no pueda cambiar la estructura.
+3. En Render, cambia `DB_USER` y `DB_PASSWORD` por los del usuario nuevo y guarda.
+4. Comprueba el inicio de sesión y un alta.
+5. **Para volver atrás**: restaura en Render los valores anteriores.
+
+Las migraciones se siguen ejecutando con el usuario administrador desde tu equipo.
+
+## 7. Protecciones
+
+El servidor no arranca si falta una variable crítica; en producción envía encabezados de seguridad, solo admite el mismo origen y limita los intentos sin sesión. No hay variable de orígenes: la aplicación y la API comparten dirección.
+
 ## Limitaciones del plan gratuito
 
 - Render suspende el servicio tras un periodo sin visitas; la primera petición
