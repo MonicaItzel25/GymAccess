@@ -67,7 +67,7 @@ Estado al 30 de noviembre de 2026.
 | G-04 | Lista de calidad de requisitos (`/speckit.checklist`) | Aprobada con observaciones | `specs/004-sprint-4-notificaciones-reportes/checklists/requirements.md`: 20/20 criterios documentales cumplen. El inventario comparativo de la pantalla `Inicio.jsx` y su complementariedad se documenta ahora en `specs/004-sprint-4-notificaciones-reportes/research.md`, R-06; debe revalidarse contra el código vigente antes de implementar. No se ejecutaron pruebas. |
 | G-05 | Plan (`/speckit.plan`) | Sin aprobación formal | Los hallazgos H-16 a H-20 se atendieron durante la construcción; ver sección 7. |
 | G-06 | Tareas (`/speckit.tasks`) | Aprobada con observaciones | `tasks.md`: 63 de 63 tareas completadas. |
-| G-07 | Consistencia (`/speckit.analyze`) | No ejecutada | No se ejecutó `/speckit.analyze`. |
+| G-07 | Consistencia (`/speckit.analyze`) | Aprobada con observaciones | Ejecutada después del cierre siguiendo las instrucciones del comando; 8 hallazgos corregidos, ninguno crítico. `specs/004-sprint-4-notificaciones-reportes/analisis.md` (PR #19). |
 | G-08 | Pruebas planeadas y línea base | Aprobada con observaciones | Línea base y resultado final en la sección 8; las pruebas se escribieron junto con el código. |
 
 ## 4. Decisiones de aclaración
@@ -214,7 +214,7 @@ Cinco requisitos con alto riesgo de fallo, con prueba automática en `backend/te
 
 | Campo | Valor |
 |---|---|
-| Criterios de salida cumplidos | Sí, con observaciones (puertas G-01, G-05 sin aprobación formal previa y G-07 no ejecutada) |
+| Criterios de salida cumplidos | Sí, con observaciones (puertas G-01 y G-05 sin aprobación formal previa; G-07 ejecutada después del cierre) |
 | Defectos abiertos | H-24 (dependencias), trasladado al Sprint 6 |
 | Observaciones | Reportes y atención de una notificación probados en el sistema publicado. Evidencia en `specs/004-sprint-4-notificaciones-reportes/revision-cierre.md`. |
 | Aprobado por | Responsable del proyecto |
