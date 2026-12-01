@@ -1,6 +1,6 @@
 # Especificación: Sprint 5 — Privacidad y protección de datos personales y biométricos
 
-**Rama**: `005-sprint-5-privacidad` | **Fecha**: 2026-11-30 | **Estado**: aprobada; implementada en la rama, sin publicar
+**Rama**: `005-sprint-5-privacidad` | **Fecha**: 2026-11-30 | **Estado**: aprobada, implementada y publicada (PR #5)
 **Entrada**: [docs/sprint-5.md](../../docs/sprint-5.md) | **Prioridad**: obligatorio para la entrega
 
 ## Aclaraciones resueltas (2026-11-30)
@@ -57,7 +57,32 @@ Como usuario del personal, quiero aceptar el aviso al entrar por primera vez par
 
 ## Requisitos funcionales
 
-FR-001 aviso consultable sin sesión · FR-002 conservar la versión aceptada · FR-003 alta de clientes con consentimiento · FR-004 rostro con consentimiento independiente · FR-005 validación en el backend · FR-006 fecha y hora · FR-007 titular y responsable del registro · FR-008 revocación biométrica por administrador · FR-009 eliminar el descriptor al revocar · FR-010 conservar historial de pagos, membresías y accesos · FR-011 consultar estados · FR-012 auditoría · FR-013 negar información sensible a roles sin permiso · FR-014 conservar versiones y aceptaciones anteriores · FR-015 no exponer descriptores.
+| ID | El sistema DEBE | Historia | Tareas |
+|---|---|---|---|
+| FR-001 | permitir consultar el aviso sin sesión | US1 | T001, T005, T006 |
+| FR-002 | conservar la versión aceptada | US2, US6 | T002, T004 |
+| FR-003 | exigir consentimiento en el alta de clientes | US2 | T007–T009 |
+| FR-004 | exigir un consentimiento independiente para el rostro | US3 | T010–T012 |
+| FR-005 | validar los consentimientos en el backend | US2, US3, US6 | T008, T011, T017 |
+| FR-006 | registrar fecha y hora | US2–US6 | T002, T004 |
+| FR-007 | registrar el titular y quién lo registró | US2–US6 | T002, T004 |
+| FR-008 | permitir al administrador revocar el consentimiento biométrico | US4 | T013, T014 |
+| FR-009 | eliminar el descriptor al revocar | US4 | T014 |
+| FR-010 | conservar pagos, membresías y accesos al revocar | US4 | T013, T014 |
+| FR-011 | permitir consultar el estado de los consentimientos | US5 | T015 |
+| FR-012 | auditar cada operación en la misma transacción que la guarda | US2–US6 | T004, T014 |
+| FR-013 | negar información sensible a roles sin permiso | US3–US6 | T013, T016, T018 |
+| FR-014 | conservar versiones y aceptaciones anteriores | US6 | T002, T016 |
+| FR-015 | no exponer descriptores faciales | US3 | T018 |
+
+## Casos límite
+
+- Dos registros simultáneos del mismo consentimiento: solo uno se guarda; el otro responde 409.
+- Si falla la auditoría, no se guarda el consentimiento, la aceptación ni la revocación.
+- Un rostro guardado sin consentimiento vigente no identifica al cliente; la recepción puede autorizar manualmente.
+- Una versión nueva del aviso exige que el personal acepte de nuevo; las aceptaciones anteriores se conservan.
+- Un cliente anterior sin consentimiento puede completarlo desde su ficha; no se genera ninguno automáticamente.
+- La revocación sin consentimiento vigente responde 409 sin cambios.
 
 ## Matriz de permisos
 

@@ -1,0 +1,13 @@
+# Análisis de consistencia: Sprint 5
+
+**Fecha**: 30 de noviembre de 2026 (después de implementar). **Método**: instrucciones de `.opencode/commands/speckit.analyze.md`, con `check-prerequisites.ps1`, ejecutadas manualmente; no se lanzó el comando desde OpenCode. El análisis fue de solo lectura y las correcciones se aplicaron después con autorización.
+
+| ID | Categoría | Severidad | Hallazgo | Estado |
+|---|---|---|---|---|
+| B1 | Constitución (III) | Crítica | El consentimiento del cliente y la aceptación del personal se guardaban aunque fallara la auditoría; T004 exigía la misma transacción | Corregido en el código, con pruebas |
+| B2 | Inconsistencia | Alta | `spec.md` indicaba «sin publicar» | Corregido |
+| B3 | Subespecificación | Media | Los requisitos estaban en un párrafo, sin relación con tareas | Corregido: tabla de trazabilidad |
+| B4 | Subespecificación | Media | Faltaban casos límite | Corregido |
+| B5 | Artefactos | Baja | Sin `research.md`, `data-model.md`, contratos, guía ni lista de calidad; el plan incluye modelo y contrato | Abierto (no lo exige el análisis) |
+
+**Cobertura**: 15 requisitos funcionales con tareas asociadas (100%), 20 tareas.

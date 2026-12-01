@@ -4,6 +4,7 @@
 
 import * as modelo from '../models/cliente.model.js';
 import * as auditoria from './auditoria.service.js';
+import * as auditoriaModelo from '../models/auditoria.model.js';
 import * as consentimientoModelo from '../models/consentimiento.model.js';
 import { exigirVersionVigente } from './privacidad.service.js';
 import { obtenerPool } from '../config/db.js';
@@ -95,6 +96,13 @@ export async function crear(
         await consentimientoModelo.insertar({
           tipo: 'datos_cliente', idCliente: id, version: consentimiento.version,
           idUsuarioRegistro: idUsuario,
+        }, conexion);
+        await auditoriaModelo.crear({
+          idUsuario,
+          accion: 'registrar_consentimiento',
+          modulo: 'privacidad',
+          resultado: 'exitoso',
+          descripcion: `Consentimiento datos_cliente (${consentimiento.version}) del cliente #${id}`,
         }, conexion);
         await conexion.commit();
       } catch (error) {

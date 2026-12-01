@@ -11,10 +11,10 @@
 
 - `[P]` identifica tareas paralelizables una vez satisfechas sus dependencias. `[US1]`–`[US7]` identifican la historia correspondiente.
 - Los nombres de archivo bajo directorios genéricos son puntos de integración candidatos documentados en `plan.md`; antes de crear archivos, revisar la estructura vigente y los cambios locales. No asumir que endpoints o componentes S4 ya existen.
-- La migración `008_crear_notificaciones_sprint4.sql` es una propuesta: confirmar numeración/nombre antes de crearla. No editar migraciones anteriores.
-- Mantener Node.js 24.x (`>=24 <25`). La zona IANA y hora diaria, la dependencia del scheduler, la versión DOCX y los límites de exportación requieren autorización; no inferir valores.
+- La numeración propuesta `008` en las tareas T007 y T008 se sustituyó por `010_crear_notificaciones.sql`.
+- Node.js 24.x. Zona, hora, temporizador propio, `docx` 9.5.1 y límite de filas se aprobaron el 30 de noviembre de 2026.
 - Ejecutar futuras pruebas con datos solo después de verificar `.env.test` y `DB_NAME=gym_db_pruebas`. Nunca operar `gym_db`.
-- H-21 y H-22 siguen abiertos hasta que se obtenga y revise la evidencia indicada en sus tareas. Estas tareas no acreditan implementación ni ejecución.
+- H-21 y H-22 se cerraron el 30 de noviembre de 2026.
 
 ## Trazabilidad entre requisitos y tareas
 
@@ -143,4 +143,4 @@ Las tareas T001–T005 son decisiones, inspección y gates previos; T006–T012 
 2. Completar la base compartida de Fase 1 antes de las historias de notificaciones. Las tareas `[P]` solo se pueden paralelizar cuando sus dependencias están satisfechas.
 3. Ejecutar las fases US1–US7 con las dependencias indicadas. La exportación US7 depende de las consultas y vistas de US5/US6.
 4. La integración y validación de Fase 9 depende de completar las historias; las pruebas con datos requieren el entorno autorizado y no deben usar `gym_db`.
-5. La creación de este backlog no aprueba G-05 ni cierra G-06: las tareas quedan sin marcar hasta que se aprueben y ejecuten en las etapas correspondientes.
+5. El cierre se aprobó el 30 de noviembre de 2026; ver [revision-cierre.md](./revision-cierre.md).
