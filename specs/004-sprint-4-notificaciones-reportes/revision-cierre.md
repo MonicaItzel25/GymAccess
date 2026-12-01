@@ -1,6 +1,6 @@
 # Revisión de cierre: Sprint 4
 
-**Fecha**: 30 de noviembre de 2026 · **Estado**: lista para aprobación del usuario
+**Fecha de revisión**: 30 de noviembre de 2026 · **Estado**: aprobado por el responsable del proyecto el 30 de noviembre de 2026
 
 ## 1. Evidencia de ejecución
 
@@ -11,6 +11,7 @@
 | Recorrido de las siete historias en navegador | Backend y frontend reales, `gym_db_pruebas` | 12 de 12 comprobaciones |
 | Documentos Word de los cinco reportes | Microsoft Word | Abren; filas y resumen presentes; sin correos |
 | Consultas de reportes y notificaciones | TiDB Cloud, solo lectura | Sin errores; `notificaciones` y `auditoria` en InnoDB |
+| Recorrido en el sistema publicado | Render y TiDB Cloud, navegador | Cinco reportes consultados y descargados (abren en Word y coinciden); una notificación atendida y visible en el historial |
 
 ## 2. Implementación frente al contrato
 
@@ -45,7 +46,8 @@
 - En el plan gratuito, el servicio se suspende por inactividad: la revisión de las 06:00 puede no ocurrir y se recupera al arrancar.
 - Varias descargas simultáneas cercanas a 5,000 filas podrían superar los 512 MB.
 
-## 6. Pendiente del usuario
+## 6. Aprobación
 
-1. Recorrer en el sistema publicado los cinco reportes y atender una notificación.
-2. Aprobar el cierre y los hallazgos H-21 y H-22.
+El 30 de noviembre de 2026 el responsable del proyecto aprobó el cierre del Sprint 4, con H-21 y H-22 cerrados.
+
+Observaciones aceptadas: `/speckit.analyze` no se ejecutó; los avisos de membresía no se probaron en el sistema publicado porque no había membresías por vencer ni vencidas; H-24 (dependencias) pasa al Sprint 6.

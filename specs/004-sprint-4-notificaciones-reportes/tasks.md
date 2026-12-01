@@ -1,7 +1,7 @@
 # Tareas de implementación: Notificaciones, reportes y seguimiento administrativo (Sprint 4)
 
 **Especificación**: [spec.md](./spec.md) · **Plan**: [plan.md](./plan.md)
-**Estado**: 63 de 63 tareas completadas. La aprobación formal del cierre y el recorrido en el sistema publicado corresponden al usuario; ver [revision-cierre.md](./revision-cierre.md). La generación de tareas fue manual porque `/speckit.tasks` no está disponible en esta sesión.
+**Estado**: 63 de 63 tareas completadas; cierre aprobado el 30 de noviembre de 2026 (ver [revision-cierre.md](./revision-cierre.md)). La generación de tareas fue manual porque `/speckit.tasks` no está disponible en esta sesión.
 
 **Decisiones aprobadas el 30 de noviembre de 2026**: zona `America/Mexico_City`; revisión a las 06:00 y al arrancar; temporizador propio sin dependencia nueva; migración `010_crear_notificaciones.sql` (en lugar de la `008` propuesta). Para la exportación: librería `docx` si es compatible con Node 24 y límite de 5,000 filas.
 

@@ -9,7 +9,7 @@ Al cierre no debe quedar ningún < >, «Pendiente» ni «Captura pendiente» com
 
 Este documento es el registro de calidad del Sprint 4 de GymAccess. Reúne las puertas de calidad, las decisiones, los riesgos, la trazabilidad de los criterios de aceptación, los hallazgos, la regresión de los sprints anteriores y el control de calidad final, con sus evidencias.
 
-Resultado general (30 de noviembre de 2026): las siete historias están implementadas, publicadas y verificadas; las 63 tareas están completadas. Falta la **aprobación formal** y el recorrido en el sistema publicado.
+Resultado general: sprint **aprobado y cerrado el 30 de noviembre de 2026**. Las siete historias están implementadas, publicadas y verificadas, con las 63 tareas completadas.
 
 ## 0. Datos del documento
 
@@ -20,8 +20,8 @@ Resultado general (30 de noviembre de 2026): las siete historias están implemen
 | Rama | `004-sprint-4-notificaciones` y `015-sprint-4-reportes`, fusionadas en `main` ([PR #12](https://github.com/MonicaItzel25/GymAccess/pull/12), [PR #15](https://github.com/MonicaItzel25/GymAccess/pull/15)) |
 | Responsable | Equipo CodeCraft |
 | Fecha de inicio | 30 de noviembre de 2026 (implementación) |
-| Fecha de cierre | Sin cerrar |
-| Estado general | Publicado; listo para aprobación |
+| Fecha de cierre | 30 de noviembre de 2026 |
+| Estado general | Cerrado y aprobado con observaciones |
 
 ## 1. Objetivo y alcance
 
@@ -180,8 +180,8 @@ Se registra todo lo que se encuentre, sea en los documentos, en el análisis o e
 | H-18 | El diseño de unicidad no define estrategia de inserción idempotente ni manejo de colisiones/referencias por tipo | Alta | G-05 | Resuelto | Claves únicas y colisión tratada como resultado ya satisfecho; probado con revisiones simultáneas | `data-model.md`, sección 2; `research.md`, R-02 |
 | H-19 | El bloqueo propuesto no coordina de forma explícita generador y renovación; la renovación actual lee la membresía antes de abrir su transacción | Alta | G-05 | Resuelto | Bloqueo de la membresía, descarte dentro de la renovación y pruebas de carrera y reversión | `backend/src/services/membresia.service.js`, renovarMembresia; `backend/src/models/membresia.model.js`; `research.md`, R-03 |
 | H-20 | El contrato no define de forma completa campos temporales y totales para reportes por periodo | Alta | G-05 | Resuelto | Campo de fecha, límites inclusivos y totales por estado definidos y probados | `spec.md`, FR-015/FR-016/FR-020/FR-021; `contracts/api.md`; `pago.model.js`, `acceso.model.js` |
-| H-21 | La biblioteca DOCX está evaluada solo a nivel de metadata; falta contrato de descarga y evaluación de uso | Media | G-05 | Resuelto; pendiente de aprobación | Evidencia completa en `revision-cierre.md` | `research.md`, R-07; `contracts/api.md`, reportes DOCX; manifests actuales |
-| H-22 | La atención no define competencia entre dos atenciones simultáneas ni registro durable del fallo de auditoría | Alta | G-05 | Resuelto; pendiente de aprobación | Probados concurrencia y fallos de auditoría, actualización y confirmación | `research.md`, R-08; `backend/src/services/auditoria.service.js`; `backend/src/models/auditoria.model.js` |
+| H-21 | La biblioteca DOCX está evaluada solo a nivel de metadata; falta contrato de descarga y evaluación de uso | Media | G-05 | Cerrado (30 de noviembre de 2026) | Evidencia completa en `revision-cierre.md` | `research.md`, R-07; `contracts/api.md`, reportes DOCX; manifests actuales |
+| H-22 | La atención no define competencia entre dos atenciones simultáneas ni registro durable del fallo de auditoría | Alta | G-05 | Cerrado (30 de noviembre de 2026) | Probados concurrencia y fallos de auditoría, actualización y confirmación | `research.md`, R-08; `backend/src/services/auditoria.service.js`; `backend/src/models/auditoria.model.js` |
 | H-23 | Un documento de 5,000 filas agotaba la memoria | Alta | Medición local | Resuelto con observación | Formato definido una vez en la tabla; varias descargas grandes simultáneas aún podrían superar 512 MB | `research.md`, implementación de reportes |
 | H-24 | `npm audit` reporta 7 vulnerabilidades en dependencias de producción (ninguna en `docx`) | Alta | Instalación de dependencias | Abierto | Revisar en la revisión de seguridad del Sprint 6 | `backend/package-lock.json` |
 
@@ -214,8 +214,8 @@ Cinco requisitos con alto riesgo de fallo, con prueba automática en `backend/te
 
 | Campo | Valor |
 |---|---|
-| Criterios de salida cumplidos | Pruebas y tareas completas; faltan la aprobación y el recorrido publicado |
-| Defectos abiertos | H-24 (dependencias, Sprint 6); H-21 y H-22 pendientes de aprobación |
-| Observaciones | Evidencia en `specs/004-sprint-4-notificaciones-reportes/revision-cierre.md`. |
-| Aprobado por | Sin aprobación registrada |
-| Fecha | Sin cerrar |
+| Criterios de salida cumplidos | Sí, con observaciones (puertas G-01, G-05 sin aprobación formal previa y G-07 no ejecutada) |
+| Defectos abiertos | H-24 (dependencias), trasladado al Sprint 6 |
+| Observaciones | Reportes y atención de una notificación probados en el sistema publicado. Evidencia en `specs/004-sprint-4-notificaciones-reportes/revision-cierre.md`. |
+| Aprobado por | Responsable del proyecto |
+| Fecha | 30 de noviembre de 2026 |
