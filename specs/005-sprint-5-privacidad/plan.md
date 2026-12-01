@@ -1,75 +1,81 @@
-# Plan de implementación: Sprint 5 — Privacidad
+# Plan de implementación: Privacidad y datos biométricos (Sprint 5)
 
-**Especificación**: [spec.md](./spec.md) | **Fecha**: 2026-11-30 | **Estado**: aprobado el 2026-11-30
+**Rama**: `005-sprint-5-privacidad` | **Fecha**: 2026-11-30 (actualizado 2026-12-01) | **Especificación**: [spec.md](./spec.md)
+
+**Entrada**: `specs/005-sprint-5-privacidad/spec.md`
+
+## Resumen
+
+Aviso de privacidad versionado y público, consentimientos de clientes y del personal, consentimiento biométrico independiente con revocación, y auditoría de cada operación en la misma transacción. Implementado y publicado.
 
 ## Contexto técnico
 
-Se mantiene React + Vite, Node.js + Express (ES Modules) y MySQL/TiDB. Sin dependencias nuevas.
+- **Lenguaje y versión**: JavaScript con ES Modules; Node.js 24.
+- **Dependencias principales**: Express, `express-validator`, `mysql2`; React 18 con Vite. Sin dependencias nuevas.
+- **Almacenamiento**: MySQL en desarrollo y TiDB Cloud en producción; migración `009_crear_consentimientos.sql`.
+- **Pruebas**: Vitest y Supertest (backend); Vitest y Testing Library (frontend), solo contra `gym_db_pruebas`.
+- **Plataforma**: aplicación web en Render.
+- **Tipo de proyecto**: aplicación web (frontend y backend).
+- **Objetivos de rendimiento**: sin objetivos propios; la validación del consentimiento añade una consulta por operación.
+- **Restricciones**: no exponer representaciones faciales; no borrar historial; no modificar migraciones anteriores.
+- **Alcance**: 6 historias, 15 requisitos funcionales.
 
-## Cumplimiento de la constitución
+## Comprobación de la constitución
 
-| Principio | Cómo se cumple |
-|---|---|
-| II. Backend como autoridad | Los consentimientos se exigen en el servicio, no solo en la interfaz |
-| III. Persistencia | Migración nueva `009`; no se edita ninguna anterior; transacciones en alta y revocación |
-| IV. Datos sensibles | Autorización documentada antes del rostro; descriptores fuera de respuestas y auditoría |
-| V. Pruebas | Pruebas antes del código y regresión completa |
-
-## Modelo de datos (migración `009_crear_consentimientos.sql`)
-
-Tabla `consentimientos`:
-
-| Campo | Tipo | Nota |
+| Principio | Cómo se cumple | Resultado |
 |---|---|---|
-| `id_consentimiento` | INT AUTO_INCREMENT, PK | |
-| `tipo` | ENUM(`datos_cliente`,`biometrico`,`personal`) | |
-| `id_cliente` | INT NULL, FK `clientes` | Titular cliente |
-| `id_usuario_titular` | INT NULL, FK `usuarios` | Titular del personal |
-| `version_aviso` | VARCHAR(20) | |
-| `fecha_aceptacion` | DATETIME | |
-| `id_usuario_registro` | INT, FK `usuarios` | Quién lo registró |
-| `fecha_revocacion` | DATETIME NULL | |
-| `id_usuario_revocacion` | INT NULL, FK `usuarios` | |
-| `clave_vigente` | columna generada almacenada | Titular, tipo y versión si no está revocado; índice único |
+| I. Capas con API REST | La interfaz consume la API; solo el backend usa MySQL | Cumple |
+| II. Backend como autoridad | Consentimientos y permisos exigidos en el servidor | Cumple |
+| III. Persistencia migrable y auditable | Migración nueva; consentimiento, revocación y rostro en transacciones con su auditoría | Cumple (corregido en PR #19 y #21) |
+| IV. Datos sensibles | Autorización documentada antes del rostro; descriptores fuera de respuestas y auditoría | Cumple |
+| V. Alcance y pruebas | Pruebas por historia y regresión completa | Cumple |
 
-Exactamente un titular por fila, validado por la aplicación. Revocar no borra la fila; sí elimina la fila de `rostros`. Las claves foráneas usan `ON DELETE RESTRICT ON UPDATE RESTRICT` por la columna generada. La migración `008` es del Sprint 3; la del Sprint 4 pasará a ser la `010`.
+**Antes del diseño**: sin violaciones. **Después**: la revisión detectó dos incumplimientos del principio III, ya corregidos y probados.
 
-## Contrato de API
+## Estructura del proyecto
 
-| Método y ruta | Roles | Respuestas principales |
-|---|---|---|
-| `GET /api/privacidad/aviso` | público | `{ version, fecha, texto }` |
-| `GET /api/privacidad/mi-aceptacion` | personal | `{ requerida, version }` |
-| `POST /api/privacidad/mi-aceptacion` | personal | `{ version }`; 400 si no es la vigente |
-| `POST /api/clientes` | admin, recepción | Exige `consentimiento: { version }`; 400 sin él |
-| `GET /api/clientes/:id/consentimientos/estado` | admin, recepción | `{ datos_cliente, biometrico }` booleanos |
-| `POST /api/clientes/:id/consentimientos` | admin, recepción | `{ tipo, version }`; 409 si ya está vigente |
-| `GET /api/clientes/:id/consentimientos` | admin | Historial completo |
-| `POST /api/clientes/:id/consentimientos/biometrico/revocacion` | admin | Elimina el rostro; 409 si no hay vigente |
-| `POST /api/clientes/:id/rostro` | admin, recepción | 409 sin consentimiento biométrico |
+### Documentación de la función
 
-El personal sin aceptación vigente recibe 403 con `codigo: "AVISO_PENDIENTE"` en todo lo demás, salvo sesión y privacidad. El punto de acceso identifica solo rostros con consentimiento biométrico vigente.
+```text
+specs/005-sprint-5-privacidad/
+├── spec.md, plan.md, tasks.md
+├── research.md, data-model.md, quickstart.md
+├── contracts/api.md
+├── analisis.md, speckit-ejecucion.md
+└── checklists/            # requirements.md, privacidad.md
+```
 
-## Artefactos del plan
+### Código fuente
+
+```text
+backend/src/
+├── content/aviso-privacidad/v1.md
+├── models/consentimiento.model.js, rostro.model.js
+├── services/aviso.service.js, privacidad.service.js, rostro.service.js, cliente.service.js
+├── controllers/privacidad.controller.js
+├── routes/privacidad.routes.js
+├── validators/privacidad.validators.js
+└── middlewares/privacyNotice.js
+frontend/src/
+├── pages/AvisoPrivacidad.jsx, Clientes.jsx, RegistrarRostro.jsx
+└── components/AvisoTexto.jsx, AceptacionAviso.jsx, ConsentimientoCampo.jsx, ConsentimientosCliente.jsx
+database/migrations/009_crear_consentimientos.sql
+```
+
+**Decisión de estructura**: se mantiene el monorepo de tres partes (`backend/`, `frontend/`, `database/`).
+
+## Decisiones y artefactos
 
 [research.md](./research.md) · [data-model.md](./data-model.md) · [contracts/api.md](./contracts/api.md) · [quickstart.md](./quickstart.md). Se elaboraron después de implementar.
 
-## Estructura
+## Seguimiento de complejidad
 
-```text
-backend/src/content/aviso-privacidad/v1.md
-backend/src/{models,services,controllers,routes,validators}/privacidad*
-backend/src/middlewares/privacyNotice.js
-frontend/src/pages/AvisoPrivacidad.jsx
-frontend/src/components/{ConsentimientoCampo,AceptacionAviso}.jsx
-database/migrations/009_crear_consentimientos.sql
-```
+Sin violaciones de la constitución que justificar.
 
 ## Riesgos
 
 | Riesgo | Respuesta |
 |---|---|
-| Muchas pruebas actuales crean clientes y usuarios sin consentimiento | Los ayudantes de prueba registran el consentimiento por defecto |
-| Al publicar, los rostros ya guardados dejan de abrir | Registrar el consentimiento desde la ficha; autorización manual mientras tanto |
-| Publicar el código antes de migrar la base de producción | Migrar primero, con permiso; después fusionar |
-| El texto del aviso no está revisado legalmente | Marcarlo como propuesta académica |
+| Rostros guardados antes del sprint dejan de abrir | Registrar el consentimiento desde la ficha; autorización manual mientras tanto |
+| El aviso no está revisado legalmente ni incluye las políticas PR-01 a PR-03 | Declararlo; publicar la versión 2 tras revisión |
+| La conservación de un año no se aplica automáticamente | Procedimiento manual del responsable; función futura |
