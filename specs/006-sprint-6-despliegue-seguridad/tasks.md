@@ -1,0 +1,54 @@
+# Tareas: Sprint 6 — Despliegue, seguridad y cierre
+
+**Entrada**: [spec.md](./spec.md), [plan.md](./plan.md), [research.md](./research.md), [contracts/operaciones.md](./contracts/operaciones.md)
+
+## Fase 1: Preparación
+
+- [ ] T001 Registrar el punto de partida de seguridad y dependencias — `specs/006-sprint-6-despliegue-seguridad/auditoria-seguridad.md`
+
+## Fase 2: US1 Acceso público (P1)
+
+- [ ] T002 [US1] Comprobar en el sistema publicado HTTPS, certificado y redirección — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
+
+## Fase 3: US3 Configuración segura (P1)
+
+- [ ] T003 [US3] Pruebas de variables críticas, encabezados, origen cruzado y límite — `backend/tests/contract/seguridad.contract.test.js`
+- [ ] T004 [US3] Validar las variables críticas antes de arrancar — `backend/src/config/environment.js`, `backend/src/server.js`
+- [ ] T005 [US3] Encabezados de seguridad y ocultar la tecnología — `backend/src/middlewares/security.js`, `backend/src/app.js`
+- [ ] T006 [US3] Límite de solicitudes en rutas sensibles — `backend/src/middlewares/security.js`
+
+## Fase 4: US2 Base y respaldos (P1)
+
+- [ ] T007 [US2] Comando de respaldo con conservación de 30 días — `database/backup-produccion.mjs`, `backend/package.json`
+- [ ] T008 [US2] Restauración verificada en una base local aislada — `database/verificar-respaldo.mjs`
+- [ ] T009 [US2] Crear un respaldo real y verificar su restauración — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
+- [ ] T010 [US2] Script del usuario de permisos mínimos — `database/crear-usuario-app.mjs`
+- [ ] T011 [US2] Con autorización, crear el usuario en producción, probarlo y cambiarlo en el alojamiento — `docs/despliegue-render-tidb.md`
+
+## Fase 5: US5 Auditoría (P1)
+
+- [ ] T012 [US5] Actualizar las dependencias compatibles — `backend/package-lock.json`
+- [ ] T013 [US5] Informe de auditoría con severidad y resolución — `specs/006-sprint-6-despliegue-seguridad/auditoria-seguridad.md`
+
+## Fase 6: US4 Despliegue (P2)
+
+- [ ] T014 [US4] Completar la guía y probar compilación y arranque desde una copia limpia — `docs/despliegue-render-tidb.md`
+
+## Fase 7: US6 Pruebas (P2)
+
+- [ ] T015 [US6] Matriz CP-01 a CP-18 con resultados y regresión — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
+- [ ] T016 [US6] Publicar con autorización y comprobar las protecciones en el sistema publicado — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
+
+## Fase 8: US7 Entrega (P2)
+
+- [ ] T017 [US7] Actualizar documentos, Jira y Notion con el estado real — `docs/`
+- [ ] T018 [US7] Preparar cuentas de demostración sin publicar credenciales (responsable) — `docs/`
+- [ ] T019 [US7] Grabar el video del flujo principal (responsable) — `docs/`
+
+## Dependencias y estrategia
+
+T003 antes de T004–T006. T007 antes de T008, T009 y T011. T012 antes de T013. T016 después de T004–T006. MVP: fases 2 a 5.
+
+## En paralelo
+
+T007–T010 pueden avanzar junto a T003–T006 por tocar archivos distintos.
