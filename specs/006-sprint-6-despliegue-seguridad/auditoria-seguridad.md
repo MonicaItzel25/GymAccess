@@ -22,15 +22,15 @@
 
 | ID | Hallazgo | Severidad | Estado | Resolución |
 |---|---|---|---|---|
-| S-01 | El sistema arrancaba sin variables críticas | Media | Corregido, por publicar | Validación al arrancar |
-| S-02 | Se anunciaba la tecnología del servidor | Baja | Corregido, por publicar | Encabezado desactivado |
-| S-03 | Sin encabezados de seguridad | Media | Corregido, por publicar | Encabezados propios. Residual bajo: la política de contenido no restringe scripts |
-| S-04 | Sin límite de solicitudes en rutas sin sesión | Media | Corregido, por publicar | 20 y 60 por minuto y dirección; en memoria |
-| S-05 | Un cuerpo mal formado devolvía el error del analizador | Media | Corregido, por publicar | Mensaje genérico |
-| S-06 | `tar` (vía `bcrypt` → `node-pre-gyp`) | Crítica según `npm audit` | Corregido, por publicar | `bcrypt` 6; las contraseñas guardadas siguen siendo válidas |
+| S-01 | El sistema arrancaba sin variables críticas | Media | Corregido y publicado | Validación al arrancar |
+| S-02 | Se anunciaba la tecnología del servidor | Baja | Corregido y publicado | Encabezado desactivado |
+| S-03 | Sin encabezados de seguridad | Media | Corregido y publicado | Encabezados propios. Residual bajo: la política de contenido no restringe scripts |
+| S-04 | Sin límite de solicitudes en rutas sin sesión | Media | Corregido y publicado | 20 y 60 por minuto y dirección; en memoria |
+| S-05 | Un cuerpo mal formado devolvía el error del analizador | Media | Corregido y publicado | Mensaje genérico |
+| S-06 | `tar` (vía `bcrypt` → `node-pre-gyp`) | Crítica según `npm audit` | Corregido y publicado | `bcrypt` 6; las contraseñas guardadas siguen siendo válidas |
 | S-07 | `node-fetch` (vía `face-api.js`) | Alta | Corregido en el servidor; abierto en el navegador | El servidor ya no usa esa librería; en el frontend la corrección propuesta baja la versión del reconocimiento facial |
 | S-08 | `react-router` en el frontend | Media | Abierto | Requiere la versión mayor 7 |
-| S-09 | `body-parser` y `qs` | Alta y media | Corregido, por publicar | Actualización compatible |
+| S-09 | `body-parser` y `qs` | Alta y media | Corregido y publicado | Actualización compatible |
 | S-10 | La aplicación usa el usuario administrador de la base | Media | Pendiente de autorización | Script listo: `npm run usuario:app` |
 | S-11 | Los respaldos no van cifrados | Media | Abierto, declarado | Guardarlos en una carpeta personal protegida |
 | S-12 | El registro de errores anota la dirección completa, que puede incluir una búsqueda por nombre | Baja | Abierto | — |
