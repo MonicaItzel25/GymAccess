@@ -61,6 +61,15 @@ describe('Shell de la zona autenticada', () => {
     expect(screen.queryByRole('link', { name: 'Mi perfil' })).toBeNull();
     vista.unmount();
   });
+
+  it('test_ofrece_un_enlace_para_saltar_al_contenido_principal', () => {
+    estado.usuario = { id_usuario: 1, nombre: 'Ana', rol: 'cliente' };
+    pintar();
+
+    const salto = screen.getByRole('link', { name: 'Saltar al contenido' });
+    expect(salto.getAttribute('href')).toBe('#contenido-principal');
+    expect(document.getElementById('contenido-principal').tagName).toBe('MAIN');
+  });
 });
 
 // jsdom no desplaza el foco con Tab: estas pruebas verifican lo que decide el

@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import InicioAdmin from '../components/InicioAdmin';
+import ValorAnimado from '../components/ValorAnimado';
 
 const formateadorMoneda = new Intl.NumberFormat('es-MX', {
   style: 'currency',
@@ -159,7 +160,7 @@ function InicioGeneral({ usuario }) {
           tarjetas.map((tarjeta) => (
             <article className="tarjeta estadistica" key={tarjeta.clave}>
               <h2>{tarjeta.titulo}</h2>
-              <p className="valor">{tarjeta.valor}</p>
+              <p className="valor"><ValorAnimado valor={tarjeta.valor} /></p>
               <p className="detalle">{tarjeta.detalle}</p>
             </article>
           ))}

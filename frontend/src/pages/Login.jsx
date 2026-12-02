@@ -40,9 +40,7 @@ export default function Login() {
       {/* Panel izquierdo de presentación (FR-028). El estado facial es una
           demostración visual; nunca afirma un resultado real de verificación. */}
       <section className="presentacion" aria-label="Presentación del sistema">
-        <div className="marca-inicio">
-          <img src="/img/logo-codecraft.png" alt="Logo del equipo CodeCraft" />
-          <p className="marca-gran">GymAccess</p>
+        <div className="marca-inicio"
         </div>
         <h2 className="titulo-principal">
           Gestiona tu gimnasio <span className="resalte">en un solo lugar</span>
@@ -61,7 +59,10 @@ export default function Login() {
           <label htmlFor="correo">Correo</label>
           <input
             id="correo"
+            name="correo"
             type="email"
+            spellCheck={false}
+            autoCapitalize="none"
             value={correo}
             onChange={(e) => setCorreo(e.target.value)}
             required
@@ -72,6 +73,7 @@ export default function Login() {
           <div className="campo-password">
             <input
               id="password"
+              name="password"
               type={verPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
