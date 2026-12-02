@@ -41,7 +41,7 @@ export default function AvisoTexto({ notice }) {
     <article className="aviso-texto">
       <header className="aviso-encabezado">
         <div className="aviso-marca">
-          <img src="/img/logo-gymaccess-icono.png" alt="" aria-hidden="true" />
+          <img src="/img/logo-codecraft.png" alt="" aria-hidden="true" />
           <span>GymAccess</span>
         </div>
         <h1>{title}</h1>
