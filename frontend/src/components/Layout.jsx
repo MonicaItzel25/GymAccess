@@ -201,6 +201,7 @@ export default function Layout() {
 
   return (
     <div className={`app${menuAbierto ? ' menu-abierto' : ''}${menuOculto ? ' menu-oculto' : ''}`}>
+      <a className="saltar-contenido" href="#contenido-principal">Saltar al contenido</a>
       <aside
         ref={refMenu}
         className="menu-lateral"
@@ -211,7 +212,7 @@ export default function Layout() {
       >
         <div className="marca-lateral">
           <img src="/img/logo-gymaccess-icono.png" alt="" aria-hidden="true" className="marca-icono" />
-          <span className="marca">GymAccess</span>
+          <span className="marca" translate="no">GymAccess</span>
           {!menuOculto && botonPlegar}
         </div>
 
@@ -289,7 +290,7 @@ export default function Layout() {
             <span aria-hidden="true">☰</span>
           </button>
           <img src="/img/logo-gymaccess-icono.png" alt="" aria-hidden="true" className="marca-icono" />
-          <span className="marca-movil">GymAccess</span>
+          <span className="marca-movil" translate="no">GymAccess</span>
         </header>
 
         {menuOculto && (
@@ -299,7 +300,7 @@ export default function Layout() {
           </div>
         )}
 
-        <main className="contenido">
+        <main className="contenido" id="contenido-principal" tabIndex={-1}>
           <motion.div
             key={ubicacion.pathname}
             initial={{ opacity: 0, y: 14 }}

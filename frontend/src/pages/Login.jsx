@@ -60,7 +60,10 @@ export default function Login() {
           <label htmlFor="correo">Correo</label>
           <input
             id="correo"
+            name="correo"
             type="email"
+            spellCheck={false}
+            autoCapitalize="none"
             value={correo}
             onChange={(e) => setCorreo(e.target.value)}
             required
@@ -71,6 +74,7 @@ export default function Login() {
           <div className="campo-password">
             <input
               id="password"
+              name="password"
               type={verPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}

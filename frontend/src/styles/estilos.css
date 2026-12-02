@@ -2414,3 +2414,74 @@ textarea:focus {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Ajustes de accesibilidad e interacción (revisión con Web Interface
+   Guidelines). No cambian colores ni estructura.
+   ========================================================================== */
+
+/* Enlace para saltar el menú: visible solo al recibir el foco con teclado. */
+.saltar-contenido {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: #f05a24;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--t-medio) var(--curva-salida);
+}
+
+.saltar-contenido:focus-visible {
+  transform: translateY(0);
+}
+
+#contenido-principal:focus {
+  outline: none; /* recibe el foco solo por el salto; no es un control */
+}
+
+/* Toques sin retraso de doble toque y sin destello gris del navegador. */
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  /* La barra fija superior no debe tapar el elemento enfocado. */
+  scroll-padding-top: 4.5rem;
+}
+
+/* Cifras alineadas y títulos sin líneas huérfanas. */
+.valor,
+.tabla td,
+.tabla th,
+.grafica-escala,
+.grafica-barra b {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+.titulo-principal {
+  text-wrap: balance;
+}
+
+/* El menú no arrastra el desplazamiento de la página al llegar a su límite. */
+.menu-lateral nav {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saltar-contenido {
+    transition: none;
+  }
+}
