@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import MenuIcon from './MenuIcon';
+import ValorAnimado from './ValorAnimado';
 
 // Mismo umbral que el indicador «por vencer» del dashboard.
 const DAYS_AHEAD = 7;
@@ -136,7 +137,7 @@ export default function InicioAdmin({ nombre }) {
             <article className="tarjeta indicador" key={card.title}>
               <span className="indicador-icono"><MenuIcon name={card.icon} /></span>
               <h2>{card.title}</h2>
-              <p className="valor">{card.value}</p>
+              <p className="valor"><ValorAnimado valor={card.value} /></p>
               <p className="detalle">{card.detail}</p>
               <Link to={card.to}>{card.link}</Link>
             </article>
