@@ -11,7 +11,8 @@
 // ES Modules (JSX).
 
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import PiePagina from './PiePagina';
 import MenuIcon from './MenuIcon';
@@ -99,6 +100,7 @@ function leerMenuOculto() {
 export default function Layout() {
   const { usuario, cerrarSesion } = useAuth();
   const navigate = useNavigate();
+  const ubicacion = useLocation();
   // Menú lateral plegado por defecto; en escritorio siempre visible (FR-041).
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [menuOculto, setMenuOculto] = useState(leerMenuOculto);
@@ -231,8 +233,20 @@ export default function Layout() {
                   className={({ isActive }) => (isActive ? 'activo' : undefined)}
                   onClick={cerrarMenu}
                 >
-                  <MenuIcon name={o.icono} />
-                  {o.texto}
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId="marcador-menu"
+                          className="menu-marcador"
+                          aria-hidden="true"
+                          transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                        />
+                      )}
+                      <MenuIcon name={o.icono} />
+                      {o.texto}
+                    </>
+                  )}
                 </NavLink>
               ))}
             </div>
@@ -286,7 +300,14 @@ export default function Layout() {
         )}
 
         <main className="contenido">
-          <Outlet />
+          <motion.div
+            key={ubicacion.pathname}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
 
         <PiePagina />

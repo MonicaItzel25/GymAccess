@@ -5,8 +5,9 @@
 // se muestra el valor final de inmediato.
 
 import { useEffect, useState } from 'react';
+import { animate } from 'motion';
 
-const DURACION_MS = 900;
+const DURACION_MS = 1000;
 const moneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 
 /** Interpreta '12' o '$1,250.00'; devuelve null si no es una cifra simple. */
@@ -33,19 +34,14 @@ export default function ValorAnimado({ valor }) {
       setVisible(texto);
       return undefined;
     }
-    let cuadro = 0;
-    let inicio = null;
-    const pintar = (ahora) => {
-      if (inicio === null) inicio = ahora;
-      const avance = Math.min(1, (ahora - inicio) / DURACION_MS);
-      const suave = 1 - (1 - avance) ** 4; // desaceleración al llegar
-      const actual = dato.numero * suave;
-      if (avance >= 1) setVisible(texto);
-      else setVisible(dato.dinero ? moneda.format(actual) : String(Math.round(actual)));
-      if (avance < 1) cuadro = requestAnimationFrame(pintar);
-    };
-    cuadro = requestAnimationFrame(pintar);
-    return () => cancelAnimationFrame(cuadro);
+    // Motion calcula el avance con desaceleración; al terminar queda el valor real.
+    const control = animate(0, dato.numero, {
+      duration: DURACION_MS / 1000,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (actual) => setVisible(dato.dinero ? moneda.format(actual) : String(Math.round(actual))),
+      onComplete: () => setVisible(texto),
+    });
+    return () => control.stop();
   }, [texto]);
 
   return <>{visible}</>;

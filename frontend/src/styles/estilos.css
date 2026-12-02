@@ -1989,10 +1989,6 @@ label.opcion input {
   to { transform: translateY(-6px); }
 }
 
-.contenido > * {
-  animation: entrar 0.6s var(--curva-suave) backwards;
-}
-
 .pagina-inicio > *,
 .inicio-admin > *,
 .rejilla-estadisticas > *,
@@ -2094,7 +2090,6 @@ label.opcion input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contenido > *,
   .pagina-inicio > *,
   .inicio-admin > *,
   .rejilla-estadisticas > *,
@@ -2332,8 +2327,7 @@ textarea:focus {
   position: relative;
 }
 
-.app .menu-lateral nav a::before {
-  content: "";
+.menu-marcador {
   position: absolute;
   left: -1px;
   top: 22%;
@@ -2341,12 +2335,6 @@ textarea:focus {
   width: 3px;
   border-radius: 3px;
   background: #fff;
-  transform: scaleY(0);
-  transition: transform var(--t-medio) var(--curva-resorte);
-}
-
-.app .menu-lateral nav a.activo::before {
-  transform: scaleY(1);
 }
 
 .menu-icono {
@@ -2418,9 +2406,6 @@ textarea:focus {
   textarea,
   .menu-icono,
   .indicador-icono,
-  .app .menu-lateral nav a::before {
-    transition: none;
-  }
 
   button:not(:disabled):hover,
   button:not(:disabled):active,
