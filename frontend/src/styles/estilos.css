@@ -2136,3 +2136,296 @@ label.opcion input {
   animation: none;
   filter: drop-shadow(0 8px 26px rgba(240, 90, 36, 0.28));
 }
+
+/* ==========================================================================
+   Sistema de movimiento (v2)
+   Principios: solo se animan transform y opacity (sin reflujos), una única
+   familia de curvas de aceleración para toda la interfaz, duraciones entre
+   150 y 700 ms, retroalimentación inmediata al interactuar y respeto total a
+   prefers-reduced-motion. Va al final del archivo para prevalecer.
+   ========================================================================== */
+
+:root {
+  --curva-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --curva-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-rapido: 0.18s;
+  --t-medio: 0.35s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(240, 90, 36, 0.45);
+  color: #fff;
+}
+
+/* --- Halo de luz que sigue al cursor sobre las tarjetas de vidrio --- */
+.tarjeta,
+.indicador,
+.panel-inicio {
+  position: relative;
+}
+
+.tarjeta::before,
+.indicador::before,
+.panel-inicio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(240, 90, 36, 0.16),
+    transparent 62%
+  );
+  transition: opacity var(--t-medio) ease;
+}
+
+.app .tarjeta:hover::before,
+.pagina-login .zona-formulario .tarjeta:hover::before,
+.indicador:hover::before,
+.panel-inicio:hover::before {
+  opacity: 1;
+}
+
+/* --- Revelado al desplazarse (navegadores con animation-timeline) --- */
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(32px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  .app .panel-inicio,
+  .app .indicador {
+    animation: revelar linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* --- Botones: respuesta táctil --- */
+button {
+  transition: background var(--t-rapido) ease, transform var(--t-rapido) var(--curva-salida),
+    box-shadow var(--t-medio) var(--curva-salida), opacity var(--t-rapido) ease;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+  transition-duration: 0.06s;
+}
+
+/* Barrido de luz en el botón principal del inicio de sesión. */
+.pagina-login form button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.pagina-login form button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.pagina-login form button[type="submit"]:not(:disabled):hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s var(--curva-salida);
+}
+
+/* --- Campos: foco con halo suave --- */
+input,
+select,
+textarea {
+  transition: border-color var(--t-rapido) ease, box-shadow var(--t-medio) var(--curva-salida),
+    background-color var(--t-rapido) ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(240, 90, 36, 0.85);
+  box-shadow: 0 0 0 4px rgba(240, 90, 36, 0.18);
+}
+
+/* --- Mensajes: entran deslizando; el error vibra una vez --- */
+@keyframes mensaje-entrar {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes vibrar {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.mensaje {
+  animation: mensaje-entrar 0.4s var(--curva-salida) backwards;
+}
+
+.mensaje-error {
+  animation: mensaje-entrar 0.4s var(--curva-salida) backwards, vibrar 0.45s ease 0.1s;
+}
+
+/* --- Estado de carga: pulso en lugar de texto estático --- */
+@keyframes pulso {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.etiqueta[role="status"] {
+  animation: pulso 1.4s ease-in-out infinite;
+}
+
+/* --- Tablas: filas que entran en cascada y resaltado suave --- */
+@keyframes fila-entrar {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tabla tbody tr {
+  animation: fila-entrar 0.45s var(--curva-salida) backwards;
+  transition: background var(--t-rapido) ease;
+}
+
+.tabla tbody tr:nth-child(2) { animation-delay: 0.04s; }
+.tabla tbody tr:nth-child(3) { animation-delay: 0.08s; }
+.tabla tbody tr:nth-child(4) { animation-delay: 0.12s; }
+.tabla tbody tr:nth-child(5) { animation-delay: 0.16s; }
+.tabla tbody tr:nth-child(6) { animation-delay: 0.2s; }
+.tabla tbody tr:nth-child(7) { animation-delay: 0.24s; }
+.tabla tbody tr:nth-child(8) { animation-delay: 0.28s; }
+.tabla tbody tr:nth-child(n + 9) { animation-delay: 0.32s; }
+
+/* --- Menú lateral: cascada al cargar, indicador y gesto en el icono --- */
+@keyframes lateral-entrar {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 769px) {
+  .app .menu-lateral nav a {
+    animation: lateral-entrar 0.55s var(--curva-salida) backwards;
+  }
+
+  .app .menu-lateral nav a:nth-child(2) { animation-delay: 0.04s; }
+  .app .menu-lateral nav a:nth-child(3) { animation-delay: 0.08s; }
+  .app .menu-lateral nav a:nth-child(4) { animation-delay: 0.12s; }
+  .app .menu-lateral nav a:nth-child(5) { animation-delay: 0.16s; }
+  .app .menu-lateral nav a:nth-child(n + 6) { animation-delay: 0.2s; }
+}
+
+.app .menu-lateral nav a {
+  position: relative;
+}
+
+.app .menu-lateral nav a::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: #fff;
+  transform: scaleY(0);
+  transition: transform var(--t-medio) var(--curva-resorte);
+}
+
+.app .menu-lateral nav a.activo::before {
+  transform: scaleY(1);
+}
+
+.menu-icono {
+  transition: transform var(--t-medio) var(--curva-resorte), opacity var(--t-rapido) ease;
+}
+
+.app .menu-lateral nav a:hover .menu-icono {
+  transform: scale(1.15) rotate(-6deg);
+  opacity: 1;
+}
+
+/* --- Indicadores: el ícono rebota al pasar el cursor --- */
+.indicador-icono {
+  transition: transform var(--t-medio) var(--curva-resorte), background var(--t-rapido) ease;
+}
+
+.indicador:hover .indicador-icono {
+  transform: scale(1.12) rotate(-5deg);
+  background: rgba(240, 90, 36, 0.28);
+}
+
+/* --- Pantalla de inicio de sesión: título con brillo en movimiento --- */
+@keyframes brillo-texto {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+.pagina-login .resalte {
+  background: linear-gradient(90deg, #f05a24 0%, #ffb08a 25%, #f05a24 50%, #ff3b2f 75%, #f05a24 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo-texto 6s linear infinite;
+}
+
+/* --- Reducción de movimiento: sin animaciones ni transformaciones --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mensaje,
+  .mensaje-error,
+  .etiqueta[role="status"],
+  .tabla tbody tr,
+  .app .menu-lateral nav a,
+  .pagina-login .resalte,
+  .app .panel-inicio,
+  .app .indicador {
+    animation: none;
+  }
+
+  .pagina-login .resalte {
+    color: #f05a24;
+    background: none;
+  }
+
+  .tarjeta::before,
+  .indicador::before,
+  .panel-inicio::before,
+  .pagina-login form button[type="submit"]::after {
+    display: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  .menu-icono,
+  .indicador-icono,
+  .app .menu-lateral nav a::before {
+    transition: none;
+  }
+
+  button:not(:disabled):hover,
+  button:not(:disabled):active,
+  .app .menu-lateral nav a:hover .menu-icono,
+  .indicador:hover .indicador-icono {
+    transform: none;
+  }
+}
