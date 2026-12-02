@@ -2485,3 +2485,252 @@ h2,
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Sistema visual v3 (guía de la skill ui-ux-pro-max para gimnasios)
+   - Tipografía deportiva: Barlow Condensed (títulos y cifras) + Barlow (texto).
+   - Escala tipográfica modular y espaciado más generoso.
+   - Jerarquía clara en el panel: cifras grandes, acento en las tarjetas.
+   - Controles de 44 px como mínimo para toque cómodo.
+   Los colores de la marca se conservan sin cambios.
+   ========================================================================== */
+
+:root {
+  --fuente-titulo: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --fuente-texto: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Escala modular (1.25): 14 · 16 · 18 · 22 · 28 · 36 · 48 */
+  --t-1: 0.875rem;
+  --t-2: 1rem;
+  --t-3: 1.125rem;
+  --t-4: 1.375rem;
+  --t-5: 1.75rem;
+  --t-6: 2.25rem;
+  --t-7: 3rem;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* --- Títulos --- */
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(var(--t-5), 2.4vw, var(--t-6));
+}
+
+h2 {
+  font-size: var(--t-4);
+}
+
+h3 {
+  font-size: var(--t-3);
+}
+
+/* Marca y rótulos con la misma familia condensada. */
+.marca-lateral .marca,
+.marca-movil,
+.pagina-login .marca-gran,
+.aviso-marca span {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+}
+
+.menu-titulo,
+.estadistica h2,
+.indicador h2,
+.tabla th,
+.etiqueta {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.menu-titulo {
+  font-size: clamp(0.875rem, 0.8rem + 0.15vw, 1rem);
+}
+
+/* --- Contenido: más aire y mejor uso de pantallas grandes --- */
+.contenido {
+  max-width: min(1360px, 100%);
+  padding: 1.75rem 1.5rem 2.5rem;
+}
+
+@media (min-width: 1280px) {
+  .contenido {
+    padding: 2.25rem 2.5rem 3rem;
+  }
+}
+
+.inicio-admin {
+  gap: 1.5rem;
+}
+
+.indicadores-inicio,
+.paneles-inicio,
+.rejilla-estadisticas {
+  gap: 1.25rem;
+}
+
+/* Título de bienvenida con subrayado de acento. */
+.bienvenida h1 {
+  position: relative;
+  padding-bottom: 0.7rem;
+  font-size: clamp(var(--t-6), 3.2vw, var(--t-7));
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.bienvenida h1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f05a24, #ff3b2f);
+}
+
+/* --- Indicadores: la cifra es lo primero que se lee --- */
+.indicador .valor,
+.estadistica .valor {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: clamp(var(--t-6), 3.4vw, var(--t-7));
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.indicador .valor {
+  color: #f5f7fa;
+}
+
+.indicador h2,
+.estadistica h2 {
+  font-size: var(--t-1);
+  color: #aeb7c2;
+}
+
+.indicador .detalle,
+.estadistica .detalle {
+  font-size: var(--t-1);
+}
+
+/* Barra de acento superior que se extiende al pasar el cursor. */
+.indicador::after,
+.estadistica::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  width: 44px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #f05a24, #ff3b2f);
+  transition: width var(--t-medio, 0.35s) var(--curva-salida, ease);
+}
+
+.indicador:hover::after,
+.estadistica:hover::after {
+  width: calc(100% - 2.5rem);
+}
+
+.indicador-icono {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+}
+
+.indicador a {
+  font-weight: 600;
+}
+
+/* --- Paneles: encabezado más claro --- */
+.panel-inicio header h2 {
+  font-size: var(--t-4);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Gráfica: más legible --- */
+.grafica-mes,
+.grafica-escala {
+  font-size: var(--t-1);
+  color: #aeb7c2;
+}
+
+.grafica-barra b {
+  font-family: var(--fuente-titulo);
+  font-size: var(--t-2);
+  font-weight: 700;
+}
+
+/* --- Tablas: encabezado condensado y filas alternas sutiles --- */
+.tabla th {
+  font-size: var(--t-1);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.tabla td {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.app .tabla tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* --- Formularios: etiquetas claras y controles de 44 px --- */
+label {
+  font-size: var(--t-1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select {
+  min-height: 2.75rem;
+}
+
+button:not(.punto):not(.plegar-menu):not(.alternar-menu):not(.alternar-password):not(.capa-menu) {
+  min-height: 2.75rem;
+  font-size: var(--t-2);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* --- Inicio de sesión --- */
+.pagina-login .titulo-principal {
+  font-size: clamp(var(--t-6), 3.4vw, var(--t-7));
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pagina-login .zona-formulario h1 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.pagina-login .subtitulo {
+  font-size: var(--t-2);
+}
