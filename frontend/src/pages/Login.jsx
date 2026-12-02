@@ -40,8 +40,7 @@ export default function Login() {
       {/* Panel izquierdo de presentación (FR-028). El estado facial es una
           demostración visual; nunca afirma un resultado real de verificación. */}
       <section className="presentacion" aria-label="Presentación del sistema">
-        <div className="marca-inicio">
-          <img src="/img/logo-gymaccess-horizontal.png" alt="GymAccess" />
+        <div className="marca-inicio"
         </div>
         <h2 className="titulo-principal">
           Gestiona tu gimnasio <span className="resalte">en un solo lugar</span>
