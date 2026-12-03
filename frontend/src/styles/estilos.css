@@ -2734,3 +2734,461 @@ button:not(.punto):not(.plegar-menu):not(.alternar-menu):not(.alternar-password)
 .pagina-login .subtitulo {
   font-size: var(--t-2);
 }
+
+/* ==========================================================================
+   Dashboard del administrador (referencia: panel de fitness con columna
+   lateral). Mismos colores de la marca; distribución, jerarquía y gráficas
+   nuevas. Todo se calcula con datos reales de la API.
+   ========================================================================== */
+
+.inicio-admin.dashboard-admin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.dashboard-principal,
+.dashboard-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.dashboard-admin > .mensaje,
+.dashboard-admin > .etiqueta {
+  grid-column: 1;
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .inicio-admin.dashboard-admin {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+
+  .dashboard-admin > .bienvenida,
+  .dashboard-admin > .dashboard-principal {
+    grid-column: 1;
+  }
+
+  .dashboard-admin > .dashboard-lateral {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+/* --- Saludo con acciones rápidas --- */
+.dashboard-admin .bienvenida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.acciones-rapidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.acciones-rapidas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #e4e7eb;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--t-rapido, 0.18s) ease, border-color var(--t-rapido, 0.18s) ease,
+    transform var(--t-rapido, 0.18s) var(--curva-salida, ease);
+}
+
+.acciones-rapidas a:first-child {
+  border-color: transparent;
+  background: linear-gradient(135deg, #f05a24, #ff3b2f);
+  color: #fff;
+}
+
+.acciones-rapidas a:hover {
+  transform: translateY(-1px);
+  background: rgba(240, 90, 36, 0.22);
+  border-color: rgba(240, 90, 36, 0.6);
+}
+
+.acciones-rapidas a:first-child:hover {
+  background: linear-gradient(135deg, #ff6a33, #ff4a3f);
+}
+
+/* --- Indicadores: burbujas de color como en la referencia --- */
+.dashboard-principal .indicadores-inicio {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.indicador-icono.tono-1 { background: rgba(240, 90, 36, 0.18); color: #ff7a3d; }
+.indicador-icono.tono-2 { background: rgba(245, 165, 36, 0.18); color: #fbbf24; }
+.indicador-icono.tono-3 { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+.indicador-icono.tono-4 { background: rgba(96, 165, 250, 0.18); color: #60a5fa; }
+
+.indicador-icono .menu-icono {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media (max-width: 1500px) and (min-width: 1200px) {
+  .dashboard-principal .indicadores-inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-principal .indicadores-inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-principal .indicadores-inicio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Fila de gráfica y progreso --- */
+.fila-grafica {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 1000px) {
+  .fila-grafica {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dashboard-principal .paneles-inicio {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .dashboard-principal .paneles-inicio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Gráfica de área --- */
+.grafica-lienzo {
+  position: relative;
+  flex: 1;
+  min-height: 15rem;
+  margin-bottom: 1.35rem;
+}
+
+.grafica-lienzo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(-10% 100% -10% 0);
+  animation: revelar-grafica 1.4s var(--curva-salida, ease) 0.3s forwards;
+}
+
+@keyframes revelar-grafica {
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
+
+.grafica-guia {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.grafica-linea {
+  fill: none;
+  stroke: #f05a24;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.grafica-puntos {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafica-puntos li {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16.66%;
+  transform: translateX(-50%);
+}
+
+.grafica-punto {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 3px solid #f05a24;
+  border-radius: 50%;
+  background: #12141c;
+  transition: transform var(--t-medio, 0.35s) var(--curva-resorte, ease);
+}
+
+.grafica-punto b {
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  padding: 0.15rem 0.55rem;
+  border-radius: 8px;
+  background: #f05a24;
+  color: #fff;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--t-rapido, 0.18s) ease, transform var(--t-rapido, 0.18s) ease;
+  pointer-events: none;
+}
+
+.grafica-puntos li:hover .grafica-punto,
+.grafica-puntos li.pico .grafica-punto {
+  transform: scale(1.25);
+}
+
+.grafica-puntos li:hover .grafica-punto b,
+.grafica-puntos li.pico .grafica-punto b {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.grafica-puntos .grafica-mes {
+  position: absolute;
+  top: calc(100% + 0.2rem);
+  left: 0;
+  right: 0;
+  height: auto;
+  padding: 0;
+}
+
+/* --- Progreso --- */
+.progreso-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progreso-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.progreso-cabecera strong {
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 1.1rem;
+  color: #f5f7fa;
+  text-align: right;
+}
+
+.progreso-barra {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.progreso-barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f05a24, #ff8a5c);
+  transform: scaleX(var(--avance, 0));
+  transform-origin: left;
+  animation: llenar-barra 1.1s var(--curva-salida, ease) 0.4s backwards;
+}
+
+@keyframes llenar-barra {
+  from { transform: scaleX(0); }
+}
+
+.progreso-lista small {
+  display: block;
+  margin-top: 0.35rem;
+  color: #8b93a1;
+  font-size: 0.875rem;
+}
+
+/* --- Columna lateral: perfil --- */
+.perfil-resumen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.perfil-avatar {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f05a24, #ff3b2f);
+  box-shadow: 0 10px 26px rgba(240, 90, 36, 0.35);
+  color: #fff;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.perfil-nombre {
+  margin: 0;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.perfil-rol {
+  margin: 0;
+  color: #9aa5b1;
+}
+
+.perfil-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.perfil-datos dt {
+  color: #9aa5b1;
+  font-size: 0.875rem;
+}
+
+.perfil-datos dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* --- Calendario de asistencia --- */
+.calendario-mes {
+  color: #9aa5b1;
+  font-size: 0.9rem;
+}
+
+.calendario-semana,
+.calendario-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.calendario-semana span {
+  color: #8b93a1;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.calendario-dias li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #cbd2d9;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  transition: background var(--t-rapido, 0.18s) ease;
+}
+
+.calendario-dias li:not(.vacio):hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.calendario-dias li.con-acceso {
+  background: #f05a24;
+  color: #fff;
+  font-weight: 700;
+}
+
+.calendario-dias li.solo-rechazo {
+  box-shadow: inset 0 0 0 2px #ef4444;
+  color: #fecaca;
+}
+
+.calendario-dias li.hoy {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.calendario-resumen {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9aa5b1;
+  font-size: 0.95rem;
+}
+
+.calendario-resumen strong {
+  color: #f5f7fa;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grafica-lienzo svg,
+  .progreso-barra span {
+    animation: none;
+  }
+
+  .grafica-lienzo svg {
+    clip-path: none;
+  }
+
+  .acciones-rapidas a,
+  .grafica-punto,
+  .grafica-punto b,
+  .calendario-dias li {
+    transition: none;
+  }
+}
+
+/* El dashboard aprovecha pantallas anchas (la regla de .app limitaba a 1100 px). */
+.app .contenido {
+  max-width: min(1480px, 100%);
+}
+
+@media (min-width: 1280px) {
+  .app .contenido {
+    padding: 2rem 2.5rem 3rem;
+  }
+}
