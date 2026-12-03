@@ -10,6 +10,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../services/api';
+import PanoramaSeguimiento from '../components/PanoramaSeguimiento';
+import { isoDay } from '../utils/inicio';
 
 const OBJETIVO_VACIO = { meta: '', unidad: '', fecha_objetivo: '' };
 const PROGRESO_VACIO = {
@@ -230,6 +232,8 @@ export default function ObjetivosProgreso() {
 
       {idCliente && !denegado && (
         <>
+          <PanoramaSeguimiento objetivos={objetivos} progresos={progresos} hoy={isoDay(new Date())} />
+
           <section className="tarjeta seguimiento">
             <h2>{editando ? 'Modificar objetivo' : 'Nuevo objetivo'}</h2>
             <form onSubmit={enviarObjetivo}>
