@@ -16,8 +16,8 @@ export default function Usuarios() {
   const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
   const [error, setError] = useState('');
   const [exito, setExito] = useState('');
-  const [restableciendo, setRestableciendo] = useState(null);
-  const [nuevaContrasena, setNuevaContrasena] = useState('');
+  const [editando, setEditando] = useState(null);
+  const [edicion, setEdicion] = useState({ nombre: '', correo: '', password: '' });
   const [verContrasena, setVerContrasena] = useState(false);
 
   async function cargar() {
@@ -75,35 +75,48 @@ export default function Usuarios() {
     }
   }
 
-  function abrirRestablecer(usuario) {
+  function abrirEdicion(usuario) {
     setError('');
     setExito('');
-    setRestableciendo(usuario);
-    setNuevaContrasena('');
+    setEditando(usuario);
+    setEdicion({ nombre: usuario.nombre, correo: usuario.correo, password: '' });
     setVerContrasena(false);
   }
 
-  function cerrarRestablecer() {
-    setRestableciendo(null);
-    setNuevaContrasena('');
+  function cerrarEdicion() {
+    setEditando(null);
+    setEdicion({ nombre: '', correo: '', password: '' });
   }
 
-  async function restablecerContrasena(evento) {
+  async function guardarEdicion(evento) {
     evento.preventDefault();
     setError('');
     setExito('');
-    const problema = validarContrasena(nuevaContrasena);
-    if (problema) {
-      setError(problema);
+    // Solo se envía lo que cambió; la contraseña vacía significa «no cambiarla».
+    const cambios = {};
+    if (edicion.nombre.trim() !== editando.nombre) cambios.nombre = edicion.nombre.trim();
+    if (edicion.correo.trim() !== editando.correo) cambios.correo = edicion.correo.trim();
+    if (edicion.password) {
+      const problema = validarContrasena(edicion.password);
+      if (problema) {
+        setError(problema);
+        return;
+      }
+      cambios.password = edicion.password;
+    }
+    if (Object.keys(cambios).length === 0) {
+      setError('No hay cambios que guardar.');
       return;
     }
     try {
-      await api.modificarUsuario(restableciendo.id_usuario, { password: nuevaContrasena });
+      await api.modificarUsuario(editando.id_usuario, cambios);
       setExito(
-        `Contraseña de ${restableciendo.nombre} actualizada. Entrégala por un medio seguro: ` +
-          'no se podrá volver a consultar.'
+        cambios.password
+          ? `Datos de ${editando.nombre} actualizados, con contraseña nueva. Entrégala por un medio seguro: no se podrá volver a consultar.`
+          : `Datos de ${editando.nombre} actualizados.`
       );
-      cerrarRestablecer();
+      cerrarEdicion();
+      await cargar();
     } catch (e) {
       setError(e.message);
     }
@@ -167,20 +180,42 @@ export default function Usuarios() {
         </form>
       </section>
 
-      {restableciendo && (
-        <section className="tarjeta" aria-labelledby="titulo-restablecer">
-          <h1 id="titulo-restablecer">Restablecer contraseña de {restableciendo.nombre}</h1>
-          <p className="subtitulo">{restableciendo.correo}</p>
-          <form onSubmit={restablecerContrasena}>
-            <label className="etiqueta" htmlFor="nueva-contrasena">Nueva contraseña</label>
+      {editando && (
+        <section className="tarjeta" aria-labelledby="titulo-edicion">
+          <h1 id="titulo-edicion">Editar a {editando.nombre}</h1>
+          <form onSubmit={guardarEdicion}>
+            <div className="fila">
+              <div className="campo">
+                <label className="etiqueta" htmlFor="editar-nombre">Nombre</label>
+                <input
+                  id="editar-nombre"
+                  value={edicion.nombre}
+                  onChange={(e) => setEdicion((actual) => ({ ...actual, nombre: e.target.value }))}
+                  required
+                  minLength={2}
+                  maxLength={100}
+                />
+              </div>
+              <div className="campo">
+                <label className="etiqueta" htmlFor="editar-correo">Correo</label>
+                <input
+                  id="editar-correo"
+                  type="email"
+                  value={edicion.correo}
+                  onChange={(e) => setEdicion((actual) => ({ ...actual, correo: e.target.value }))}
+                  required
+                />
+              </div>
+            </div>
+            <label className="etiqueta" htmlFor="editar-contrasena">Nueva contraseña (opcional)</label>
             <div className="fila-contrasena">
               <input
-                id="nueva-contrasena"
+                id="editar-contrasena"
                 type={verContrasena ? 'text' : 'password'}
-                value={nuevaContrasena}
-                onChange={(e) => setNuevaContrasena(e.target.value)}
+                value={edicion.password}
+                onChange={(e) => setEdicion((actual) => ({ ...actual, password: e.target.value }))}
                 autoComplete="new-password"
-                required
+                placeholder="Déjala vacía para conservar la actual"
               />
               <button
                 type="button"
@@ -193,7 +228,7 @@ export default function Usuarios() {
                 type="button"
                 className="secundario"
                 onClick={() => {
-                  setNuevaContrasena(generarContrasena());
+                  setEdicion((actual) => ({ ...actual, password: generarContrasena() }));
                   setVerContrasena(true);
                 }}
               >
@@ -201,11 +236,11 @@ export default function Usuarios() {
               </button>
             </div>
             <p className="subtitulo">
-              Mínimo 8 caracteres, con una mayúscula y un número. La persona podrá cambiarla
-              después desde su cuenta.
+              Contraseña: mínimo 8 caracteres, con una mayúscula y un número. El rol y el estado
+              se cambian desde la tabla.
             </p>
-            <button type="submit">Guardar contraseña</button>
-            <button type="button" className="secundario" onClick={cerrarRestablecer}>
+            <button type="submit">Guardar cambios</button>
+            <button type="button" className="secundario" onClick={cerrarEdicion}>
               Cancelar
             </button>
           </form>
@@ -245,10 +280,10 @@ export default function Usuarios() {
                   <button
                     type="button"
                     className="secundario"
-                    onClick={() => abrirRestablecer(usuario)}
-                    aria-label={`Restablecer contraseña de ${usuario.nombre}`}
+                    onClick={() => abrirEdicion(usuario)}
+                    aria-label={`Editar a ${usuario.nombre}`}
                   >
-                    Restablecer contraseña
+                    Editar
                   </button>{' '}
                   <button
                     type="button"
