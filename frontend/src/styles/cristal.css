@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Capa de cristal (glasmorfismo) de GymAccess
+   Vidrio translúcido con desenfoque, borde de luz, halo que sigue al cursor
+   y animaciones de entrada y de interacción. Se carga al final para
+   superponerse a las superficies sólidas de componentes.css.
+   Solo anima transform y opacity; se desactiva con movimiento reducido.
+   ========================================================================== */
+
+/* ------------------------------------------ Fondo con luces que respiran */
+.app::before,
+.app::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 38vw;
+  height: 38vw;
+  min-width: 280px;
+  min-height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.app::before {
+  top: -12vw;
+  right: -8vw;
+  background: rgba(240, 90, 36, 0.22);
+  animation: luz-flotar 22s ease-in-out infinite alternate;
+}
+
+.app::after {
+  bottom: -14vw;
+  left: 18vw;
+  background: rgba(96, 165, 250, 0.12);
+  animation: luz-flotar 28s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes luz-flotar {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-6vw, 5vw, 0) scale(1.15); }
+}
+
+/* ------------------------------------------------------------ Vidrio */
+.app .tarjeta,
+.app .indicador,
+.app .panel-inicio,
+.app .estadistica,
+.app .dash-kpi:not(.destacada),
+.app .menu-lateral,
+.app .barra-superior {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), rgba(15, 17, 23, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.app .menu-lateral {
+  border-width: 0 1px 0 0;
+  background: rgba(15, 17, 23, 0.62);
+}
+
+.app .barra-superior {
+  border-width: 0 0 1px;
+}
+
+/* Las tablas heredan el vidrio de su tarjeta. */
+.app .tabla {
+  background: transparent;
+}
+
+.app .tabla th {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app .tabla tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app .panel-vacio {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* --------------------------------- Halo de luz que sigue al cursor */
+.app .tarjeta,
+.app .indicador,
+.app .panel-inicio,
+.app .estadistica,
+.app .dash-kpi {
+  position: relative;
+  overflow: hidden;
+}
+
+.app .tarjeta::before,
+.app .indicador::before,
+.app .panel-inicio::before,
+.app .estadistica::before,
+.app .dash-kpi::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(240, 90, 36, 0.18),
+    transparent 62%
+  );
+  transition: opacity var(--t-medio, 0.3s) ease;
+}
+
+.app .tarjeta:hover::before,
+.app .indicador:hover::before,
+.app .panel-inicio:hover::before,
+.app .estadistica:hover::before,
+.app .dash-kpi:hover::before {
+  opacity: 1;
+}
+
+/* Borde que se ilumina al pasar el cursor. */
+.app .tarjeta,
+.app .indicador,
+.app .panel-inicio,
+.app .estadistica,
+.app .dash-kpi {
+  transition: border-color 0.3s ease, transform 0.35s var(--curva-salida, ease-out);
+}
+
+.app .tarjeta:hover,
+.app .indicador:hover,
+.app .panel-inicio:hover,
+.app .estadistica:hover,
+.app .dash-kpi:hover {
+  border-color: rgba(240, 90, 36, 0.45);
+}
+
+/* Elevación solo en lo que se puede pulsar o consultar como bloque de datos. */
+.app .indicador:hover,
+.app .estadistica:hover,
+.app .dash-kpi:hover {
+  transform: translateY(-3px);
+}
+
+/* ------------------------------------------------ Entradas animadas */
+@keyframes cristal-entrar {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.app .zona-principal .tarjeta,
+.app .zona-principal .indicador,
+.app .zona-principal .panel-inicio,
+.app .zona-principal .estadistica,
+.app .zona-principal .dash-kpi {
+  animation: cristal-entrar 0.55s var(--curva-salida, ease-out) backwards;
+}
+
+.app .zona-principal > :nth-child(2) { animation-delay: 0.05s; }
+.app .zona-principal > :nth-child(3) { animation-delay: 0.1s; }
+.app .zona-principal > :nth-child(4) { animation-delay: 0.15s; }
+.app .zona-principal > :nth-child(n + 5) { animation-delay: 0.2s; }
+
+/* Barrido de luz sobre el botón principal al pasar el cursor. */
+.app button:not(.secundario):not(.alternar-menu):not(.plegar-menu):not(.capa-menu):not(:disabled) {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.app button:not(.secundario):not(.alternar-menu):not(.plegar-menu):not(.capa-menu):not(:disabled)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.app button:not(.secundario):not(.alternar-menu):not(.plegar-menu):not(.capa-menu):not(:disabled):hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s var(--curva-salida, ease-out);
+}
+
+/* Cristal en el menú: el elemento activo y el cursor iluminan la opción. */
+.app .menu-lateral nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------- Sin soporte de desenfoque */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app .tarjeta,
+  .app .indicador,
+  .app .panel-inicio,
+  .app .estadistica,
+  .app .dash-kpi:not(.destacada),
+  .app .menu-lateral,
+  .app .barra-superior {
+    background: var(--superficie);
+  }
+}
+
+/* ----------------------------------------------- Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .app::before,
+  .app::after,
+  .app .zona-principal .tarjeta,
+  .app .zona-principal .indicador,
+  .app .zona-principal .panel-inicio,
+  .app .zona-principal .estadistica,
+  .app .zona-principal .dash-kpi {
+    animation: none;
+  }
+
+  .app .indicador:hover,
+  .app .estadistica:hover,
+  .app .dash-kpi:hover {
+    transform: none;
+  }
+}
+
+/* En teléfonos el desenfoque es más ligero para cuidar la batería. */
+@media (max-width: 768px) {
+  .app .tarjeta,
+  .app .indicador,
+  .app .panel-inicio,
+  .app .estadistica,
+  .app .dash-kpi:not(.destacada),
+  .app .barra-superior {
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
+  }
+}

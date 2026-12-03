@@ -8,6 +8,7 @@ import { MotionConfig } from 'motion/react';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { registrarServiceWorker } from './utils/pwa';
+import { activarResplandorPuntero } from './utils/resplandorPuntero';
 import '@fontsource/barlow/400.css';
 import '@fontsource/barlow/500.css';
 import '@fontsource/barlow/600.css';
@@ -17,7 +18,9 @@ import './styles/tokens.css';
 import './styles/estilos.css';
 import './styles/componentes.css';
 import './styles/navegacion.css';
+import './styles/cristal.css';
 
+activarResplandorPuntero();
 registrarServiceWorker();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
