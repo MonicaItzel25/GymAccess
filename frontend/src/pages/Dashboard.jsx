@@ -6,6 +6,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../services/api';
+import ValorAnimado from '../components/ValorAnimado';
+import { porcentaje } from '../components/PanelProgreso';
+import { AnillosIndicadores, BarraSegmentada, BarrasCategorias } from '../components/GraficosDashboard';
 
 const money = (value) =>
   `$${Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -35,10 +38,91 @@ const GROUPS = [
   ] },
 ];
 
+const VERDE = '#34d399';
+const AMBAR = '#fbbf24';
+const ROJO = '#ef4444';
+const NARANJA = '#f05a24';
+const AZUL = '#60a5fa';
+
+/** Barra segmentada de apoyo visual de cada grupo (solo cifras reales). */
+const SEGMENTOS = {
+  clientes: (d) => ({
+    etiqueta: 'Clientes activos e inactivos',
+    segmentos: [
+      { etiqueta: 'Activos', valor: d.activos, color: NARANJA },
+      { etiqueta: 'Inactivos', valor: Math.max(0, d.totales - d.activos), color: '#4b5563' },
+    ],
+  }),
+  membresias: (d) => ({
+    etiqueta: 'Estado de las membresías',
+    segmentos: [
+      { etiqueta: 'Vigentes', valor: d.vigentes, color: VERDE },
+      { etiqueta: 'Por vencer', valor: d.porVencer, color: AMBAR },
+      { etiqueta: 'Vencidas', valor: d.vencidas, color: ROJO },
+    ],
+  }),
+  accesos: (d) => ({
+    etiqueta: 'Resultado de los intentos de acceso',
+    segmentos: [
+      { etiqueta: 'Autorizados', valor: d.autorizados, color: VERDE },
+      { etiqueta: 'Rechazados', valor: d.rechazados, color: ROJO },
+    ],
+  }),
+};
+
 const isValid = (data) =>
   Boolean(data?.periodo) &&
   GROUPS.every((group) => data[group.key]) &&
   Array.isArray(data.entrenamiento.cargaPorEntrenador);
+
+/** Cifras destacadas y anillos, calculados con los datos reales del periodo. */
+function construirResumen(data) {
+  const { clientes, membresias, pagos, accesos, entrenamiento } = data;
+  const conRutina = Math.max(0, clientes.activos - entrenamiento.clientesSinRutinaActiva);
+  const baseMembresias = membresias.vigentes + membresias.vencidas;
+  return {
+    kpis: [
+      {
+        titulo: 'Clientes activos', valor: String(clientes.activos),
+        chip: `${porcentaje(clientes.activos, clientes.totales)}% del total`,
+      },
+      {
+        titulo: 'Ingresos del periodo', valor: money(pagos.ingresos),
+        chip: `${pagos.cantidad} ${pagos.cantidad === 1 ? 'pago' : 'pagos'}`,
+      },
+      {
+        titulo: 'Intentos de acceso', valor: String(accesos.intentos),
+        chip: `${porcentaje(accesos.autorizados, accesos.intentos)}% autorizados`,
+      },
+      {
+        titulo: 'Membresías vigentes', valor: String(membresias.vigentes),
+        chip: `${membresias.porVencer} por vencer`,
+      },
+    ],
+    anillos: [
+      {
+        etiqueta: 'Clientes activos', color: NARANJA,
+        detalle: `${clientes.activos} de ${clientes.totales}`,
+        porcentaje: porcentaje(clientes.activos, clientes.totales),
+      },
+      {
+        etiqueta: 'Accesos autorizados', color: AMBAR,
+        detalle: `${accesos.autorizados} de ${accesos.intentos}`,
+        porcentaje: porcentaje(accesos.autorizados, accesos.intentos),
+      },
+      {
+        etiqueta: 'Membresías vigentes', color: VERDE,
+        detalle: `${membresias.vigentes} de ${baseMembresias}`,
+        porcentaje: porcentaje(membresias.vigentes, baseMembresias),
+      },
+      {
+        etiqueta: 'Clientes con rutina', color: AZUL,
+        detalle: `${conRutina} de ${clientes.activos}`,
+        porcentaje: porcentaje(conRutina, clientes.activos),
+      },
+    ],
+  };
+}
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
@@ -76,12 +160,14 @@ export default function Dashboard() {
 
   const change = (field, value) => setFilter((current) => ({ ...current, [field]: value }));
 
+  const resumen = data && !loading ? construirResumen(data) : null;
+
   return (
-    <>
-      <section className="tarjeta">
+    <div className="dashboard-reporte">
+      <section className="tarjeta dash-cabecera">
         <h1>Dashboard administrativo</h1>
-        <form onSubmit={submit}>
-          <div className="fila">
+        <form onSubmit={submit} className="dash-filtro">
+          <div className="fila dash-fechas">
             <div className="campo">
               <label className="etiqueta" htmlFor="dash-desde">Desde</label>
               <input id="dash-desde" type="date" value={filter.desde}
@@ -110,43 +196,81 @@ export default function Dashboard() {
         )}
       </section>
 
-      {data && !loading && GROUPS.map((group) => (
-        <section className="tarjeta" key={group.key} aria-labelledby={`dash-${group.key}`}>
-          <h2 id={`dash-${group.key}`}>{group.title}</h2>
-          <div className="rejilla-estadisticas">
-            {group.items.map(([field, label, format]) => (
-              <article className="tarjeta estadistica" key={field}>
-                <h2>{label}</h2>
-                <p className="valor">{format ? format(data[group.key][field]) : data[group.key][field]}</p>
+      {resumen && (
+        <>
+          <section className="dash-resumen" aria-label="Resumen del periodo">
+            {resumen.kpis.map((kpi, i) => (
+              <article className={`tarjeta dash-kpi${i === 0 ? ' destacada' : ''}`} key={kpi.titulo}>
+                <h2>{kpi.titulo}</h2>
+                <p className="valor"><ValorAnimado valor={kpi.valor} /></p>
+                <span className="dash-chip">{kpi.chip}</span>
               </article>
             ))}
+          </section>
+
+          <div className="dash-fila">
+            <AnillosIndicadores titulo="Indicadores clave" items={resumen.anillos} />
+            <section className="tarjeta panel-inicio" aria-label="Carga de trabajo">
+              <header>
+                <h2>Carga de trabajo</h2>
+              </header>
+              {data.entrenamiento.cargaPorEntrenador.length === 0 ? (
+                <p className="panel-vacio">Sin entrenadores para graficar.</p>
+              ) : (
+                <BarrasCategorias
+                  titulo="Clientes asignados por entrenador"
+                  items={data.entrenamiento.cargaPorEntrenador.map((t) => ({
+                    clave: t.id_entrenador, etiqueta: t.nombre, valor: t.clientes,
+                  }))}
+                />
+              )}
+            </section>
           </div>
-          {group.key === 'entrenamiento' && (
-            data.entrenamiento.cargaPorEntrenador.length === 0 ? (
-              <p>No hay entrenadores registrados.</p>
-            ) : (
-              <div className="tabla-desplazable">
-                <table className="tabla" aria-label="Carga por entrenador">
-                  <thead>
-                    <tr>
-                      <th>Entrenador</th>
-                      <th>Clientes asignados</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.entrenamiento.cargaPorEntrenador.map((trainer) => (
-                      <tr key={trainer.id_entrenador}>
-                        <td>{trainer.nombre}</td>
-                        <td>{trainer.clientes}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+        </>
+      )}
+
+      {data && !loading && (
+        <div className="dash-grupos">
+          {GROUPS.map((group) => (
+            <section className={`tarjeta dash-grupo dash-grupo-${group.key}`} key={group.key} aria-labelledby={`dash-${group.key}`}>
+              <h2 id={`dash-${group.key}`}>{group.title}</h2>
+              {SEGMENTOS[group.key] && <BarraSegmentada {...SEGMENTOS[group.key](data[group.key])} />}
+              <div className="rejilla-estadisticas">
+                {group.items.map(([field, label, format]) => (
+                  <article className="tarjeta estadistica" key={field}>
+                    <h2>{label}</h2>
+                    <p className="valor">{format ? format(data[group.key][field]) : data[group.key][field]}</p>
+                  </article>
+                ))}
               </div>
-            )
-          )}
-        </section>
-      ))}
-    </>
+              {group.key === 'entrenamiento' && (
+                data.entrenamiento.cargaPorEntrenador.length === 0 ? (
+                  <p>No hay entrenadores registrados.</p>
+                ) : (
+                  <div className="tabla-desplazable">
+                    <table className="tabla" aria-label="Carga por entrenador">
+                      <thead>
+                        <tr>
+                          <th>Entrenador</th>
+                          <th>Clientes asignados</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.entrenamiento.cargaPorEntrenador.map((trainer) => (
+                          <tr key={trainer.id_entrenador}>
+                            <td>{trainer.nombre}</td>
+                            <td>{trainer.clientes}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              )}
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
