@@ -1,4 +1,4 @@
-// Factura de pagos en PDF (formato de factura). No usa base de datos.
+// Reportes en PDF (formato de factura). No usa base de datos.
 
 import { inflateSync } from 'node:zlib';
 import { describe, it, expect } from 'vitest';
@@ -28,8 +28,19 @@ const fila = (i, extra = {}) => ({
   estado: 'pagado', monto: 100, ...extra,
 });
 
+const COLUMNAS_PAGOS = [
+  { clave: 'fecha_pago', titulo: 'Fecha', formato: 'texto', vacio: '—' },
+  { clave: 'cliente', titulo: 'Cliente', formato: 'texto', vacio: '—' },
+  { clave: 'id_membresia', titulo: 'Membresía', formato: 'texto', vacio: '—' },
+  { clave: 'metodo_pago', titulo: 'Método', formato: 'texto', vacio: '—' },
+  { clave: 'estado', titulo: 'Estado', formato: 'texto', vacio: '—' },
+  { clave: 'monto', titulo: 'Monto', formato: 'dinero', vacio: '—' },
+];
+
 const reporte = (resultados, totales = { pagado: 100, pendiente: 0, cancelado: 0 }) => ({
+  tipo: 'pagos',
   titulo: 'Reporte de pagos',
+  columnas: COLUMNAS_PAGOS,
   periodo: { desde: '2026-03-01', hasta: '2026-03-31' },
   etiquetas_filtros: ['Método de pago: efectivo'],
   resultados,
@@ -82,5 +93,54 @@ describe('Factura de pagos en PDF', () => {
     const enorme = reporte(Array.from({ length: MAX_ROWS + 1 }, (_, i) => fila(i)));
 
     await expect(toPdf(enorme, AHORA)).rejects.toMatchObject({ statusCode: 413 });
+  });
+
+  it('test_el_reporte_de_adeudos_usa_el_mismo_formato_con_su_total_de_adeudo', async () => {
+    const buffer = await toPdf({
+      tipo: 'adeudos',
+      titulo: 'Reporte de adeudos actuales',
+      columnas: [
+        { clave: 'cliente', titulo: 'Cliente', formato: 'texto', vacio: '—' },
+        { clave: 'precio_acordado', titulo: 'Precio', formato: 'dinero', vacio: '—' },
+        { clave: 'total_pagado', titulo: 'Pagado', formato: 'dinero', vacio: '—' },
+        { clave: 'adeudo', titulo: 'Adeudo', formato: 'dinero', vacio: '—' },
+      ],
+      etiquetas_filtros: [],
+      resultados: [
+        { cliente: 'Ana Deuda', precio_acordado: 500, total_pagado: 100, adeudo: 400 },
+        { cliente: 'Luis Deuda', precio_acordado: 300, total_pagado: 300, adeudo: 0 },
+      ],
+      conteos: { total: 2 },
+    }, AHORA);
+    const texto = textoPdf(buffer);
+
+    for (const esperado of [
+      'REPORTE DE ADEUDOS ACTUALES', 'FOTOGRAFÍA DEL SALDO ACTUAL', 'Ana Deuda',
+      'TOTAL ADEUDO', '$400.00', '$800.00', '$400.00',
+    ]) expect(texto).toContain(esperado);
+    expect(texto).not.toContain('PERIODO');
+  });
+
+  it('test_los_reportes_operativos_muestran_conteos_y_el_numero_de_registros', async () => {
+    const buffer = await toPdf({
+      tipo: 'clientes',
+      titulo: 'Reporte de clientes',
+      periodo: { desde: '2026-03-01', hasta: '2026-03-31' },
+      columnas: [
+        { clave: 'cliente', titulo: 'Cliente', formato: 'texto', vacio: '—' },
+        { clave: 'estado', titulo: 'Estado actual', formato: 'texto', vacio: '—' },
+      ],
+      etiquetas_filtros: [],
+      resultados: [
+        { cliente: 'Ana Activa', estado: 'activo' },
+        { cliente: 'Luis Inactivo', estado: 'inactivo' },
+        { cliente: 'Eva Activa', estado: 'activo' },
+      ],
+      conteos: { total: 3, por_estado: { activo: 2, inactivo: 1 } },
+    }, AHORA);
+    const texto = textoPdf(buffer);
+
+    for (const esperado of ['REPORTE DE CLIENTES', 'REGISTROS', 'Activo', 'Inactivo', 'Registros: 3'])
+      expect(texto).toContain(esperado);
   });
 });

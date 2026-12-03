@@ -1,5 +1,5 @@
 // routes/reporte.routes.js
-// Reportes y exportación a Word (Sprint 4): solo administrador. ES Modules.
+// Reportes y exportación a PDF y Word (Sprint 4): solo administrador. ES Modules.
 
 import { Router } from 'express';
 import { autenticar } from '../middlewares/auth.js';
@@ -25,6 +25,23 @@ function register(path, kind) {
     const { etiquetas_filtros: _labels, ...report } = await build(kind, req.query);
     return enviarOk(res, report);
   }));
+  // PDF con el formato de factura; el de pagos conserva su nombre de factura.
+  router.get(`${path}/pdf`, RULES[kind], validar, envolverControlador(async (req, res) => {
+    const report = await build(kind, req.query);
+    const buffer = await toPdf(report);
+    // El nombre no incluye datos personales ni valores de los filtros.
+    const range = report.periodo
+      ? `${report.periodo.desde}-${report.periodo.hasta}`
+      : todayInZone();
+    const base = kind === 'pagos' ? 'factura-pagos' : `reporte-${kind}`;
+    res.set({
+      'Content-Type': PDF_TYPE,
+      'Content-Disposition': `attachment; filename="${base}-${range}.pdf"`,
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    return res.send(buffer);
+  }));
   router.get(`${path}/docx`, RULES[kind], validar, envolverControlador(async (req, res) => {
     const report = await build(kind, req.query);
     const buffer = await toDocx(report);
@@ -41,20 +58,6 @@ function register(path, kind) {
     return res.send(buffer);
   }));
 }
-
-// Factura de pagos en PDF (formato de factura): solo el reporte de pagos.
-router.get('/financieros/pagos/pdf', RULES.pagos, validar, envolverControlador(async (req, res) => {
-  const report = await build('pagos', req.query);
-  const buffer = await toPdf(report);
-  // El nombre no incluye datos personales ni valores de los filtros.
-  res.set({
-    'Content-Type': PDF_TYPE,
-    'Content-Disposition': `attachment; filename="factura-pagos-${report.periodo.desde}-${report.periodo.hasta}.pdf"`,
-    'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
-  });
-  return res.send(buffer);
-}));
 
 register('/financieros/pagos', 'pagos');
 register('/financieros/adeudos', 'adeudos');
