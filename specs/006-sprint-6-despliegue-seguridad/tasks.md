@@ -23,7 +23,7 @@
 - [X] T008 [US2] Restauración verificada en una base local aislada — `database/verificar-respaldo.mjs`
 - [X] T009 [US2] Crear un respaldo real y verificar su restauración — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
 - [X] T010 [US2] Script del usuario de permisos mínimos — `database/crear-usuario-app.mjs`
-- [ ] T011 [US2] Con autorización, crear el usuario en producción, probarlo y cambiarlo en el alojamiento — `docs/despliegue-render-tidb.md`
+- [X] T011 [US2] Con autorización, crear el usuario en producción, probarlo y cambiarlo en el alojamiento — `docs/despliegue-render-tidb.md`
 
 ## Fase 5: US5 Auditoría (P1)
 
@@ -42,12 +42,12 @@
 ## Fase 7: US6 Pruebas (P2)
 
 - [X] T015 [US6] Matriz CP-01 a CP-18 con resultados y regresión — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
-- [ ] T016 [US6] Publicar con autorización y comprobar las protecciones en el sistema publicado — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
+- [X] T016 [US6] Publicar con autorización y comprobar las protecciones en el sistema publicado — `specs/006-sprint-6-despliegue-seguridad/matriz-pruebas.md`
 
 ## Fase 8: US7 Entrega (P2)
 
 - [ ] T017 [US7] Actualizar documentos, Jira y Notion con el estado real — `docs/`
-- [ ] T018 [US7] Preparar cuentas de demostración sin publicar credenciales (responsable) — `docs/`
+- [X] T018 [US7] Preparar cuentas de demostración sin publicar credenciales (responsable) — `docs/`
 - [ ] T019 [US7] Grabar el video del flujo principal (responsable) — `docs/`
 
 ## Dependencias y estrategia

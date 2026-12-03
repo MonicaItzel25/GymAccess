@@ -31,7 +31,7 @@
 | S-07 | `node-fetch` (vía `face-api.js`) | Alta | Corregido en el servidor; abierto en el navegador | El servidor ya no usa esa librería; en el frontend la corrección propuesta baja la versión del reconocimiento facial |
 | S-08 | `react-router` en el frontend | Media | Abierto | Requiere la versión mayor 7 |
 | S-09 | `body-parser` y `qs` | Alta y media | Corregido y publicado | Actualización compatible |
-| S-10 | La aplicación usa el usuario administrador de la base | Media | Pendiente de autorización | Script listo: `npm run usuario:app` |
+| S-10 | La aplicación usa el usuario administrador de la base | Media | Corregido y publicado | Usuario `gym_app` con permisos de lectura y escritura de datos, sin cambio de estructura (`npm run usuario:app`); guardado verificado en el sistema publicado el 3 de diciembre |
 | S-11 | Los respaldos no van cifrados | Media | Abierto, declarado | Guardarlos en una carpeta personal protegida |
 | S-12 | El registro de errores anota la dirección completa, que puede incluir una búsqueda por nombre | Baja | Abierto | — |
 | S-13 | El intento de acceso funciona sin sesión | Baja | Aceptado por diseño del kiosco | Mitigado con consentimiento y límite |
