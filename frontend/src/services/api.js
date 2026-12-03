@@ -340,10 +340,10 @@ export const api = {
     solicitud(`/notificaciones/${id}/atencion`, { method: 'PATCH' }),
   // --- Reportes (Sprint 4, US-S4-05 a US-S4-07) ---
   obtenerReporte: (ruta, filtros) => solicitud(`/reportes/${ruta}${consultaDe(filtros)}`),
-  descargarReporte: async (ruta, filtros) => {
+  descargarReporte: async (ruta, filtros, formato = 'docx') => {
     let respuesta;
     try {
-      respuesta = await fetch(`${API_BASE}/reportes/${ruta}/docx${consultaDe(filtros)}`, {
+      respuesta = await fetch(`${API_BASE}/reportes/${ruta}/${formato}${consultaDe(filtros)}`, {
         headers: { Authorization: `Bearer ${obtenerToken()}` },
       });
     } catch {
@@ -357,7 +357,7 @@ export const api = {
     const url = URL.createObjectURL(await respuesta.blob());
     const enlace = document.createElement('a');
     enlace.href = url;
-    enlace.download = nombre?.[1] ?? 'reporte.docx';
+    enlace.download = nombre?.[1] ?? `reporte.${formato}`;
     enlace.click();
     URL.revokeObjectURL(url);
   },

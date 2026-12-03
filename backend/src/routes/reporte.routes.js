@@ -8,9 +8,11 @@ import { validar } from '../validators/validar.js';
 import { RULES } from '../validators/reporte.validators.js';
 import { build } from '../services/reporte.service.js';
 import { toDocx } from '../services/reportDocx.service.js';
+import { toPdf } from '../services/reportPdf.service.js';
 import { todayInZone } from '../services/notificacion.service.js';
 import { enviarOk, envolverControlador } from '../utils/response.js';
 
+const PDF_TYPE = 'application/pdf';
 const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 const router = Router();
@@ -39,6 +41,20 @@ function register(path, kind) {
     return res.send(buffer);
   }));
 }
+
+// Factura de pagos en PDF (formato de factura): solo el reporte de pagos.
+router.get('/financieros/pagos/pdf', RULES.pagos, validar, envolverControlador(async (req, res) => {
+  const report = await build('pagos', req.query);
+  const buffer = await toPdf(report);
+  // El nombre no incluye datos personales ni valores de los filtros.
+  res.set({
+    'Content-Type': PDF_TYPE,
+    'Content-Disposition': `attachment; filename="factura-pagos-${report.periodo.desde}-${report.periodo.hasta}.pdf"`,
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  return res.send(buffer);
+}));
 
 register('/financieros/pagos', 'pagos');
 register('/financieros/adeudos', 'adeudos');
