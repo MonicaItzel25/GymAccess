@@ -3602,3 +3602,455 @@ button:not(.punto):not(.plegar-menu):not(.alternar-menu):not(.alternar-password)
   font-size: clamp(1.5rem, 1.1vw + 0.9rem, 1.9rem);
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   Panorama de seguimiento (objetivos y progreso del entrenador).
+   Referencia: panel oscuro con órbita, píldoras, barras y línea de tiempo.
+   Colores de la marca; movimiento solo con transform y opacity.
+   ========================================================================== */
+
+.panorama {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(520px circle at 12% 8%, rgba(240, 90, 36, 0.16), transparent 62%),
+    radial-gradient(460px circle at 92% 96%, rgba(96, 165, 250, 0.08), transparent 62%),
+    rgba(15, 17, 23, 0.7);
+}
+
+.panorama-cabecera h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.panorama-cabecera p {
+  margin: 0.25rem 0 0;
+  color: #9aa5b1;
+}
+
+.panorama h3 {
+  margin: 0 0 0.8rem;
+  color: #aeb7c2;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panorama-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .panorama-cuerpo,
+  .panorama-inferior {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Órbita de objetivos --- */
+.panorama-orbita {
+  margin: 0 auto;
+  width: min(100%, 22rem);
+}
+
+.orbita-lienzo {
+  position: relative;
+}
+
+.orbita-lienzo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbita-anillo {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+}
+
+.orbita-guia {
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-dasharray: 3 6;
+}
+
+.orbita-giro {
+  transform-origin: 120px 120px;
+  animation: orbita-girar 90s linear infinite;
+}
+
+@keyframes orbita-girar {
+  to { transform: rotate(360deg); }
+}
+
+.orbita-radio {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+}
+
+.orbita-nodo {
+  animation: orbita-aparecer 0.7s var(--curva-salida, ease) calc(var(--i) * 0.09s + 0.2s) backwards;
+}
+
+@keyframes orbita-aparecer {
+  from { opacity: 0; }
+}
+
+.orbita-aura {
+  opacity: 0.22;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orbita-nodo.estado-activo .orbita-aura {
+  animation: orbita-pulso 2.8s ease-in-out calc(var(--i) * 0.3s) infinite;
+}
+
+@keyframes orbita-pulso {
+  0%, 100% { transform: scale(1); opacity: 0.22; }
+  50% { transform: scale(1.55); opacity: 0.05; }
+}
+
+.orbita-nucleo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbita-latir 3.6s ease-in-out infinite;
+}
+
+@keyframes orbita-latir {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.orbita-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.orbita-centro strong {
+  font-family: var(--fuente-titulo, inherit);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.orbita-centro span {
+  color: #ffd2bf;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panorama-orbita figcaption {
+  margin-top: 0.6rem;
+  color: #8b93a1;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* --- Píldoras de objetivos --- */
+.panorama-pildoras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pildora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  animation: pildora-entrar 0.6s var(--curva-salida, ease) calc(var(--i) * 0.08s + 0.15s) backwards;
+  transition: transform var(--t-medio, 0.35s) var(--curva-salida, ease),
+    box-shadow var(--t-medio, 0.35s) var(--curva-salida, ease);
+}
+
+.pildora.estado-activo {
+  background: linear-gradient(120deg, rgba(240, 90, 36, 0.95), rgba(255, 138, 92, 0.7));
+  box-shadow: 0 8px 20px rgba(240, 90, 36, 0.25);
+}
+
+.pildora.estado-alcanzado {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.pildora.estado-cerrado {
+  background: rgba(100, 116, 139, 0.18);
+  border-color: rgba(100, 116, 139, 0.45);
+  color: #cbd2d9;
+}
+
+.pildora:hover {
+  transform: translateX(6px);
+}
+
+@keyframes pildora-entrar {
+  from { opacity: 0; transform: translateX(28px); }
+}
+
+.pildora-meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pildora-plazo {
+  flex: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.pildora-mas {
+  padding-left: 1.1rem;
+  color: #8b93a1;
+  font-size: 0.9rem;
+}
+
+/* --- Métricas --- */
+.panorama-metricas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.panorama-metricas dt {
+  color: #8b93a1;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.panorama-metricas dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Zona inferior: barras y línea de tiempo --- */
+.panorama-inferior {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.panorama-barras ul {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  height: 11rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panorama-barras li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 3.2rem;
+}
+
+.barra-numero {
+  font-family: var(--fuente-titulo, inherit);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #cbd2d9;
+}
+
+.barra-pista {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.barra-pista span {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #6b7280, #3e4654);
+  transform-origin: bottom;
+  animation: crecer-barra 0.9s var(--curva-salida, ease) calc(var(--i) * 0.08s + 0.3s) backwards;
+  transition: filter var(--t-rapido, 0.18s) ease;
+}
+
+.panorama-barras li.pico .barra-pista span {
+  background: linear-gradient(180deg, #ff7a3d, #f05a24 60%, #c93d10);
+}
+
+.panorama-barras li.pico .barra-numero {
+  color: #ff8a5c;
+}
+
+.panorama-barras li:hover .barra-pista span {
+  filter: brightness(1.25);
+}
+
+.barra-fecha {
+  color: #8b93a1;
+  font-size: 0.75rem;
+}
+
+/* Línea de tiempo con nodos que aparecen en secuencia. */
+.panorama-tiempo ol {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panorama-tiempo ol:has(li:only-child) {
+  justify-content: center;
+}
+
+.panorama-tiempo ol::before,
+.panorama-tiempo ol::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.panorama-tiempo ol::before {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.panorama-tiempo ol::after {
+  background: linear-gradient(90deg, #fbbf24, #f05a24);
+  transform-origin: left;
+  animation: linea-llenar 1.6s var(--curva-salida, ease) 0.3s backwards;
+}
+
+@keyframes linea-llenar {
+  from { transform: scaleX(0); }
+}
+
+.panorama-tiempo li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: nodo-aparecer 0.5s var(--curva-resorte, ease) calc(var(--i) * 0.18s + 0.3s) backwards;
+}
+
+@keyframes nodo-aparecer {
+  from { opacity: 0; transform: scale(0.3); }
+}
+
+.nodo {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: #12141c;
+}
+
+.panorama-tiempo li.actual .nodo {
+  border-color: #fff;
+  background: #f05a24;
+  box-shadow: 0 0 0 4px rgba(240, 90, 36, 0.28), 0 0 18px rgba(240, 90, 36, 0.6);
+}
+
+.panorama-tiempo li.actual .nodo::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border: 2px solid rgba(240, 90, 36, 0.55);
+  border-radius: 50%;
+  animation: nodo-onda 2.2s ease-out infinite;
+}
+
+@keyframes nodo-onda {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+.nodo-fecha {
+  color: #9aa5b1;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.panorama-tiempo li.actual .nodo-fecha {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbita-giro,
+  .orbita-nodo,
+  .orbita-nodo.estado-activo .orbita-aura,
+  .orbita-nucleo,
+  .pildora,
+  .barra-pista span,
+  .panorama-tiempo ol::after,
+  .panorama-tiempo li,
+  .panorama-tiempo li.actual .nodo::after {
+    animation: none;
+  }
+
+  .pildora,
+  .barra-pista span {
+    transition: none;
+  }
+
+  .pildora:hover {
+    transform: none;
+  }
+}
+
+.barras-objetivo {
+  margin: -0.4rem 0 0.7rem;
+  color: #cbd2d9;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
