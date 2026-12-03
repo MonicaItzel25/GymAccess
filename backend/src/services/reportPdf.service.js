@@ -1,8 +1,10 @@
 // services/reportPdf.service.js
-// Factura de pagos en PDF con el formato de la plantilla de factura del
-// proyecto: franja lateral, título en color de marca, datos del destinatario,
-// tabla con líneas finas, totales y recuadro de total. Se genera completa en
-// memoria; por encima del límite se rechaza sin recortar. ES Modules.
+// Reportes en PDF con el formato de la plantilla de factura del proyecto:
+// franja lateral, título en color de marca, datos del destinatario, tabla con
+// líneas finas, totales y recuadro de total. Sirve para los cinco reportes
+// (pagos, adeudos, clientes, membresías y accesos): las columnas salen de la
+// definición del reporte. Se genera completo en memoria; por encima del límite
+// se rechaza sin recortar. ES Modules.
 //
 // Es un documento informativo del gimnasio: no es un comprobante fiscal.
 
@@ -32,20 +34,25 @@ const ESPACIO_TOTALES = 190;
 const dinero = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 const mayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 
-/** Columnas de la tabla: ancho relativo para repartir el ancho útil. */
-const COLUMNAS = [
-  { clave: 'fecha_pago', titulo: 'FECHA', peso: 13, alinear: 'left' },
-  { clave: 'cliente', titulo: 'CLIENTE', peso: 26, alinear: 'left' },
-  { clave: 'id_membresia', titulo: 'MEMBRESÍA', peso: 16, alinear: 'center' },
-  { clave: 'metodo_pago', titulo: 'MÉTODO', peso: 16, alinear: 'left' },
-  { clave: 'estado', titulo: 'ESTADO', peso: 14, alinear: 'left' },
-  { clave: 'monto', titulo: 'MONTO', peso: 15, alinear: 'right', dinero: true },
-];
+/** Ancho relativo de cada columna; las no listadas reciben 16. */
+const PESOS = {
+  fecha_pago: 14, fecha: 14, hora: 11, fecha_registro: 16, fecha_inicio: 16, fecha_fin: 16,
+  cliente: 26, estado: 14, monto: 15, id_membresia: 16, motivo_rechazo: 22,
+};
+const CENTRADAS = ['id_membresia', 'hora'];
 
-function medidas() {
-  const total = COLUMNAS.reduce((suma, c) => suma + c.peso, 0);
+/** Columnas de la tabla a partir de la definición del reporte. */
+function medidas(columnas) {
+  const base = columnas.map((c) => ({
+    ...c,
+    titulo: c.titulo.toUpperCase(),
+    peso: PESOS[c.clave] ?? 16,
+    dinero: c.formato === 'dinero',
+    alinear: c.formato === 'dinero' ? 'right' : (CENTRADAS.includes(c.clave) ? 'center' : 'left'),
+  }));
+  const total = base.reduce((suma, c) => suma + c.peso, 0);
   let x = MARGEN.izq;
-  return COLUMNAS.map((c) => {
+  return base.map((c) => {
     const ancho = (c.peso / total) * ANCHO;
     const medida = { ...c, x, ancho };
     x += ancho;
@@ -55,9 +62,12 @@ function medidas() {
 
 const valorDe = (columna, fila) => {
   const valor = fila[columna.clave];
-  if (valor === null || valor === undefined || valor === '') return '—';
+  if (valor === null || valor === undefined || valor === '') return columna.vacio ?? '—';
   return columna.dinero ? dinero.format(valor) : String(valor);
 };
+
+/** Suma importes en centavos para no acumular error decimal. */
+const sumar = (filas, clave) => filas.reduce((total, f) => total + Math.round(Number(f[clave]) * 100), 0) / 100;
 
 /** Fondo y adornos de cada página, como la plantilla de factura. */
 function decorar(doc) {
@@ -70,11 +80,22 @@ function decorar(doc) {
   doc.polygon([9, 668], [44, 716], [44, PAGINA.alto], [9, PAGINA.alto]).fill(COLOR.marca);
 }
 
+/** El reporte de pagos conserva el nombre de factura; los demás usan su título. */
+function tituloDe(report) {
+  return report.tipo === 'pagos' || !report.tipo ? 'FACTURA DE PAGOS' : report.titulo.toUpperCase();
+}
+
 function encabezado(doc, report, generado) {
   doc.image(LOGO, MARGEN.izq, 50, { width: 150 });
 
-  doc.fillColor(COLOR.marca).font('Helvetica-Bold').fontSize(25)
-    .text('FACTURA DE PAGOS', MARGEN.izq, 62, { width: ANCHO - 6, align: 'right' });
+  // El título se achica hasta caber a la derecha del logotipo, en una sola línea.
+  const titulo = tituloDe(report);
+  const anchoTitulo = ANCHO - 164;
+  let tamano = 25;
+  doc.font('Helvetica-Bold');
+  while (tamano > 13 && doc.fontSize(tamano).widthOfString(titulo) > anchoTitulo) tamano -= 1;
+  doc.fillColor(COLOR.marca).font('Helvetica-Bold').fontSize(tamano)
+    .text(titulo, MARGEN.izq + 158, 62, { width: anchoTitulo, align: 'right', lineBreak: false });
   doc.fillColor(COLOR.tinta).font('Helvetica-Bold').fontSize(10.5)
     .text(generado, MARGEN.izq, 98, { width: ANCHO - 6, align: 'right' });
 
@@ -88,7 +109,9 @@ function encabezado(doc, report, generado) {
     .text('Proyecto académico GymAccess', MARGEN.izq, 206, { width: ANCHO - 6, align: 'right' });
 
   doc.fillColor(COLOR.tinta).font('Helvetica-Bold').fontSize(11)
-    .text(`PERIODO ${report.periodo.desde} A ${report.periodo.hasta}`, MARGEN.izq, 226);
+    .text(report.periodo
+      ? `PERIODO ${report.periodo.desde} A ${report.periodo.hasta}`
+      : 'FOTOGRAFÍA DEL SALDO ACTUAL', MARGEN.izq, 226);
 }
 
 function encabezadoTabla(doc, cols, y) {
@@ -102,6 +125,32 @@ function encabezadoTabla(doc, cols, y) {
   return abajo + 4;
 }
 
+/** Importes o conteos del bloque derecho y recuadro de total según el reporte. */
+function resumenDerecho(report) {
+  const filas = report.resultados;
+  if (report.totales_por_estado) {
+    return {
+      lineas: Object.entries(report.totales_por_estado).map(([k, v]) => [mayuscula(k), dinero.format(v)]),
+      caja: ['TOTAL PAGADO', dinero.format(report.totales_por_estado.pagado ?? 0)],
+    };
+  }
+  if (report.tipo === 'adeudos') {
+    return {
+      lineas: [
+        ['Precio', dinero.format(sumar(filas, 'precio_acordado'))],
+        ['Pagado', dinero.format(sumar(filas, 'total_pagado'))],
+      ],
+      caja: ['TOTAL ADEUDO', dinero.format(sumar(filas, 'adeudo'))],
+    };
+  }
+  const lineas = [];
+  for (const [nombre, grupos] of Object.entries(report.conteos ?? {})) {
+    if (nombre === 'total') continue;
+    for (const [valor, cantidad] of Object.entries(grupos)) lineas.push([mayuscula(valor), String(cantidad)]);
+  }
+  return { lineas, caja: ['REGISTROS', String(filas.length)] };
+}
+
 function totales(doc, report, y) {
   const x = MARGEN.izq;
   doc.moveTo(x, y).lineTo(x + ANCHO, y).lineWidth(1.1).strokeColor(COLOR.linea).stroke();
@@ -109,34 +158,35 @@ function totales(doc, report, y) {
   // Izquierda: resumen y notas.
   doc.fillColor(COLOR.tinta).font('Helvetica-Bold').fontSize(10.5).text('Resumen', x, y + 16);
   const filtros = report.etiquetas_filtros ?? [];
+  const etiquetaRegistros = report.tipo === 'pagos' || !report.tipo ? 'Pagos registrados' : 'Registros';
   doc.fillColor(COLOR.suave).font('Helvetica').fontSize(9)
-    .text(`Pagos registrados: ${report.resultados.length}`, x, y + 32, { width: 220 })
+    .text(`${etiquetaRegistros}: ${report.resultados.length}`, x, y + 32, { width: 220 })
     .text(`Filtros aplicados: ${filtros.length > 0 ? filtros.join('; ') : 'ninguno'}`, x, y + 46, { width: 220 });
 
   doc.fillColor(COLOR.tinta).font('Helvetica-Bold').fontSize(10.5).text('Notas', x, y + 92);
   doc.fillColor(COLOR.suave).font('Helvetica').fontSize(9)
-    .text('Documento informativo generado por GymAccess. No es un comprobante fiscal. '
-      + 'Los importes se muestran separados por estado.', x, y + 108, { width: 220 });
+    .text('Documento informativo generado por GymAccess. No es un comprobante fiscal.',
+      x, y + 108, { width: 220 });
 
-  // Derecha: importes por estado y recuadro de total pagado.
+  // Derecha: importes o conteos y recuadro de total.
+  const { lineas, caja } = resumenDerecho(report);
   const etiquetaX = x + ANCHO - 190;
   let fila = y + 16;
-  for (const [estado, importe] of Object.entries(report.totales_por_estado ?? {})) {
+  for (const [etiqueta, valor] of lineas) {
     doc.fillColor(COLOR.tinta).font('Helvetica').fontSize(10)
-      .text(mayuscula(estado), etiquetaX, fila, { width: 90 })
-      .text(dinero.format(importe), etiquetaX + 90, fila, { width: 100, align: 'right' });
+      .text(etiqueta, etiquetaX, fila, { width: 90 })
+      .text(valor, etiquetaX + 90, fila, { width: 100, align: 'right' });
     fila += 18;
   }
-  const pagado = report.totales_por_estado?.pagado ?? 0;
   const barraY = fila + 14;
   doc.rect(etiquetaX - 12, barraY, 202, 32).fill(COLOR.marca);
   doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(10.5)
-    .text('TOTAL PAGADO', etiquetaX, barraY + 11, { width: 100, lineBreak: false })
-    .text(dinero.format(pagado), etiquetaX + 80, barraY + 11, { width: 96, align: 'right', lineBreak: false });
+    .text(caja[0], etiquetaX, barraY + 11, { width: 100, lineBreak: false })
+    .text(caja[1], etiquetaX + 80, barraY + 11, { width: 96, align: 'right', lineBreak: false });
 }
 
 /**
- * Genera la factura de pagos. `compress: false` solo se usa en pruebas para
+ * Genera el PDF de un reporte. `compress: false` solo se usa en pruebas para
  * poder revisar el contenido.
  */
 export async function toPdf(report, now = new Date(), { compress = true } = {}) {
@@ -154,14 +204,14 @@ export async function toPdf(report, now = new Date(), { compress = true } = {}) 
       size: 'A4',
       margin: 0,
       compress,
-      info: { Title: 'Factura de pagos', Author: 'GymAccess', Creator: 'GymAccess' },
+      info: { Title: report.titulo ?? 'Reporte', Author: 'GymAccess', Creator: 'GymAccess' },
     });
     const partes = [];
     doc.on('data', (parte) => partes.push(parte));
     doc.on('end', () => resolve(Buffer.concat(partes)));
     doc.on('error', reject);
 
-    const cols = medidas();
+    const cols = medidas(report.columnas);
     decorar(doc);
     encabezado(doc, report, generado);
     let y = encabezadoTabla(doc, cols, 262);

@@ -222,7 +222,9 @@ describe('Reportes', () => {
     `/financieros/pagos?${MARZO}`, '/financieros/adeudos', `/financieros/pagos/docx?${MARZO}`,
     '/financieros/adeudos/docx', `/operativos/clientes?${MARZO}`,
     `/operativos/membresias/docx?${MARZO}`, `/operativos/accesos?${MARZO}`,
-    `/financieros/pagos/pdf?${MARZO}`,
+    `/financieros/pagos/pdf?${MARZO}`, '/financieros/adeudos/pdf',
+    `/operativos/clientes/pdf?${MARZO}`, `/operativos/membresias/pdf?${MARZO}`,
+    `/operativos/accesos/pdf?${MARZO}`,
   ];
 
   it.each(['recepcion', 'entrenador', 'cliente'])('test_deniega_todos_los_reportes_al_rol_%s', async (rol) => {
@@ -269,9 +271,21 @@ describe('Reportes', () => {
     expect((await pedir(`/financieros/pagos/pdf?${MARZO}&estado=otro`)).status).toBe(400);
   });
 
-  it('test_solo_el_reporte_de_pagos_tiene_version_pdf', async () => {
-    expect((await pedir('/financieros/adeudos/pdf')).status).toBe(404);
-    expect((await pedir(`/operativos/clientes/pdf?${MARZO}`)).status).toBe(404);
+  it('test_todos_los_reportes_tienen_version_pdf', async () => {
+    for (const ruta of ['/financieros/adeudos/pdf', `/operativos/clientes/pdf?${MARZO}`,
+      `/operativos/membresias/pdf?${MARZO}`, `/operativos/accesos/pdf?${MARZO}`]) {
+      const r = await descargar(ruta);
+      expect(r.status, ruta).toBe(200);
+      expect(r.headers['content-type']).toBe('application/pdf');
+      expect(r.body.subarray(0, 5).toString()).toBe('%PDF-');
+    }
+  });
+
+  it('test_el_pdf_de_adeudos_se_nombra_con_la_fecha_del_dia', async () => {
+    const r = await descargar('/financieros/adeudos/pdf');
+
+    expect(r.headers['content-disposition'])
+      .toMatch(/^attachment; filename="reporte-adeudos-\d{4}-\d{2}-\d{2}\.pdf"$/);
   });
 
   it('test_el_word_de_adeudos_se_identifica_como_fotografia_actual', async () => {

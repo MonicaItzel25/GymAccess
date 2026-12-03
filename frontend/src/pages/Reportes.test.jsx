@@ -71,16 +71,21 @@ describe('Pantalla de reportes', () => {
     await screen.findByRole('button', { name: 'Descargar PDF' });
   });
 
-  it('test_adeudos_sigue_descargandose_en_word', async () => {
+  it.each([
+    ['adeudos', 'financieros/adeudos', {}],
+    ['clientes', 'operativos/clientes', { desde: '2026-11-01', hasta: '2026-11-30' }],
+    ['membresias', 'operativos/membresias', { desde: '2026-11-01', hasta: '2026-11-30' }],
+    ['accesos', 'operativos/accesos', { desde: '2026-11-01', hasta: '2026-11-30' }],
+  ])('test_el_reporte_%s_se_descarga_en_pdf', async (reporte, ruta, filtros) => {
     api.descargarReporte.mockResolvedValue();
     render(<Reportes />);
-    cambiar('Reporte', 'adeudos');
+    cambiar('Reporte', reporte);
     consultar();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Descargar Word' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Descargar PDF' }));
 
-    expect(api.descargarReporte).toHaveBeenCalledWith('financieros/adeudos', {}, 'docx');
-    expect(screen.queryByRole('button', { name: 'Descargar PDF' })).toBeNull();
+    expect(api.descargarReporte).toHaveBeenCalledWith(ruta, filtros, 'pdf');
+    expect(screen.queryByRole('button', { name: 'Descargar Word' })).toBeNull();
   });
 
   it('test_cambiar_un_filtro_descarta_el_resultado_y_la_descarga', async () => {

@@ -1,5 +1,5 @@
 // pages/Reportes.jsx
-// Reportes financieros y operativos con exportación a Word (Sprint 4,
+// Reportes financieros y operativos con exportación a PDF (Sprint 4,
 // US-S4-05 a US-S4-07). La descarga usa los mismos filtros de la consulta.
 
 import { useEffect, useState } from 'react';
@@ -10,9 +10,7 @@ const catalog = (name, label, source) => ({ name, label, type: 'select', source 
 
 const REPORTS = {
   pagos: {
-    label: 'Pagos', path: 'financieros/pagos',
-    // La descarga de pagos es una factura en PDF; los demás reportes siguen en Word.
-    format: 'pdf',
+    label: 'Pagos', path: 'financieros/pagos', format: 'pdf',
     filters: [
       catalog('cliente', 'Cliente', 'clients'),
       { name: 'membresia', label: 'Número de membresía', type: 'number' },
@@ -20,23 +18,23 @@ const REPORTS = {
       select('estado', 'Estado', ['pagado', 'pendiente', 'cancelado']),
     ],
   },
-  adeudos: { label: 'Adeudos actuales', path: 'financieros/adeudos', noPeriod: true, filters: [] },
+  adeudos: { label: 'Adeudos actuales', path: 'financieros/adeudos', format: 'pdf', noPeriod: true, filters: [] },
   clientes: {
-    label: 'Clientes', path: 'operativos/clientes',
+    label: 'Clientes', path: 'operativos/clientes', format: 'pdf',
     filters: [
       { name: 'buscar', label: 'Nombre o apellido', type: 'search' },
       select('estado', 'Estado actual', ['activo', 'inactivo']),
     ],
   },
   membresias: {
-    label: 'Membresías', path: 'operativos/membresias',
+    label: 'Membresías', path: 'operativos/membresias', format: 'pdf',
     filters: [
       catalog('tipo', 'Tipo de membresía', 'types'),
       select('estado', 'Estado actual', ['activa', 'vencida', 'suspendida', 'cancelada']),
     ],
   },
   accesos: {
-    label: 'Accesos', path: 'operativos/accesos',
+    label: 'Accesos', path: 'operativos/accesos', format: 'pdf',
     filters: [
       catalog('cliente', 'Cliente', 'clients'),
       select('resultado', 'Resultado', ['autorizado', 'rechazado']),
