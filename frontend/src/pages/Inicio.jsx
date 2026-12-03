@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import InicioAdmin from '../components/InicioAdmin';
+import InicioPersonal from '../components/InicioPersonal';
 import ValorAnimado from '../components/ValorAnimado';
 
 const formateadorMoneda = new Intl.NumberFormat('es-MX', {
@@ -24,8 +25,6 @@ function moneda(valor) {
 }
 
 const DESCRIPCIONES = {
-  recepcionista: 'Registra y consulta clientes del gimnasio.',
-  entrenador: 'Consulta la información básica de los clientes.',
   cliente: 'Consulta tu información personal desde "Mi perfil".',
 };
 
@@ -33,15 +32,6 @@ const DESCRIPCIONES = {
 // `suma` indica la columna monetaria a totalizar; `principalDinero` muestra el
 // importe como valor principal de la tarjeta.
 const TARJETAS_POR_ROL = {
-  recepcionista: [
-    { clave: 'clientes', titulo: 'Clientes', obtener: () => api.listarClientes(), nota: 'registrados' },
-    { clave: 'accesos', titulo: 'Intentos de acceso', obtener: () => api.listarAccesos(), nota: 'registrados' },
-    { clave: 'pagos', titulo: 'Pagos registrados', obtener: () => api.listarPagos(), suma: 'monto', notaTotal: true },
-  ],
-  entrenador: [
-    { clave: 'membresias', titulo: 'Membresías', obtener: () => api.listarMembresias(), nota: 'en el historial' },
-    { clave: 'accesos', titulo: 'Intentos de acceso', obtener: () => api.listarAccesos(), nota: 'registrados' },
-  ],
   cliente: [
     { clave: 'misPagos', titulo: 'Mis pagos', obtener: () => api.misPagos(), suma: 'monto', notaTotal: true },
     { clave: 'misAccesos', titulo: 'Mis accesos', obtener: () => api.misAccesos(), nota: 'registrados' },
@@ -81,6 +71,10 @@ export default function Inicio() {
   const { usuario } = useAuth();
   // El administrador tiene su propio panel de inicio.
   if (usuario?.rol === 'administrador') return <InicioAdmin nombre={usuario.nombre} />;
+  // Recepción y entrenadores tienen su propio panel, con la misma distribución.
+  if (usuario?.rol === 'recepcionista' || usuario?.rol === 'entrenador') {
+    return <InicioPersonal usuario={usuario} />;
+  }
   return <InicioGeneral usuario={usuario} />;
 }
 
