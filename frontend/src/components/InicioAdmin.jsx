@@ -7,54 +7,14 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import MenuIcon from './MenuIcon';
 import ValorAnimado from './ValorAnimado';
+import PanelInicio from './PanelInicio';
+import { isoDay, longDate, money, monthlyAccesses } from '../utils/inicio';
 import GraficaAccesos from './GraficaAccesos';
 import CalendarioAsistencia from './CalendarioAsistencia';
 import PanelProgreso, { porcentaje } from './PanelProgreso';
 
 // Mismo umbral que el indicador «por vencer» del dashboard.
 const DAYS_AHEAD = 7;
-const MONTHS = 6;
-
-const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-
-/** 'YYYY-MM-DD' en la fecha local del navegador. */
-function isoDay(date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${String(date.getDate()).padStart(2, '0')}`;
-}
-
-function longDate(date) {
-  const text = date.toLocaleDateString('es-MX', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-  });
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-/** Accesos de los últimos meses, del más antiguo al actual. */
-function monthlyAccesses(rows, now) {
-  return Array.from({ length: MONTHS }, (_, index) => {
-    const month = new Date(now.getFullYear(), now.getMonth() - (MONTHS - 1 - index), 1);
-    const key = isoDay(month).slice(0, 7);
-    return {
-      key,
-      label: month.toLocaleDateString('es-MX', { month: 'short' }).replace('.', ''),
-      name: month.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' }),
-      count: rows.filter((row) => String(row.fecha).startsWith(key)).length,
-    };
-  });
-}
-
-function Panel({ title, to, link, className = '', children }) {
-  return (
-    <section className={`tarjeta panel-inicio ${className}`} aria-label={title}>
-      <header>
-        <h2>{title}</h2>
-        {to && <Link to={to}>{link}</Link>}
-      </header>
-      {children}
-    </section>
-  );
-}
 
 export default function InicioAdmin({ nombre }) {
   const [data, setData] = useState(null);
@@ -145,14 +105,14 @@ export default function InicioAdmin({ nombre }) {
           </div>
 
           <div className="fila-grafica">
-            <Panel title="Accesos de los últimos meses" className="panel-grafica">
+            <PanelInicio title="Accesos de los últimos meses" className="panel-grafica">
               <GraficaAccesos months={monthlyAccesses(accesses, now)} />
-            </Panel>
+            </PanelInicio>
             <PanelProgreso titulo="Progreso del gimnasio" items={progress} />
           </div>
 
           <div className="paneles-inicio">
-            <Panel title="Últimos accesos" to="/accesos" link="Ver todos">
+            <PanelInicio title="Últimos accesos" to="/accesos" link="Ver todos">
               {accesses.length === 0 ? <p className="panel-vacio">Aún no hay accesos registrados.</p> : (
                 <ul className="lista-inicio">
                   {accesses.slice(0, 4).map((a) => (
@@ -170,9 +130,9 @@ export default function InicioAdmin({ nombre }) {
                   ))}
                 </ul>
               )}
-            </Panel>
+            </PanelInicio>
 
-            <Panel title="Membresías próximas a vencer" to="/membresias" link="Ver membresías">
+            <PanelInicio title="Membresías próximas a vencer" to="/membresias" link="Ver membresías">
               {expiring.length === 0 ? (
                 <p className="panel-vacio">
                   {`No hay membresías por vencer en los próximos ${DAYS_AHEAD} días.`}
@@ -190,7 +150,7 @@ export default function InicioAdmin({ nombre }) {
                   ))}
                 </ul>
               )}
-            </Panel>
+            </PanelInicio>
           </div>
         </div>
 
