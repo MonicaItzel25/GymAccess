@@ -13,10 +13,12 @@ function ofrecerInstalacion() {
 describe('Botón de instalación', () => {
   afterEach(() => { delete window.matchMedia; });
 
-  it('test_no_aparece_hasta_que_el_navegador_ofrece_instalar', () => {
+  it('test_sin_oferta_del_navegador_muestra_las_instrucciones_al_pulsar', () => {
     render(<BotonInstalar />);
 
-    expect(screen.queryByRole('button', { name: 'Instalar aplicación' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Instalar aplicación' }));
+
+    expect(screen.getByRole('status').textContent).toContain('Instalar GymAccess');
   });
 
   it('test_aparece_con_la_oferta_y_la_lanza_al_pulsar', async () => {
@@ -27,7 +29,7 @@ describe('Botón de instalación', () => {
 
     expect(evento.prompt).toHaveBeenCalled();
     expect(evento.defaultPrevented).toBe(true);
-    expect(screen.queryByRole('button', { name: 'Instalar aplicación' })).toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('test_se_oculta_cuando_la_aplicacion_se_instala', () => {
