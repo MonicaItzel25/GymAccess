@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
+import EstadoBadge from '../components/EstadoBadge';
 
 export default function MiPerfil() {
   const [cliente, setCliente] = useState(null);
@@ -65,7 +66,7 @@ export default function MiPerfil() {
           </tr>
           <tr>
             <th>Estado</th>
-            <td>{cliente.estado}</td>
+            <td><EstadoBadge valor={cliente.estado} /></td>
           </tr>
         </tbody>
       </table></div>

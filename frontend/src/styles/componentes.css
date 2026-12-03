@@ -1,0 +1,450 @@
+/* ==========================================================================
+   Componentes del sistema de diseño de GymAccess
+   Definición única de base, tarjetas, botones, campos, tablas, mensajes,
+   insignias, vacíos y carga. Consume solo los tokens de tokens.css.
+   Principios: superficies sólidas, una sola elevación (borde; sombra solo en lo
+   que flota), mayúscula inicial en todo, estados completos (reposo, hover,
+   foco, activo, deshabilitado, cargando) y objetivos táctiles de 44 px.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ Base */
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--borde-fuerte) var(--fondo);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: var(--interlineado);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--marca);
+}
+
+::selection {
+  background: var(--marca-tinte-fuerte);
+  color: var(--texto-fuerte);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--e-2);
+  color: var(--texto-fuerte);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(var(--t-5), 2.4vw, var(--t-6)); }
+h2 { font-size: var(--t-4); }
+h3 { font-size: var(--t-3); }
+
+.subtitulo {
+  margin-top: 0;
+  color: var(--texto-3);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* Foco visible y consistente en todo control. */
+:focus-visible {
+  outline: 3px solid var(--marca-clara);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------- Tarjeta */
+.tarjeta {
+  position: relative;
+  margin-bottom: var(--e-5);
+  padding: var(--e-5);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-l);
+  color: var(--texto);
+}
+
+/* ---------------------------------------------------------- Formularios */
+label,
+.etiqueta {
+  display: block;
+  margin: var(--e-3) 0 var(--e-1);
+  color: var(--texto-2);
+  font-size: var(--t-1);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: var(--alto-control);
+  padding: var(--e-2) var(--e-3);
+  background: var(--fondo);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--r-m);
+  color: var(--texto-fuerte);
+  font: inherit;
+  font-size: var(--t-2);
+  transition: border-color var(--t-rapido) ease, box-shadow var(--t-rapido) ease;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--texto-3);
+  opacity: 1;
+}
+
+input:hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: var(--texto-3);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--marca);
+  box-shadow: var(--anillo-foco);
+  outline: none;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--superficie);
+  color: var(--texto-3);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+input[readonly] {
+  background: var(--superficie);
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  min-height: 0;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  accent-color: var(--marca);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+select option {
+  background: var(--superficie-2);
+  color: var(--texto);
+}
+
+/* -------------------------------------------------------------- Botones */
+button {
+  position: relative;
+  min-height: var(--alto-control);
+  margin-top: var(--e-4);
+  padding: 0 var(--e-4);
+  background: var(--boton);
+  border: 1px solid transparent;
+  border-radius: var(--r-m);
+  color: var(--blanco);
+  font: inherit;
+  font-size: var(--t-2);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background var(--t-rapido) ease, border-color var(--t-rapido) ease,
+    transform var(--t-rapido) var(--curva-salida);
+}
+
+button:hover:not(:disabled) {
+  background: var(--boton-hover);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled,
+button[aria-disabled='true'] {
+  background: var(--superficie-3);
+  border-color: var(--borde);
+  color: var(--texto-3);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Cargando: el texto se conserva y aparece un indicador junto a él. */
+button[aria-busy='true'] {
+  cursor: progress;
+  padding-left: 2.6rem;
+}
+
+button[aria-busy='true']::before {
+  content: '';
+  position: absolute;
+  left: var(--e-4);
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.5rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: giro-carga 0.7s linear infinite;
+}
+
+@keyframes giro-carga {
+  to { transform: rotate(360deg); }
+}
+
+button.secundario {
+  background: var(--superficie-2);
+  border-color: var(--borde-fuerte);
+  color: var(--texto);
+}
+
+button.secundario:hover:not(:disabled) {
+  background: var(--superficie-3);
+}
+
+button.peligro {
+  background: #b91c1c;
+}
+
+button.peligro:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+/* ---------------------------------------------------------------- Tablas */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.65rem var(--e-3);
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla th {
+  background: var(--superficie-2);
+  color: var(--texto-3);
+  font-family: var(--fuente-titulo);
+  font-size: var(--t-1);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tabla tbody tr {
+  transition: background var(--t-rapido) ease;
+}
+
+.tabla tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Botones dentro de tablas: compactos con puntero fino, cómodos al tacto. */
+.tabla button {
+  min-height: var(--alto-control-compacto);
+  margin: 0;
+  padding: 0 var(--e-3);
+  font-size: var(--t-1);
+}
+
+@media (pointer: coarse) {
+  .tabla button {
+    min-height: var(--alto-control);
+  }
+}
+
+/* -------------------------------------------------------------- Mensajes */
+.mensaje {
+  margin: var(--e-3) 0;
+  padding: var(--e-3) var(--e-4);
+  background: var(--superficie-2);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--r-m);
+  color: var(--texto);
+  font-size: var(--t-1);
+  animation: mensaje-entrar 0.25s var(--curva-salida) backwards;
+}
+
+.mensaje-error {
+  background: var(--error-tinte);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+.mensaje-exito {
+  background: var(--ok-tinte);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #bbf7d0;
+}
+
+.mensaje-error button,
+.mensaje-exito button {
+  margin-top: 0;
+}
+
+/* ------------------------------------------------- Insignias de estado */
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-pildora);
+  background: var(--neutro-tinte);
+  color: var(--texto-2);
+  font-size: var(--t-1);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* El punto repite el estado sin depender solo del color. */
+.insignia::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.insignia-ok { background: var(--ok-tinte); color: var(--ok); }
+.insignia-aviso { background: var(--aviso-tinte); color: var(--aviso); }
+.insignia-error { background: var(--error-tinte); color: var(--error); }
+.insignia-info { background: var(--info-tinte); color: var(--info); }
+.insignia-neutro { background: var(--neutro-tinte); color: var(--texto-3); }
+
+/* ----------------------------------------------- Vacío, carga y esqueleto */
+.panel-vacio {
+  margin: 0;
+  padding: var(--e-5) var(--e-4);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--r-m);
+  color: var(--texto-3);
+  font-size: var(--t-1);
+  text-align: center;
+}
+
+.esqueleto {
+  display: block;
+  min-height: 1rem;
+  border-radius: var(--r-s);
+  background: linear-gradient(90deg, var(--superficie-2) 25%, var(--superficie-3) 50%, var(--superficie-2) 75%);
+  background-size: 200% 100%;
+  animation: esqueleto 1.4s ease-in-out infinite;
+}
+
+@keyframes esqueleto {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ------------------------------------------------ Objetivos táctiles */
+@media (pointer: coarse) {
+  .indicador a,
+  .panel-inicio header a,
+  .lista-inicio a,
+  .enlace-soporte {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alto-control);
+  }
+}
+
+/* --------------------------------------------- Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  .tabla tbody tr {
+    transition: none;
+  }
+
+  button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .mensaje,
+  .esqueleto,
+  button[aria-busy='true']::before {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------ Etiquetas y valores del panel */
+/* Etiquetas pequeñas en la fuente de texto: legibles y sin tracking. */
+.menu-titulo,
+.indicador h2,
+.estadistica h2,
+.dash-kpi h2 {
+  margin: 0;
+  color: var(--texto-3);
+  font-family: var(--fuente-texto);
+  font-size: var(--t-1);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.menu-titulo {
+  margin-bottom: var(--e-1);
+}
+
+.insignia {
+  text-transform: capitalize;
+}
+
+/* Etiquetas de formulario y encabezados de tabla: fuente de texto, legibles. */
+label,
+.etiqueta,
+.tabla th {
+  font-family: var(--fuente-texto);
+  letter-spacing: 0.01em;
+}

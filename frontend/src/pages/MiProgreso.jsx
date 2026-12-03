@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../services/api';
+import EstadoBadge from '../components/EstadoBadge';
 
 const NOMBRE_ESTADO = { activo: 'Activo', alcanzado: 'Alcanzado', cerrado: 'Cerrado' };
 
@@ -87,7 +88,7 @@ export default function MiProgreso() {
                   <td>{goal.meta}</td>
                   <td>{goal.unidad ?? '—'}</td>
                   <td className="celda-fecha">{goal.fecha_objetivo}</td>
-                  <td>{NOMBRE_ESTADO[goal.estado] ?? goal.estado}</td>
+                  <td><EstadoBadge valor={NOMBRE_ESTADO[goal.estado] ?? goal.estado} /></td>
                 </tr>
               ))}
             </tbody>

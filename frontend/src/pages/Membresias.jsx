@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import EstadoBadge from '../components/EstadoBadge';
 
 export default function Membresias() {
   const { usuario } = useAuth();
@@ -207,7 +208,7 @@ export default function Membresias() {
                 <td>{m.tipo_nombre}</td>
                 <td>{m.fecha_inicio}</td>
                 <td>{m.fecha_fin}</td>
-                <td>{m.estado}</td>
+                <td><EstadoBadge valor={m.estado} /></td>
                 {puedeEscribir && (
                   <td>
                     <div className="fila">

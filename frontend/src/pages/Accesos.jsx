@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import EstadoBadge from '../components/EstadoBadge';
 
 export default function Accesos() {
   const { usuario } = useAuth();
@@ -108,7 +109,7 @@ export default function Accesos() {
               <td>{a.fecha}</td>
               <td>{a.hora}</td>
               <td>{a.cliente_nombre ? `${a.cliente_nombre} ${a.cliente_apellido}` : '—'}</td>
-              <td>{a.resultado}</td>
+              <td><EstadoBadge valor={a.resultado} /></td>
               <td>{a.motivo_rechazo || '—'}</td>
               <td>{a.origen === 'manual' ? 'manual' : 'kiosco'}</td>
               <td>{a.usuario_nombre || '—'}</td>

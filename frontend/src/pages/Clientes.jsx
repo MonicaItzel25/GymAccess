@@ -8,6 +8,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import ConsentimientoCampo from '../components/ConsentimientoCampo';
 import ConsentimientosCliente from '../components/ConsentimientosCliente';
+import EstadoBadge from '../components/EstadoBadge';
 
 const FORMULARIO_INICIAL = {
   nombre: '',
@@ -240,7 +241,7 @@ export default function Clientes() {
                 <td>{cliente.apellido}</td>
                 {usuario?.rol !== 'entrenador' && <td>{cliente.correo || '—'}</td>}
                 <td>{cliente.telefono || '—'}</td>
-                <td>{cliente.estado}</td>
+                <td><EstadoBadge valor={cliente.estado} /></td>
                 {puedeEscribir && (
                   <td>
                     <button type="button" className="secundario" onClick={() => comenzarEdicion(cliente)}>

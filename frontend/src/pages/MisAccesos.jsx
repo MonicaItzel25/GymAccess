@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
+import EstadoBadge from '../components/EstadoBadge';
 
 export default function MisAccesos() {
   const [accesos, setAccesos] = useState([]);
@@ -41,7 +42,7 @@ export default function MisAccesos() {
             <tr key={a.id_acceso}>
               <td>{a.fecha}</td>
               <td>{a.hora}</td>
-              <td>{a.resultado}</td>
+              <td><EstadoBadge valor={a.resultado} /></td>
               <td>{a.motivo_rechazo || '—'}</td>
               <td>{a.origen === 'manual' ? 'manual' : 'kiosco'}</td>
             </tr>

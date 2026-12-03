@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../services/api';
 import PanoramaSeguimiento from '../components/PanoramaSeguimiento';
 import { isoDay } from '../utils/inicio';
+import EstadoBadge from '../components/EstadoBadge';
 
 const OBJETIVO_VACIO = { meta: '', unidad: '', fecha_objetivo: '' };
 const PROGRESO_VACIO = {
@@ -317,7 +318,7 @@ export default function ObjetivosProgreso() {
                       <td>{fila.meta}</td>
                       <td>{fila.unidad ?? '—'}</td>
                       <td className="celda-fecha">{fila.fecha_objetivo}</td>
-                      <td>{NOMBRE_ESTADO[fila.estado] ?? fila.estado}</td>
+                      <td><EstadoBadge valor={NOMBRE_ESTADO[fila.estado] ?? fila.estado} /></td>
                       <td>
                         {fila.estado === 'activo' ? (
                           <div className="acciones-fila">

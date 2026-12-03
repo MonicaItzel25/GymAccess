@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import EstadoBadge from '../components/EstadoBadge';
 
 const METODOS = ['efectivo', 'transferencia', 'tarjeta'];
 
@@ -210,7 +211,7 @@ export default function Pagos() {
                 <td>${p.monto}</td>
                 <td>{p.metodo_pago}</td>
                 <td>{p.fecha_pago}</td>
-                <td>{p.estado}</td>
+                <td><EstadoBadge valor={p.estado} /></td>
               </tr>
             ))}
           </tbody>
@@ -247,7 +248,7 @@ export default function Pagos() {
                   <td>${a.precio}</td>
                   <td>${a.total_pagado}</td>
                   <td>{Number(a.adeudo) > 0 ? `$${a.adeudo}` : 'Sin deuda'}</td>
-                  <td>{a.estado}</td>
+                  <td><EstadoBadge valor={a.estado} /></td>
                 </tr>
               ))}
             </tbody>
