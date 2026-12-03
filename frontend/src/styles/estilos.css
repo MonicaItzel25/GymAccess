@@ -4309,3 +4309,389 @@ button:not(.punto):not(.plegar-menu):not(.alternar-menu):not(.alternar-password)
 .cuerpo-svg {
   width: clamp(7rem, 11vw, 10.5rem);
 }
+
+/* ==========================================================================
+   Escenas animadas del carrusel de inicio de sesión: cuerpo holográfico,
+   corredor de polígonos y rostro de malla. Solo transform y opacity; se pausan
+   en las diapositivas ocultas y se apagan con prefers-reduced-motion.
+   El color del trazo se cambia en --holo.
+   ========================================================================== */
+
+.escena {
+  --holo: #ff7a3d;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.diapositiva:not(.activa) .escena * {
+  animation-play-state: paused;
+}
+
+/* --- Comunes --- */
+.esc-trazo {
+  fill: none;
+  stroke: var(--holo);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 4px var(--holo));
+}
+
+.esc-tenue {
+  opacity: 0.5;
+}
+
+.esc-latir {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: esc-latir 4s ease-in-out infinite;
+}
+
+@keyframes esc-latir {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes esc-titilar {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+.esc-flotar {
+  animation: esc-flotar 6s ease-in-out infinite;
+}
+
+.esc-flotar-suave {
+  animation: esc-flotar 7s ease-in-out infinite;
+}
+
+.esc-retraso-2 { animation-delay: -2s; }
+.esc-retraso-3 { animation-delay: -4s; }
+
+@keyframes esc-flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.esc-nodo {
+  fill: #ffd2bf;
+  filter: drop-shadow(0 0 3px var(--holo));
+  animation: esc-titilar 2.4s ease-in-out var(--d, 0s) infinite;
+}
+
+/* --- Cuerpo holográfico --- */
+.esc-onda {
+  fill: none;
+  stroke: var(--holo);
+  stroke-width: 1.4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: esc-onda 3.2s ease-out infinite;
+}
+
+.esc-onda.esc-retraso {
+  animation-delay: 1.6s;
+}
+
+@keyframes esc-onda {
+  from { transform: scale(0.55); opacity: 0.9; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+.esc-enlaces path {
+  fill: none;
+  stroke: rgba(255, 210, 191, 0.6);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+  animation: esc-fluir 2.2s linear infinite;
+}
+
+.esc-enlaces circle {
+  fill: var(--holo);
+  animation: esc-latir 2.4s ease-in-out infinite;
+}
+
+@keyframes esc-fluir {
+  to { stroke-dashoffset: -22; }
+}
+
+.esc-cuerpo {
+  filter: drop-shadow(0 0 5px var(--holo));
+}
+
+.esc-cuerpo * {
+  fill: rgba(255, 122, 61, 0.1);
+  stroke: var(--holo);
+  stroke-width: 1.6;
+}
+
+.esc-zona * {
+  fill: rgba(240, 90, 36, 0.6);
+  stroke: #ffb08a;
+  stroke-width: 1;
+}
+
+.esc-zona {
+  animation: esc-zona 2.6s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes esc-zona {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.95; }
+}
+
+.esc-barrido-cuerpo {
+  animation: esc-bajar 3.6s linear infinite;
+}
+
+@keyframes esc-bajar {
+  from { transform: translateY(-46px); }
+  to { transform: translateY(420px); }
+}
+
+.esc-panel {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1;
+}
+
+.esc-cabecera {
+  fill: rgba(255, 210, 191, 0.55);
+}
+
+.esc-linea-datos {
+  fill: none;
+  stroke: var(--holo);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 3px var(--holo));
+  animation: esc-trazar 4.5s ease-in-out infinite;
+}
+
+@keyframes esc-trazar {
+  0% { stroke-dashoffset: 1; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+.esc-area {
+  animation: esc-latir 4.5s ease-in-out infinite;
+}
+
+.esc-barra {
+  fill: var(--holo);
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: esc-barra 2.6s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes esc-barra {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+.esc-pista {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 7;
+}
+
+.esc-progreso {
+  fill: none;
+  stroke: var(--holo);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 72 100;
+  filter: drop-shadow(0 0 4px var(--holo));
+  animation: esc-medidor 4s ease-in-out infinite;
+}
+
+@keyframes esc-medidor {
+  0% { stroke-dasharray: 4 100; }
+  55%, 100% { stroke-dasharray: 72 100; }
+}
+
+.esc-nucleo {
+  fill: #ffd2bf;
+  animation: esc-latir 2s ease-in-out infinite;
+}
+
+/* --- Corredor --- */
+.esc-rebote {
+  animation: esc-rebote 0.9s ease-in-out infinite;
+}
+
+@keyframes esc-rebote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.esc-faceta {
+  fill: rgba(255, 122, 61, 0.2);
+  stroke: var(--holo);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px var(--holo));
+}
+
+.esc-faceta.esc-claro {
+  fill: rgba(255, 210, 191, 0.3);
+}
+
+.esc-arista {
+  stroke: rgba(255, 210, 191, 0.5);
+  stroke-width: 1;
+}
+
+.esc-miembro.esc-a { animation: esc-balanceo-a 0.9s ease-in-out infinite alternate; }
+.esc-miembro.esc-b { animation: esc-balanceo-b 0.9s ease-in-out infinite alternate; }
+.esc-miembro.esc-a2 { animation: esc-flexion-a 0.9s ease-in-out infinite alternate; }
+.esc-miembro.esc-b2 { animation: esc-flexion-b 0.9s ease-in-out infinite alternate; }
+
+@keyframes esc-balanceo-a {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(16deg); }
+}
+
+@keyframes esc-balanceo-b {
+  from { transform: rotate(16deg); }
+  to { transform: rotate(-16deg); }
+}
+
+@keyframes esc-flexion-a {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(26deg); }
+}
+
+@keyframes esc-flexion-b {
+  from { transform: rotate(26deg); }
+  to { transform: rotate(0deg); }
+}
+
+.esc-velocidad line {
+  stroke: rgba(255, 210, 191, 0.6);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: esc-correr 1.4s linear var(--d, 0s) infinite;
+}
+
+@keyframes esc-correr {
+  0% { transform: translateX(50px); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translateX(-70px); opacity: 0; }
+}
+
+.esc-particulas circle {
+  fill: #ffd2bf;
+  opacity: 0;
+  animation: esc-particula var(--t, 3s) ease-out var(--d, 0s) infinite;
+}
+
+@keyframes esc-particula {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+.esc-suelo {
+  stroke: rgba(255, 170, 130, 0.85);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 5px var(--holo));
+  animation: esc-latir 3s ease-in-out infinite;
+}
+
+/* --- Rostro --- */
+.esc-cara {
+  fill: rgba(255, 122, 61, 0.08);
+  stroke: var(--holo);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px var(--holo));
+}
+
+.esc-malla path {
+  fill: none;
+  stroke: rgba(255, 178, 140, 0.5);
+  stroke-width: 1;
+}
+
+.esc-barrido-rostro {
+  animation: esc-escanear 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes esc-escanear {
+  from { transform: translateY(-10px); }
+  to { transform: translateY(190px); }
+}
+
+.esc-rasgos {
+  fill: none;
+  stroke: #ffd2bf;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.esc-iris {
+  fill: #fff;
+  filter: drop-shadow(0 0 4px var(--holo));
+  animation: esc-titilar 3s ease-in-out infinite;
+}
+
+.esc-esquinas path {
+  fill: none;
+  stroke: #ffd2bf;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  animation: esc-latir 2.4s ease-in-out infinite;
+}
+
+.esc-cristal {
+  fill: rgba(255, 255, 255, 0.03);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.6;
+}
+
+.esc-base {
+  fill: rgba(255, 255, 255, 0.07);
+  stroke: rgba(255, 255, 255, 0.3);
+}
+
+.esc-medidas line {
+  stroke: rgba(255, 210, 191, 0.6);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: right;
+  animation: esc-medir 2.8s ease-in-out var(--d, 0s) infinite;
+}
+
+.esc-medidas circle {
+  fill: var(--holo);
+  animation: esc-latir 2.4s ease-in-out infinite;
+}
+
+@keyframes esc-medir {
+  0%, 100% { transform: scaleX(0.1); }
+  40%, 80% { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena * {
+    animation: none !important;
+  }
+
+  .esc-particulas circle {
+    opacity: 0.6;
+  }
+
+  .esc-barrido-cuerpo,
+  .esc-barrido-rostro {
+    display: none;
+  }
+}
+
+/* La escena ocupa la parte alta de la diapositiva: el pie de texto queda debajo. */
+.pagina-login .diapositiva .escena {
+  height: 74%;
+}

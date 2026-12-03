@@ -72,7 +72,7 @@ export function zonasDeEjercicios(ejercicios) {
 const nivelDe = (cantidad) => Math.min(3, Math.max(1, cantidad));
 
 /** Formas del cuerpo: base y zonas de cada vista. Coordenadas de un lienzo 200 x 420. */
-const BASE = (
+export const BASE = (
   <>
     <ellipse cx="100" cy="34" rx="19" ry="23" />
     <rect x="92" y="54" width="16" height="18" rx="6" />
@@ -88,7 +88,7 @@ const BASE = (
   </>
 );
 
-const FORMAS = {
+export const FORMAS = {
   hombros: (
     <>
       <ellipse cx="60" cy="86" rx="17" ry="13" />
