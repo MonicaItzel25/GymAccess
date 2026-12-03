@@ -184,7 +184,7 @@ export default function Membresias() {
           </div>
         </div>
 
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Cliente</th>
@@ -237,7 +237,7 @@ export default function Membresias() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
     </>
   );

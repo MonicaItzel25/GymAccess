@@ -130,7 +130,7 @@ export default function Usuarios() {
 
       <section className="tarjeta">
         <h1>Usuarios del sistema</h1>
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Nombre</th>
@@ -169,7 +169,7 @@ export default function Usuarios() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
     </>
   );

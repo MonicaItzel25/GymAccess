@@ -37,7 +37,7 @@ export default function MiPerfil() {
       <h1>Mi perfil</h1>
       <p className="subtitulo">Tu información personal registrada en el gimnasio</p>
 
-      <table className="tabla">
+      <div className="tabla-desplazable"><table className="tabla">
         <tbody>
           <tr>
             <th>Nombre</th>
@@ -68,7 +68,7 @@ export default function MiPerfil() {
             <td>{cliente.estado}</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }

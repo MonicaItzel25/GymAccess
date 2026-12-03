@@ -85,7 +85,7 @@ export default function Accesos() {
         )}
       </div>
 
-      <table className="tabla">
+      <div className="tabla-desplazable"><table className="tabla">
         <thead>
           <tr>
             <th>Fecha</th>
@@ -115,7 +115,7 @@ export default function Accesos() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }

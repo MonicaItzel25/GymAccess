@@ -72,7 +72,7 @@ export default function MiProgreso() {
           retryText="Reintentar carga de objetivos"
           emptyText="Aún no tienes objetivos registrados."
         >
-          <table className="tabla" aria-label="Mis objetivos">
+          <div className="tabla-desplazable"><table className="tabla" aria-label="Mis objetivos">
             <thead>
               <tr>
                 <th>Objetivo</th>
@@ -91,7 +91,7 @@ export default function MiProgreso() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </ListContent>
       </section>
 
@@ -104,7 +104,7 @@ export default function MiProgreso() {
           retryText="Reintentar carga de progresos"
           emptyText="Aún no tienes entradas de progreso."
         >
-          <table className="tabla" aria-label="Mi evolución">
+          <div className="tabla-desplazable"><table className="tabla" aria-label="Mi evolución">
             <thead>
               <tr>
                 <th>Fecha</th>
@@ -125,7 +125,7 @@ export default function MiProgreso() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </ListContent>
       </section>
     </>

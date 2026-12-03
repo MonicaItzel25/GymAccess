@@ -116,7 +116,7 @@ export default function AutorizarIngreso() {
             {membresias.length === 0 ? (
               <p>Este cliente no tiene membresías registradas.</p>
             ) : (
-              <table className="tabla">
+              <div className="tabla-desplazable"><table className="tabla">
                 <thead>
                   <tr>
                     <th>Estado</th>
@@ -133,7 +133,7 @@ export default function AutorizarIngreso() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </div>
         )}

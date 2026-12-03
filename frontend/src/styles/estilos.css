@@ -4703,3 +4703,122 @@ button:not(.punto):not(.plegar-menu):not(.alternar-menu):not(.alternar-password)
   padding: 0 1rem;
   font-size: 0.9rem;
 }
+
+/* ==========================================================================
+   Teléfono: las tablas conservan su forma de escritorio y se desplazan dentro
+   de su tarjeta (con sombras que avisan que hay más a los lados); la página
+   nunca se desplaza de lado.
+   ========================================================================== */
+@media (max-width: 768px) {
+  .app .zona-principal,
+  .app .contenido {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tabla-desplazable {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    border-radius: 12px;
+    background:
+      linear-gradient(90deg, #12141c 30%, rgba(18, 20, 28, 0)) left center / 44px 100% no-repeat local,
+      linear-gradient(270deg, #12141c 30%, rgba(18, 20, 28, 0)) right center / 44px 100% no-repeat local,
+      linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)) left center / 16px 100% no-repeat scroll,
+      linear-gradient(270deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)) right center / 16px 100% no-repeat scroll;
+  }
+
+  .tabla {
+    width: 100%;
+  }
+
+  /* Muchas columnas: se mantiene el ancho de escritorio y se desplaza. */
+  .tabla:has(th:nth-child(4)) {
+    min-width: 34rem;
+  }
+
+  .tabla:has(th:nth-child(6)) {
+    min-width: 46rem;
+  }
+
+  .tabla:has(th:nth-child(8)) {
+    min-width: 58rem;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: 0.65rem 0.8rem;
+  }
+
+  .tabla th {
+    white-space: nowrap;
+  }
+
+  .tabla td {
+    min-width: 5.5rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Casillas y botones de opción: tamaño propio (la regla general de los campos
+   de texto les daba ancho completo y descolocaba su etiqueta). */
+input[type='checkbox'],
+input[type='radio'] {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  min-height: 0;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  accent-color: #f05a24;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+label.opcion {
+  align-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+label.opcion input {
+  margin-top: 0;
+}
+
+/* Teléfono: los indicadores del panel van de dos en dos, como en escritorio. */
+@media (max-width: 520px) {
+  .dash-resumen,
+  .dashboard-principal .indicadores-inicio,
+  .indicadores-inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .dash-kpi,
+  .indicador {
+    padding: 0.9rem;
+  }
+
+  .dash-kpi h2,
+  .indicador h2 {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  .dash-kpi .valor,
+  .indicador .valor {
+    font-size: clamp(1.5rem, 7.5vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .indicador-icono {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .indicador .detalle,
+  .dash-chip {
+    font-size: 0.8rem;
+  }
+}
