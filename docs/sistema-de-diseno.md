@@ -12,6 +12,7 @@ El CSS se carga en este orden (`frontend/src/main.jsx`):
 | `estilos.css` | Estilos de cada pantalla (inicio de sesión, inicio, dashboard, seguimiento, etc.). Consume los tokens. |
 | `componentes.css` | Definición única de base, tarjetas, formularios, botones, tablas, mensajes, insignias, vacíos y esqueleto de carga. |
 | `navegacion.css` | Menú lateral, barra superior y marca. |
+| `cristal.css` | Capa de cristal (glasmorfismo): vidrio translúcido, halo que sigue al cursor, luces de fondo y animaciones de entrada. Se carga al final. |
 
 Regla de mantenimiento: **los colores y medidas se toman de `tokens.css`**; no se escriben valores sueltos en los componentes. El posicionamiento responsive del menú (fijo, plegable, panel móvil) vive solo en `estilos.css` dentro de sus `@media`; no debe repetirse en `navegacion.css`.
 
@@ -50,7 +51,8 @@ El texto blanco sobre el naranja de marca `#f05a24` tiene un contraste de 3,39:1
 - Mayúscula inicial en todos los títulos y etiquetas (sin texto en mayúsculas sostenidas).
 - Una sola elevación por elemento: borde para el contenido, sombra solo en lo que flota.
 - Sin texto con degradado, sin halos que sigan al cursor, sin barras de acento en tarjetas y sin elevar tarjetas que no se pueden pulsar.
-- Desenfoque de fondo solo en la zona de presentación del inicio de sesión.
+- Cristal (desenfoque de fondo) en tarjetas, indicadores, menú y barra superior de la zona autenticada, definido solo en `cristal.css`; en teléfonos el desenfoque es más ligero y sin soporte del navegador se usa la superficie sólida.
+- Halo de luz que sigue al cursor (`utils/resplandorPuntero.js`), solo con puntero fino y sin movimiento reducido.
 - Movimiento solo con `transform` y `opacity`, reducido o desactivado con `prefers-reduced-motion`.
 - Objetivos táctiles de 44 px en controles y en enlaces de los paneles con puntero táctil.
 
