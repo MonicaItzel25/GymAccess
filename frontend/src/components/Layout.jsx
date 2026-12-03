@@ -15,6 +15,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import PiePagina from './PiePagina';
+import BotonInstalar from './BotonInstalar';
 import MenuIcon from './MenuIcon';
 
 // Secciones del menú y roles de cada opción (solo interfaz; el backend valida
@@ -259,6 +260,7 @@ export default function Layout() {
             {usuario?.nombre}
             <small>{usuario?.rol}</small>
           </span>
+          <BotonInstalar />
           <button type="button" className="secundario" onClick={manejarCierre}>
             Cerrar sesión
           </button>
