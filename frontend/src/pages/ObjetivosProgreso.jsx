@@ -28,6 +28,7 @@ export default function ObjetivosProgreso() {
   const [idCliente, setIdCliente] = useState('');
   const [objetivos, setObjetivos] = useState([]);
   const [progresos, setProgresos] = useState([]);
+  const [rutina, setRutina] = useState(null); // rutina activa del cliente, si existe
   const [objetivo, setObjetivo] = useState(OBJETIVO_VACIO);
   const [progreso, setProgreso] = useState(PROGRESO_VACIO);
   const [editando, setEditando] = useState(null); // id del objetivo en edición
@@ -58,6 +59,7 @@ export default function ObjetivosProgreso() {
     setExito('');
     setObjetivos([]);
     setProgresos([]);
+    setRutina(null);
     setObjetivo(OBJETIVO_VACIO);
     setProgreso(PROGRESO_VACIO);
     setEditando(null);
@@ -74,6 +76,21 @@ export default function ObjetivosProgreso() {
       setProgresos(listaProgresos);
     } catch (e) {
       if (clienteActual.current === cliente) mostrarFallo(e);
+      return;
+    }
+    cargarRutina(cliente);
+  }
+
+  /** Rutina activa del cliente para señalar las zonas a trabajar. Es un apoyo
+   *  visual: si no se puede consultar, el panorama sigue sin ella. */
+  async function cargarRutina(cliente) {
+    try {
+      const rutinas = await api.listarRutinas(Number(cliente));
+      const activa = rutinas.find((fila) => fila.estado === 'activa');
+      const detalle = activa ? await api.obtenerRutina(activa.id_rutina) : null;
+      if (clienteActual.current === cliente) setRutina(detalle);
+    } catch {
+      if (clienteActual.current === cliente) setRutina(null);
     }
   }
 
@@ -87,6 +104,7 @@ export default function ObjetivosProgreso() {
     setIdCliente(cliente);
     setObjetivos([]);
     setProgresos([]);
+    setRutina(null);
     setObjetivo(OBJETIVO_VACIO);
     setProgreso(PROGRESO_VACIO);
     setEditando(null);
@@ -232,7 +250,7 @@ export default function ObjetivosProgreso() {
 
       {idCliente && !denegado && (
         <>
-          <PanoramaSeguimiento objetivos={objetivos} progresos={progresos} hoy={isoDay(new Date())} />
+          <PanoramaSeguimiento objetivos={objetivos} progresos={progresos} rutina={rutina} hoy={isoDay(new Date())} />
 
           <section className="tarjeta seguimiento">
             <h2>{editando ? 'Modificar objetivo' : 'Nuevo objetivo'}</h2>

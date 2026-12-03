@@ -6,6 +6,7 @@
 
 import ValorAnimado from './ValorAnimado';
 import { porcentaje } from './PanelProgreso';
+import CuerpoZonas from './CuerpoZonas';
 
 const MAX_ORBITA = 10;
 const MAX_PILDORAS = 6;
@@ -47,7 +48,7 @@ function nodosOrbita(objetivos) {
   });
 }
 
-export default function PanoramaSeguimiento({ objetivos, progresos, hoy }) {
+export default function PanoramaSeguimiento({ objetivos, progresos, hoy, rutina = null }) {
   const ordenados = [...objetivos].sort((a, b) =>
     (ORDEN_ESTADO[a.estado] ?? 3) - (ORDEN_ESTADO[b.estado] ?? 3)
     || dia(a.fecha_objetivo).localeCompare(dia(b.fecha_objetivo)));
@@ -119,6 +120,8 @@ export default function PanoramaSeguimiento({ objetivos, progresos, hoy }) {
               : `${alcanzados} de ${objetivos.length} objetivos alcanzados`}
           </figcaption>
         </figure>
+
+        <CuerpoZonas rutina={rutina} />
 
         <div className="panorama-derecha">
           <h3>Objetivos</h3>
