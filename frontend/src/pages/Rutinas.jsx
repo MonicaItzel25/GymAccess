@@ -293,7 +293,7 @@ export default function Rutinas() {
 
       <section className="tarjeta">
         <h1>Mis rutinas</h1>
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Cliente</th>
@@ -325,7 +325,7 @@ export default function Rutinas() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       {history && (

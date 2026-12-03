@@ -168,7 +168,7 @@ export default function Ejercicios() {
             </div>
           )}
         </div>
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Nombre</th>
@@ -201,7 +201,7 @@ export default function Ejercicios() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
     </>
   );

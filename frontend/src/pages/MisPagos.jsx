@@ -27,7 +27,7 @@ export default function MisPagos() {
       <section className="tarjeta">
         <h1>Mis adeudos</h1>
         {error && <div className="mensaje mensaje-error" role="alert">{error}</div>}
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Membresía</th>
@@ -55,12 +55,12 @@ export default function MisPagos() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       <section className="tarjeta">
         <h1>Mis pagos</h1>
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Monto</th>
@@ -84,7 +84,7 @@ export default function MisPagos() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
     </>
   );

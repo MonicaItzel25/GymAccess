@@ -21,7 +21,7 @@ export default function MisAccesos() {
     <section className="tarjeta">
       <h1>Mis accesos</h1>
       {error && <div className="mensaje mensaje-error" role="alert">{error}</div>}
-      <table className="tabla">
+      <div className="tabla-desplazable"><table className="tabla">
         <thead>
           <tr>
             <th>Fecha</th>
@@ -47,7 +47,7 @@ export default function MisAccesos() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }

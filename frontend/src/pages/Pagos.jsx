@@ -186,7 +186,7 @@ export default function Pagos() {
           </div>
         </div>
 
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Cliente</th>
@@ -214,7 +214,7 @@ export default function Pagos() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       {esAdmin && (
@@ -223,7 +223,7 @@ export default function Pagos() {
           <p className="etiqueta">
             Adeudo = precio acordado de la membresía − suma de pagos registrados (FR-018).
           </p>
-          <table className="tabla">
+          <div className="tabla-desplazable"><table className="tabla">
             <thead>
               <tr>
                 <th>Cliente</th>
@@ -251,7 +251,7 @@ export default function Pagos() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </section>
       )}
     </>

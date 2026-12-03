@@ -158,7 +158,7 @@ export default function TiposMembresia() {
 
       <section className="tarjeta">
         <h1>Tipos de membresía</h1>
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Nombre</th>
@@ -188,7 +188,7 @@ export default function TiposMembresia() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
     </>
   );

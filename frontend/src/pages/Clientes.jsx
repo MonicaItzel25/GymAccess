@@ -217,7 +217,7 @@ export default function Clientes() {
           )}
         </form>
 
-        <table className="tabla">
+        <div className="tabla-desplazable"><table className="tabla">
           <thead>
             <tr>
               <th>Nombre</th>
@@ -254,7 +254,7 @@ export default function Clientes() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       {privacyClient && (
