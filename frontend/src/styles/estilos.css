@@ -4451,3 +4451,21 @@ label.opcion input {
     font-size: 0.8rem;
   }
 }
+
+/* Restablecer contraseña (Usuarios): campo con botones de apoyo. */
+
+.fila-contrasena {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.fila-contrasena input {
+  flex: 1 1 14rem;
+  width: auto;
+}
+
+.fila-contrasena button {
+  margin: 0;
+}
