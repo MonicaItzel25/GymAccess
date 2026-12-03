@@ -7,6 +7,9 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import MenuIcon from './MenuIcon';
 import ValorAnimado from './ValorAnimado';
+import GraficaAccesos from './GraficaAccesos';
+import CalendarioAsistencia from './CalendarioAsistencia';
+import PanelProgreso, { porcentaje } from './PanelProgreso';
 
 // Mismo umbral que el indicador «por vencer» del dashboard.
 const DAYS_AHEAD = 7;
@@ -39,37 +42,6 @@ function monthlyAccesses(rows, now) {
       count: rows.filter((row) => String(row.fecha).startsWith(key)).length,
     };
   });
-}
-
-function AccessChart({ months }) {
-  const highest = Math.max(...months.map((m) => m.count));
-  // Escala entera y par, para que la línea media también sea un número entero.
-  const top = Math.max(2, highest + (highest % 2));
-  return (
-    <figure className="grafica-accesos">
-      <div className="grafica-cuerpo">
-        <div className="grafica-escala" aria-hidden="true">
-          <span>{top}</span>
-          <span>{top / 2}</span>
-          <span>0</span>
-        </div>
-        <ul className="grafica-barras" aria-label="Accesos por mes">
-          {months.map((m) => (
-            <li key={m.key} title={`${m.name}: ${m.count} accesos`}>
-              <div className="grafica-columna">
-                <span className="grafica-barra" style={{ height: `${(m.count / top) * 100}%` }}>
-                  {m.count > 0 && <b aria-hidden="true">{m.count}</b>}
-                </span>
-              </div>
-              <span className="grafica-mes" aria-hidden="true">{m.label}</span>
-              <span className="solo-lectores">{`${m.name}: ${m.count} accesos`}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <figcaption>Accesos registrados por mes</figcaption>
-    </figure>
-  );
 }
 
 function Panel({ title, to, link, className = '', children }) {
@@ -111,45 +83,75 @@ export default function InicioAdmin({ nombre }) {
       .sort((a, b) => a.fecha_fin.localeCompare(b.fecha_fin));
     const cards = [
       {
-        title: 'Clientes activos', icon: 'users', value: dashboard.clientes.activos,
+        tone: 1, title: 'Clientes activos', icon: 'users', value: dashboard.clientes.activos,
         detail: `${dashboard.clientes.totales} registrados`, to: '/clientes', link: 'Ver clientes',
       },
       {
-        title: 'Membresías por vencer', icon: 'card', value: dashboard.membresias.porVencer,
+        tone: 2, title: 'Membresías por vencer', icon: 'card', value: dashboard.membresias.porVencer,
         detail: `En los próximos ${DAYS_AHEAD} días`, to: '/membresias', link: 'Ver membresías',
       },
       {
-        title: 'Ingresos del mes', icon: 'cash', value: money.format(dashboard.pagos.ingresos),
+        tone: 3, title: 'Ingresos del mes', icon: 'cash', value: money.format(dashboard.pagos.ingresos),
         detail: `Adeudos: ${money.format(dashboard.pagos.adeudosPendientes)}`,
         to: '/reportes', link: 'Ver reportes',
       },
       {
-        title: 'Accesos de hoy', icon: 'list',
+        tone: 4, title: 'Accesos de hoy', icon: 'list',
         value: accesses.filter((a) => String(a.fecha).startsWith(today)).length,
         detail: 'Intentos registrados', to: '/accesos', link: 'Ver accesos',
       },
     ];
 
+    const month = isoDay(now).slice(0, 7);
+    const monthRows = accesses.filter((a) => String(a.fecha).startsWith(month));
+    const authorized = monthRows.filter((a) => a.resultado === 'autorizado').length;
+    const todayCount = cards[3].value;
+    const income = Number(dashboard.pagos.ingresos) || 0;
+    const debts = Number(dashboard.pagos.adeudosPendientes) || 0;
+    const progress = [
+      {
+        etiqueta: 'Clientes activos',
+        texto: `${dashboard.clientes.activos} de ${dashboard.clientes.totales}`,
+        porcentaje: porcentaje(dashboard.clientes.activos, dashboard.clientes.totales),
+        nota: 'Del total de clientes registrados',
+      },
+      {
+        etiqueta: 'Accesos autorizados',
+        texto: `${authorized} de ${monthRows.length}`,
+        porcentaje: porcentaje(authorized, monthRows.length),
+        nota: 'Intentos de este mes',
+      },
+      {
+        etiqueta: 'Pagos cobrados',
+        texto: `${money.format(income)} de ${money.format(income + debts)}`,
+        porcentaje: porcentaje(income, income + debts),
+        nota: 'Ingresos del mes frente a adeudos pendientes',
+      },
+    ];
+
     content = (
       <>
-        <div className="indicadores-inicio">
-          {cards.map((card) => (
-            <article className="tarjeta indicador" key={card.title}>
-              <span className="indicador-icono"><MenuIcon name={card.icon} /></span>
-              <h2>{card.title}</h2>
-              <p className="valor"><ValorAnimado valor={card.value} /></p>
-              <p className="detalle">{card.detail}</p>
-              <Link to={card.to}>{card.link}</Link>
-            </article>
-          ))}
-        </div>
+        <div className="dashboard-principal">
+          <div className="indicadores-inicio">
+            {cards.map((card) => (
+              <article className="tarjeta indicador" key={card.title}>
+                <span className={`indicador-icono tono-${card.tone}`}><MenuIcon name={card.icon} /></span>
+                <h2>{card.title}</h2>
+                <p className="valor"><ValorAnimado valor={card.value} /></p>
+                <p className="detalle">{card.detail}</p>
+                <Link to={card.to}>{card.link}</Link>
+              </article>
+            ))}
+          </div>
 
-        <div className="paneles-inicio">
-          <Panel title="Accesos de los últimos meses" className="panel-grafica">
-            <AccessChart months={monthlyAccesses(accesses, now)} />
-          </Panel>
+          <div className="fila-grafica">
+            <Panel title="Accesos de los últimos meses" className="panel-grafica">
+              <GraficaAccesos months={monthlyAccesses(accesses, now)} />
+            </Panel>
+            <PanelProgreso titulo="Progreso del gimnasio" items={progress} />
+          </div>
 
-          <div className="columna-inicio">
+          <div className="paneles-inicio">
             <Panel title="Últimos accesos" to="/accesos" link="Ver todos">
               {accesses.length === 0 ? <p className="panel-vacio">Aún no hay accesos registrados.</p> : (
                 <ul className="lista-inicio">
@@ -191,15 +193,38 @@ export default function InicioAdmin({ nombre }) {
             </Panel>
           </div>
         </div>
+
+        <aside className="dashboard-lateral" aria-label="Resumen de la cuenta y asistencia">
+          <section className="tarjeta perfil-resumen" aria-label="Resumen de la cuenta">
+            <span className="perfil-avatar" aria-hidden="true">
+              {String(nombre || '?').trim().charAt(0).toUpperCase()}
+            </span>
+            <p className="perfil-nombre">{nombre}</p>
+            <p className="perfil-rol">Administrador</p>
+            <dl className="perfil-datos">
+              <div><dt>Clientes</dt><dd>{dashboard.clientes.activos}</dd></div>
+              <div><dt>Hoy</dt><dd>{todayCount}</dd></div>
+              <div><dt>Por vencer</dt><dd>{dashboard.membresias.porVencer}</dd></div>
+            </dl>
+          </section>
+          <CalendarioAsistencia now={now} accesses={accesses} />
+        </aside>
       </>
     );
   }
 
   return (
-    <div className="inicio-admin">
+    <div className="inicio-admin dashboard-admin">
       <section className="tarjeta bienvenida">
-        <h1>Hola, {nombre}</h1>
-        <p className="subtitulo">{longDate(now)}</p>
+        <div>
+          <h1>Hola, {nombre}</h1>
+          <p className="subtitulo">{longDate(now)}</p>
+        </div>
+        <nav className="acciones-rapidas" aria-label="Acciones rápidas">
+          <Link to="/autorizar-ingreso">Autorizar ingreso</Link>
+          <Link to="/pagos">Registrar pago</Link>
+          <Link to="/clientes">Clientes</Link>
+        </nav>
       </section>
 
       {error && (
