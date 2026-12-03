@@ -1,6 +1,6 @@
 # Matriz de pruebas y evidencias (US-S6-06)
 
-**Fecha**: 1 de diciembre de 2026. «Producción»: sistema publicado, solo lectura. «Local»: `gym_db_pruebas` o copia limpia.
+**Fecha**: 1 de diciembre de 2026; CP-17 y la comprobación final, 3 de diciembre de 2026. «Producción»: sistema publicado, solo lectura. «Local»: `gym_db_pruebas` o copia limpia.
 
 | ID | Prueba | Entorno | Evidencia | Resultado |
 |---|---|---|---|---|
@@ -20,20 +20,20 @@
 | CP-14 | Migraciones sobre base vacía | Producción | La base se creó vacía el 29 nov y se migró en orden hasta la 010 | Aprobado |
 | CP-15 | Crear respaldo | Producción (lectura) | 20 tablas, 94 filas | Aprobado |
 | CP-16 | Restaurar en entorno aislado | Local | 20 de 20 tablas con las mismas filas; base temporal eliminada | Aprobado |
-| CP-17 | Permisos del usuario de conexión | Producción | La aplicación usa el usuario administrador | **No aprobado** (S-10) |
+| CP-17 | Permisos del usuario de conexión | Producción | La aplicación usa el usuario de permisos mínimos `gym_app` (el script `crear-usuario-app` comprueba que no puede cambiar la estructura). El 3 de diciembre, el responsable editó el teléfono de un cliente en el sistema publicado y el dato se conservó tras recargar | Aprobado (S-10) |
 | CP-18 | Producción independiente | Producción | Base en la nube con TLS; no usa bases locales | Aprobado |
 
 ## Regresión
 
 | Suite | Resultado |
 |---|---|
-| Backend (63 archivos) | 744 de 744 |
-| Frontend (29 archivos) | 228 de 228 |
+| Backend (66 archivos) | 765 de 765 (3 de diciembre) |
+| Frontend (44 archivos) | 341 de 341 (3 de diciembre) |
 | Copia limpia: instalar, compilar y arrancar | Correcto |
 
 ## Resumen
 
-17 aprobadas y 1 no aprobada (CP-17, hasta cambiar el usuario).
+18 aprobadas y ninguna pendiente.
 
 ## Comprobación posterior a la publicación (1 de diciembre)
 
@@ -41,4 +41,4 @@
 - Encabezados de seguridad presentes y sin anuncio de la tecnología del servidor.
 - Límite de inicio de sesión: la solicitud 20 de la ráfaga respondió 429.
 - Rutas protegidas sin sesión: 401. Modelos faciales: 200.
-- Falta confirmar un inicio de sesión real con la versión nueva.
+- Inicio de sesión real con la versión nueva y guardado de un cliente confirmados por el responsable el 3 de diciembre de 2026.

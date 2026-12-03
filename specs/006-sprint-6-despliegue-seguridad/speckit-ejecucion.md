@@ -11,18 +11,18 @@
 | 5 | `speckit.tasks` | 22 tareas |
 | 6 | `speckit.analyze` | Antes de implementar; sin hallazgos críticos |
 | 7 | `speckit.checklist` | Requisitos y seguridad; la de seguridad queda sin marcar para quien revisa |
-| 8 | `speckit.implement` | 17 de 22 tareas. Se continuó con la lista de seguridad sin revisar |
-| 9 | `speckit.converge` | Pendiente respecto de los requisitos: FR-009 (T011) y FR-014 (T017 a T019); ya tienen tarea, no se agregaron otras |
+| 8 | `speckit.implement` | 20 de 22 tareas al 3 de diciembre (faltan T017 y T019). Se continuó con la lista de seguridad sin revisar |
+| 9 | `speckit.converge` | FR-009 (T011) cumplido. Pendiente FR-014: T017 y T019; ya tienen tarea, no se agregaron otras |
 | 10 | `speckit.taskstoissues` | Pendiente de autorización |
 
 No hay `.specify/extensions.yml`, así que no hubo hooks.
 
 ## Pendiente
 
-| Tarea | Requiere |
+| Tarea | Estado |
 |---|---|
-| T011 Usuario de permisos mínimos | Autorización y cambio en Render |
-| T016 Publicar y comprobar | Autorización |
-| T017 Documentos, Jira y Notion | Después de publicar |
-| T018 Cuentas de demostración | Responsable |
-| T019 Video | Responsable |
+| T011 Usuario de permisos mínimos | Hecha (3 de diciembre) |
+| T016 Publicar y comprobar | Hecha (3 de diciembre) |
+| T017 Documentos, Jira y Notion | Documentos al día; faltan Jira y Notion |
+| T018 Cuentas de demostración | Hecha (3 de diciembre); el PDF con credenciales queda fuera del repositorio |
+| T019 Video | Pendiente del responsable |
