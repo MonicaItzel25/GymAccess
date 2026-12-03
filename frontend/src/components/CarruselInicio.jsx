@@ -4,20 +4,21 @@
 // diapositiva facial es una demostración, nunca un resultado real (FR-028).
 
 import { useEffect, useState } from 'react';
+import { ESCENAS } from './EscenasInicio';
 
 export const SLIDES = [
   {
-    image: '/img/inicio/rutinas.svg',
+    escena: 'holograma',
     title: 'Rutinas a tu medida',
     text: 'Tu entrenador arma tu plan y lo ajusta contigo.',
   },
   {
-    image: '/img/inicio/entrenadores.svg',
+    escena: 'corredor',
     title: 'Entrenadores que te acompañan',
     text: 'Registra tus objetivos y sigue tu progreso.',
   },
   {
-    image: '/img/inicio/acceso.svg',
+    escena: 'rostro',
     title: 'Acceso con reconocimiento facial',
     text: 'Entra sin contacto, con tu consentimiento.',
     note: 'Demostración visual — no es una verificación real',
@@ -63,7 +64,7 @@ export default function CarruselInicio() {
             className={`diapositiva${index === active ? ' activa' : ''}`}
             aria-hidden={index !== active}
           >
-            <img src={slide.image} alt="" />
+            {slide.escena ? (() => { const Escena = ESCENAS[slide.escena]; return <Escena />; })() : <img src={slide.image} alt="" />}
             <figcaption>
               <strong>{slide.title}</strong>
               <span>{slide.text}</span>
