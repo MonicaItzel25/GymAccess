@@ -275,4 +275,31 @@ describe('Pantalla de objetivos y progreso', () => {
     expect(await screen.findByRole('alert')).toBeTruthy();
     expect(screen.getByRole('alert').textContent).toContain('valor o un avance');
   });
+
+  it('test_senala_en_el_cuerpo_las_zonas_de_la_rutina_activa_del_cliente', async () => {
+    api.listarRutinas = vi.fn().mockResolvedValue([
+      { id_rutina: 9, estado: 'inactiva' },
+      { id_rutina: 10, estado: 'activa' },
+    ]);
+    api.obtenerRutina = vi.fn().mockResolvedValue({
+      id_rutina: 10, nombre: 'Fuerza base',
+      ejercicios: [{ nombre: 'Press', grupo_muscular: 'Pecho' }, { nombre: 'Sentadilla', grupo_muscular: 'Pierna' }],
+    });
+    pintar();
+    fireEvent.change(await screen.findByLabelText('Cliente'), { target: { value: '21' } });
+
+    expect(await screen.findByText('Rutina activa: Fuerza base')).toBeTruthy();
+    expect(api.listarRutinas).toHaveBeenCalledWith(21);
+    expect(api.obtenerRutina).toHaveBeenCalledWith(10);
+    expect(screen.getByRole('list', { name: 'Zonas que trabaja la rutina activa' }).textContent).toContain('Pecho');
+  });
+
+  it('test_si_no_se_puede_consultar_la_rutina_el_panorama_sigue_sin_zonas', async () => {
+    api.listarRutinas = vi.fn().mockRejectedValue(new Error('fallo'));
+    pintar();
+    fireEvent.change(await screen.findByLabelText('Cliente'), { target: { value: '21' } });
+
+    expect(await screen.findByText('Sin rutina activa: no hay zonas por trabajar.')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
 });
