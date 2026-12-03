@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Sistema de diseño de GymAccess · tokens
+   Fuente única de colores, tipografía, espaciado, radios, elevación y
+   movimiento. Todo el CSS de la aplicación debe consumir estas variables; no se
+   escriben colores ni medidas sueltas en los componentes.
+   Contraste verificado (WCAG 2.2 AA) sobre --fondo, --superficie y --superficie-2.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Superficies (de lo más lejano a lo más cercano) --- */
+  --fondo: #0a0b0e;
+  --superficie: #0f1117;
+  --superficie-2: #171a23;
+  --superficie-3: #1f2330;
+  --borde: #232734;
+  --borde-fuerte: #2b3140;
+
+  /* --- Texto (cada uno ≥ 4,5:1 sobre las superficies) --- */
+  --texto-fuerte: #f5f7fa; /* títulos y valores */
+  --texto: #e4e7eb;        /* cuerpo */
+  --texto-2: #cbd2d9;      /* apoyo */
+  --texto-3: #9aa5b1;      /* secundario y ayudas */
+
+  /* --- Marca --- */
+  --marca: #f05a24;           /* acentos: íconos, bordes, foco, enlaces grandes */
+  --marca-clara: #ff8a5c;     /* enlaces y texto de acento sobre fondo oscuro */
+  --marca-roja: #ff3b2f;
+  --marca-tinte: rgba(240, 90, 36, 0.14);
+  --marca-tinte-fuerte: rgba(240, 90, 36, 0.24);
+  --boton: #d4440d;           /* relleno de botón con texto blanco: 4,53:1 */
+  --boton-hover: #c2410c;     /* 5,18:1 */
+  --blanco: #ffffff;
+
+  /* --- Estados --- */
+  --ok: #34d399;
+  --ok-tinte: rgba(52, 211, 153, 0.14);
+  --aviso: #fbbf24;
+  --aviso-tinte: rgba(251, 191, 36, 0.14);
+  --error: #f87171;
+  --error-tinte: rgba(248, 113, 113, 0.14);
+  --info: #60a5fa;
+  --info-tinte: rgba(96, 165, 250, 0.14);
+  --neutro: #9aa5b1;
+  --neutro-tinte: rgba(154, 165, 177, 0.14);
+
+  /* --- Tipografía --- */
+  --fuente-titulo: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --fuente-texto: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Escala modular (1,25): 14 · 16 · 18 · 22 · 28 · 36 · 48 */
+  --t-1: 0.875rem;
+  --t-2: 1rem;
+  --t-3: 1.125rem;
+  --t-4: 1.375rem;
+  --t-5: 1.75rem;
+  --t-6: 2.25rem;
+  --t-7: 3rem;
+  --interlineado: 1.55;
+
+  /* --- Espaciado (rejilla de 4 px) --- */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+
+  /* --- Radios --- */
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --r-pildora: 999px;
+
+  /* --- Elevación: borde para el contenido, sombra solo para lo que flota --- */
+  --sombra-flotante: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  /* --- Controles --- */
+  --alto-control: 2.75rem;        /* 44 px: objetivo táctil cómodo */
+  --alto-control-compacto: 2.25rem; /* 36 px: tablas con puntero fino */
+  --anillo-foco: 0 0 0 3px rgba(240, 90, 36, 0.45);
+
+  /* --- Movimiento --- */
+  --curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-rapido: 0.15s;
+  --t-medio: 0.25s;
+  --ancho-menu: clamp(272px, 17vw, 340px);
+}

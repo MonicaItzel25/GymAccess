@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
+import EstadoBadge from '../components/EstadoBadge';
 
 /** Motivos sugeridos para un rechazo (catálogo del backend, research R10). */
 const MOTIVOS_SUGERIDOS = ['identidad no verificable', 'membresia no vigente'];
@@ -127,7 +128,7 @@ export default function AutorizarIngreso() {
                 <tbody>
                   {membresias.map((m) => (
                     <tr key={m.id_membresia}>
-                      <td>{m.estado}</td>
+                      <td><EstadoBadge valor={m.estado} /></td>
                       <td>{m.fecha_inicio}</td>
                       <td>{m.fecha_fin}</td>
                     </tr>

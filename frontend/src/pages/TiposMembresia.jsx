@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
+import EstadoBadge from '../components/EstadoBadge';
 
 const FORMULARIO_INICIAL = {
   nombre: '',
@@ -181,7 +182,7 @@ export default function TiposMembresia() {
                 <td>{t.descripcion || '—'}</td>
                 <td>{t.duracion} días</td>
                 <td>${t.precio}</td>
-                <td>{t.estado}</td>
+                <td><EstadoBadge valor={t.estado} /></td>
                 <td>
                   <button type="button" onClick={() => prepararEdicion(t)}>Modificar</button>
                 </td>

@@ -4,6 +4,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
+import EstadoBadge from '../components/EstadoBadge';
 
 const ROLES = ['administrador', 'recepcionista', 'entrenador', 'cliente'];
 
@@ -156,7 +157,7 @@ export default function Usuarios() {
                     ))}
                   </select>
                 </td>
-                <td>{usuario.estado}</td>
+                <td><EstadoBadge valor={usuario.estado} /></td>
                 <td>
                   <button
                     type="button"
