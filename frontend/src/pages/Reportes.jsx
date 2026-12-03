@@ -11,6 +11,8 @@ const catalog = (name, label, source) => ({ name, label, type: 'select', source 
 const REPORTS = {
   pagos: {
     label: 'Pagos', path: 'financieros/pagos',
+    // La descarga de pagos es una factura en PDF; los demás reportes siguen en Word.
+    format: 'pdf',
     filters: [
       catalog('cliente', 'Cliente', 'clients'),
       { name: 'membresia', label: 'Número de membresía', type: 'number' },
@@ -131,7 +133,7 @@ export default function Reportes() {
     setError('');
     setBusy('download');
     try {
-      await api.descargarReporte(definition.path, query);
+      await api.descargarReporte(definition.path, query, definition.format ?? 'docx');
     } catch (e) {
       setError(e.message);
     } finally {
@@ -200,7 +202,7 @@ export default function Reportes() {
           </button>
           {report && (
             <button type="button" className="secundario" onClick={download} disabled={busy !== ''}>
-              {busy === 'download' ? 'Generando…' : 'Descargar Word'}
+              {busy === 'download' ? 'Generando…' : (definition.format === 'pdf' ? 'Descargar PDF' : 'Descargar Word')}
             </button>
           )}
         </div>

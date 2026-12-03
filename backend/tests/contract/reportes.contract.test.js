@@ -222,6 +222,7 @@ describe('Reportes', () => {
     `/financieros/pagos?${MARZO}`, '/financieros/adeudos', `/financieros/pagos/docx?${MARZO}`,
     '/financieros/adeudos/docx', `/operativos/clientes?${MARZO}`,
     `/operativos/membresias/docx?${MARZO}`, `/operativos/accesos?${MARZO}`,
+    `/financieros/pagos/pdf?${MARZO}`,
   ];
 
   it.each(['recepcion', 'entrenador', 'cliente'])('test_deniega_todos_los_reportes_al_rol_%s', async (rol) => {
@@ -249,6 +250,28 @@ describe('Reportes', () => {
     ]) expect(texto).toContain(esperado);
     expect(texto).not.toContain('$50.00');
     expect(texto).not.toContain('ana-rep@prueba.com');
+  });
+
+  it('test_descarga_la_factura_de_pagos_en_pdf', async () => {
+    const r = await descargar(`/financieros/pagos/pdf?${MARZO}&metodo_pago=efectivo`);
+
+    expect(r.status).toBe(200);
+    expect(r.headers['content-type']).toBe('application/pdf');
+    expect(r.headers['content-disposition'])
+      .toBe('attachment; filename="factura-pagos-2026-03-01-2026-03-31.pdf"');
+    expect(r.headers['cache-control']).toBe('no-store');
+    expect(r.headers['x-content-type-options']).toBe('nosniff');
+    expect(r.body.subarray(0, 5).toString()).toBe('%PDF-');
+  });
+
+  it('test_el_pdf_exige_periodo_y_valida_los_filtros', async () => {
+    expect((await pedir('/financieros/pagos/pdf')).status).toBe(400);
+    expect((await pedir(`/financieros/pagos/pdf?${MARZO}&estado=otro`)).status).toBe(400);
+  });
+
+  it('test_solo_el_reporte_de_pagos_tiene_version_pdf', async () => {
+    expect((await pedir('/financieros/adeudos/pdf')).status).toBe(404);
+    expect((await pedir(`/operativos/clientes/pdf?${MARZO}`)).status).toBe(404);
   });
 
   it('test_el_word_de_adeudos_se_identifica_como_fotografia_actual', async () => {

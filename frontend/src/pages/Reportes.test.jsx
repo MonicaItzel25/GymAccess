@@ -63,12 +63,24 @@ describe('Pantalla de reportes', () => {
     cambiar('Cliente', '4');
     consultar();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Descargar Word' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Descargar PDF' }));
 
     expect(api.descargarReporte).toHaveBeenCalledWith(
-      'financieros/pagos', { desde: '2026-11-01', hasta: '2026-11-30', cliente: '4' }
+      'financieros/pagos', { desde: '2026-11-01', hasta: '2026-11-30', cliente: '4' }, 'pdf'
     );
-    await screen.findByRole('button', { name: 'Descargar Word' });
+    await screen.findByRole('button', { name: 'Descargar PDF' });
+  });
+
+  it('test_adeudos_sigue_descargandose_en_word', async () => {
+    api.descargarReporte.mockResolvedValue();
+    render(<Reportes />);
+    cambiar('Reporte', 'adeudos');
+    consultar();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Descargar Word' }));
+
+    expect(api.descargarReporte).toHaveBeenCalledWith('financieros/adeudos', {}, 'docx');
+    expect(screen.queryByRole('button', { name: 'Descargar PDF' })).toBeNull();
   });
 
   it('test_cambiar_un_filtro_descarta_el_resultado_y_la_descarga', async () => {
@@ -79,7 +91,7 @@ describe('Pantalla de reportes', () => {
     cambiar('Estado', 'pagado');
 
     expect(screen.queryByRole('table')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Descargar Word' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Descargar PDF' })).toBeNull();
   });
 
   it('test_adeudos_no_pide_periodo', async () => {
