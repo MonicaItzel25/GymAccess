@@ -23,6 +23,6 @@ No hay `.specify/extensions.yml`, así que no hubo hooks.
 |---|---|
 | T011 Usuario de permisos mínimos | Hecha (3 de diciembre) |
 | T016 Publicar y comprobar | Hecha (3 de diciembre) |
-| T017 Documentos, Jira y Notion | Documentos al día; faltan Jira y Notion |
+| T017 Documentos, Jira y Notion | Hecho el 6 de diciembre: documentos, Jira y Notion al día |
 | T018 Cuentas de demostración | Hecha (3 de diciembre); el PDF con credenciales queda fuera del repositorio |
 | T019 Video | Pendiente del responsable |

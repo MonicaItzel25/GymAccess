@@ -267,7 +267,8 @@ description: "Lista de tareas para la implementación del Sprint 2"
 - [X] T064 [US10] Crear `frontend/src/pages/Inicio.jsx`: bienvenida con el nombre del usuario del `AuthContext` y tarjetas de estadísticas con datos REALES de los endpoints existentes por rol (contrato §3, research.md R7), con estados vacíos y errores comprensibles (FR-042, FR-044)
 - [X] T065 [US10] Actualizar `frontend/src/App.jsx`: la ruta `/` renderiza `Inicio.jsx` para usuarios autenticados conservando intactas todas las rutas, validaciones y mensajes existentes (FR-043, escenario US-S2-10.3)
 - [X] T066 [US10] Agregar los estilos del rediseño (tema oscuro con acento naranja `#f05a24`, fondo `#0a0b0e`) respetando `prefers-reduced-motion` y sin desbordamientos horizontales hasta 768 px, en los archivos de estilo existentes del frontend (FR-044, constitución § Diseño visual)
-- [ ] T067 [US10] Ejecutar `npm test` en `frontend/` y una prueba manual de humo: login, usuarios, clientes, membresías, pagos y accesos siguen operativos con el mismo comportamiento (FR-043)
+- [X] T067 [US10] Ejecutar `npm test` en `frontend/` y una prueba manual de humo: login, usuarios, clientes, membresías, pagos y accesos siguen operativos con el mismo comportamiento (FR-043)
+  _(Prueba de humo de API (12 de 12) y de interfaz con los cuatro roles (17 de 17) y suites completas el 2026-12-06; ver `validacion-manual.md`.)_
 
 **Punto de control**: interfaz unificada sin regresiones funcionales
 

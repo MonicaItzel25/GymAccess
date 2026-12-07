@@ -140,7 +140,8 @@ privada exige credenciales de nuevo y que `localStorage` queda limpio.
 ### Implementación para la historia 2
 
 - [X] T013 [US2] Verificar en `frontend/src/context/AuthContext.jsx` que la acción de cerrar sesión elimina `token` y `usuario` de `localStorage` y restablece el estado; ajustar solo si se detecta el hueco (FR-008)
-- [ ] T014 [P] [US2] Verificar o ampliar las pruebas de `frontend/src/services/api.test.js` para cubrir el cierre: sin token en `localStorage` la petición privada no envía cabecera `Authorization` y la aplicación exige autenticación de nuevo
+- [X] T014 [P] [US2] Verificar o ampliar las pruebas de `frontend/src/services/api.test.js` para cubrir el cierre: sin token en `localStorage` la petición privada no envía cabecera `Authorization` y la aplicación exige autenticación de nuevo
+  _(Cubierto por la prueba «tras cerrar sesión, una petición privada no envía Authorization y exige autenticación de nuevo» de `api.test.js`; verificada el 2026-12-06.)_
 - [X] T015 [US2] Ejecutar manualmente el escenario A9 del `quickstart.md` (cerrar sesión, navegar a ruta privada, sin rastros del usuario anterior) y dejar constancia del resultado
 
 **Checkpoint**: el ciclo completo de autenticación (inicio + cierre) queda demostrado.
@@ -223,7 +224,8 @@ comporta idéntico al previo.
 - [X] T026 [US6] Implementar los estilos del rediseño en `frontend/src/styles/estilos.css`: distribución 50/50 en escritorio, fondo `#0a0b0e`, formulario sobre `#0f1117`, acentos `#f05a24`, ocultación del panel de presentación a ≤768 px con formulario centrado sin desbordamiento horizontal desde 320 px, estados de foco visibles y bloque `@media (prefers-reduced-motion: reduce)` que desactive animaciones (FR-027, FR-030, FR-031, FR-032)
 - [X] T027 [US6] Reescribir `frontend/src/pages/Login.jsx`: panel izquierdo con marca, título principal con resaltado naranja, tarjeta compacta de reconocimiento facial con estado visual **marcada como demostrativa** (nunca como resultado real) y puntos indicadores; formulario con correo, contraseña, control mostrar/ocultar contraseña, botón de envío y enlace de soporte cuyo texto no invente URLs; conservar campos, validaciones, llamadas a `api.js`, manejo de sesión y mensajes de error idénticos (FR-028, FR-029, FR-033)
 - [X] T028 [US6] Agregar las pruebas del componente en `frontend/src/pages/Login.test.jsx` (Vitest + React Testing Library): alterno de visibilidad de la contraseña, presencia del panel oculto en viewport ≤768 px, orden de tabulación y existencia de la media query `prefers-reduced-motion` (escribirlas primero y verificar que fallan)
-- [ ] T029 [US6] Ejecutar `npm test` en `frontend/` dejando en verde `Login.test.jsx` y `api.test.js`, y verificar manualmente los escenarios R1–R7 del `quickstart.md` (SC-007, FR-033)
+- [X] T029 [US6] Ejecutar `npm test` en `frontend/` dejando en verde `Login.test.jsx` y `api.test.js`, y verificar manualmente los escenarios R1–R7 del `quickstart.md` (SC-007, FR-033)
+  _(Suites en verde y R1–R7 verificados en navegador el 2026-12-06; ver `validacion-manual.md`.)_
 
 **Checkpoint**: el rediseño queda entregado sin alterar el comportamiento probado.
 
@@ -233,10 +235,14 @@ comporta idéntico al previo.
 
 **Propósito**: validación integral y cierre documental.
 
-- [ ] T030 [P] Ejecutar y registrar los escenarios manuales del `quickstart.md` (A1–A9, U1–U8, C1–C8, R1–R7, E1–E3) en el entorno local — la aplicación con `DB_NAME=gym_db_pruebas` garantizada (ver T009) — verificando códigos exactos: 401 `correo o contraseña incorrectos`, bloqueo `409`, `404` en `DELETE`, auditoría visible y alcance SC-008 intacto (endpoints de Sprint 2 sin cambios)
-- [ ] T031 [P] Ejecutar las suites completas `npm test` en `backend/` y en `frontend/` (con la cadena de `gym_db_pruebas` verificada, ver T008) y dejarlas en verde (SC-005)
-- [ ] T032 Actualizar `specs/001-sprint1-base-auth/estado-repositorio.md` marcando como ejecutados los ajustes A1 (consolidación), A8 (mensaje), A10 (último administrador), A11 (auditoría), A12 (rediseño) y A15 (vínculo), con fecha y nota de verificación
-- [ ] T033 Realizar commits incrementales por tarea o grupo lógico usando Conventional Commits con la descripción en español (ej.: `feat(auth): usar el mensaje exacto de credenciales incorrectas`), sin incluir `.env`, `.env.test` ni datos de credenciales
+- [X] T030 [P] Ejecutar y registrar los escenarios manuales del `quickstart.md` (A1–A9, U1–U8, C1–C8, R1–R7, E1–E3) en el entorno local — la aplicación con `DB_NAME=gym_db_pruebas` garantizada (ver T009) — verificando códigos exactos: 401 `correo o contraseña incorrectos`, bloqueo `409`, `404` en `DELETE`, auditoría visible y alcance SC-008 intacto (endpoints de Sprint 2 sin cambios)
+  _(A1–A9, U1–U8, C1–C8 y R1–R7 ejecutados; E1 y E3 actualizados al estado actual; ver `validacion-manual.md`, 2026-12-06.)_
+- [X] T031 [P] Ejecutar las suites completas `npm test` en `backend/` y en `frontend/` (con la cadena de `gym_db_pruebas` verificada, ver T008) y dejarlas en verde (SC-005)
+  _(Backend 765/765 y frontend 341/341 el 2026-12-06.)_
+- [X] T032 Actualizar `specs/001-sprint1-base-auth/estado-repositorio.md` marcando como ejecutados los ajustes A1 (consolidación), A8 (mensaje), A10 (último administrador), A11 (auditoría), A12 (rediseño) y A15 (vínculo), con fecha y nota de verificación
+  _(Ajustes ya marcados como ejecutados el 2026-10-15 en `estado-repositorio.md`; reverificados el 2026-12-06.)_
+- [X] T033 Realizar commits incrementales por tarea o grupo lógico usando Conventional Commits con la descripción en español (ej.: `feat(auth): usar el mensaje exacto de credenciales incorrectas`), sin incluir `.env`, `.env.test` ni datos de credenciales
+  _(Commits con Conventional Commits en español; el historial no contiene `.env` ni `.env.test`, verificado el 2026-12-06.)_
 
 ---
 

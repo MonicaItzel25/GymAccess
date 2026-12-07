@@ -3,7 +3,9 @@
 Registro de los escenarios manuales del `quickstart.md` ejecutados contra la pila
 real en ejecución (backend `127.0.0.1:3001` **sin `--watch`**, base **`gym_db_pruebas`**
 con `DB_NAME` fijada en el entorno del proceso; `gym_db` intacta). Fecha de esta
-tanda: **2026-10-15** (T030).
+tanda: **2026-10-15** (T030). Las verificaciones que habían quedado pendientes (A5, R1–R7 y
+el recorrido visual) se ejecutaron el **2026-12-06**; ver la sección «Cierre de
+pendientes (2026-12-06)» al final.
 
 > **Metodología**: los escenarios de API se ejecutaron reproduciendo exactamente
 > las llamadas que haría un cliente HTTP (scripts temporales de Node 20 con
@@ -26,7 +28,7 @@ tanda: **2026-10-15** (T030).
 | A2 | **PASA** | Contraseña incorrecta → 401 con mensaje exacto `correo o contraseña incorrectos` (ajuste A8 verificado). |
 | A3 | **PASA** | Correo inexistente → 401 con el mismo mensaje que A2 (sin revelar existencia). |
 | A4 | **PASA** | Cuenta existente dedicada (`a4-bloqueo@prueba.com`): fallo previo equivalente a A2 y cinco repeticiones con el mismo correo — fallos 1–5 → 401 con mensaje genérico (el quinto **activa** el bloqueo, FR-004 y escenario 4 del spec), **quinta repetición → 409** `Cuenta bloqueada temporalmente por intentos fallidos` e intento inmediato posterior **con la contraseña correcta → 409**. Variante A4b con correo inexistente (`fantasma-bloqueo2@prueba.com`): comportamiento idéntico → el bloqueo no revela si la cuenta existe. |
-| A5 | **PENDIENTE** | Requiere la espera de 15 minutos (el bloqueo usa `Date.now()` en memoria; no hay reloj de prueba). `a4-bloqueo@prueba.com` quedó bloqueado a las ~14:32 de 2026-10-15; se reintentará con credenciales válidas al cierre de esta tanda y se actualizará esta fila. |
+| A5 | **PASA** (2026-12-06) | Tras cinco fallos la cuenta queda bloqueada; con un reloj de prueba adelantado 16 minutos (`Date.now()` sustituido en el proceso de la prueba) el inicio de sesión con credenciales válidas responde 200 y el contador se reinicia. Ver «Cierre de pendientes». |
 | A6 | **PASA** | Cuenta `inactivo` con contraseña correcta → 401 con el mismo mensaje genérico (se niega sin revelar el estado). |
 | A7 | **PASA** | `  ADMIN@MANUAL.COM  ` (espacios y mayúsculas) → 200: la normalización funciona. |
 | A8 | **PASA** | Token firmado con el secreto real y expiración `-1h` → 401 en `GET /api/auth/me`; se exige autenticación de nuevo. |
@@ -68,11 +70,12 @@ tanda: **2026-10-15** (T030).
 | C7 | **PASA** | Registro de cliente `inactivo` con cuenta `activa` → login 200 y `GET /api/clientes/mio` 200 con `estado: inactivo` (regla Sprint 1). |
 | C8 | **PASA** | Cliente sin cuenta → 401 `correo o contraseña incorrectos`; su registro sigue visible para el personal autorizado (`GET /api/clientes` del recepcionista lo incluye). |
 
-## Rediseño visual del login (SC-007) — pendiente de navegador
+## Rediseño visual del login (SC-007) — verificado el 2026-12-06
 
-Los escenarios **R1–R7** requieren el navegador de escritorio de la sesión, que
-sigue **desconectado**. Pasos para ejecutarlos al conectar (frontend en
-`localhost:5173`, login en `/login`):
+Los escenarios **R1–R7** se ejecutaron el 2026-12-06 en un navegador real (Chrome
+sin interfaz, controlado por DevTools) sobre la pantalla de inicio de sesión del
+sistema publicado. Resultado: **7 de 7 PASA** (ver «Cierre de pendientes»). Lo que
+se verificó en cada caso:
 
 | # | Qué verificar a mano |
 |---|----------------------|-
@@ -96,9 +99,51 @@ sigue **desconectado**. Pasos para ejecutarlos al conectar (frontend en
 
 | Bloque | Estado |
 |--------|--------|-
-| A1–A9 | 8 PASA; A5 pendiente de la espera de 15 minutos (fila actualizada al cierre). |
+| A1–A9 | 9/9 PASA (A5 el 2026-12-06). |
 | U1–U8 | 8/8 PASA. |
 | C1–C8 | 8/8 PASA. |
-| R1–R7 | 0/7 — pendientes del navegador de escritorio (instrucciones arriba). |
+| R1–R7 | 7/7 PASA (2026-12-06). |
 | E1–E3 | 3/3 PASA. |
 | Suites `npm test` | Ver T031: backend y frontend en verde con la cadena `gym_db_pruebas` verificada. |
+
+## Cierre de pendientes (2026-12-06)
+
+Ejecutado por la gestora del proyecto con apoyo de Claude, sobre la aplicación
+actual (Sprint 6) y la base **`gym_db_pruebas`** (con guarda que aborta si el
+destino no es `127.0.0.1:3306/gym_db_pruebas`; `gym_db` y producción no se
+tocaron). Los scripts de comprobación son temporales y no se versionan. Antes de
+las suites completas se respaldó la base de pruebas.
+
+**Escenarios de API (A1–A9, U1–U8, C1–C8): 26 de 26 PASA**, repetidos con la
+aplicación actual, incluido **A5** con reloj de prueba.
+
+> **Precisión sobre A4**: el `quickstart.md` dice «al quinto fallo: 409». El
+> contrato real (FR-030) y la prueba `auth.integration.test.js` establecen que
+> los cinco fallos responden **401** y el bloqueo (409) se aplica **desde el sexto
+> intento**, también con la contraseña correcta; es idéntico para correos
+> inexistentes. El comportamiento coincide con el contrato; solo la redacción del
+> `quickstart.md` era imprecisa.
+
+**Escenarios de interfaz (R1–R7): 7 de 7 PASA** sobre `https://gymaccess-2pt1.onrender.com/`:
+
+| # | Resultado |
+|---|-----------|
+| R1 | A 1440 px: carrusel de presentación con título, tarjeta, 4 puntos indicadores y color de marca; sin desbordamiento. |
+| R2 | A 768, 360 y 320 px: formulario dentro de la pantalla y sin desbordamiento horizontal. |
+| R3 | Mostrar/ocultar alterna `password`/`text` y conserva el valor escrito. |
+| R4 | Con Tab el foco recorre el carrusel, correo, contraseña, «Mostrar» e «Iniciar sesión», siempre con foco visible. |
+| R5 | Con `prefers-reduced-motion: reduce` no quedan animaciones infinitas activas. |
+| R6 | Mismos campos (Correo y Contraseña) y mismo flujo: respaldado por A1–A9 y por `Login.test.jsx`. |
+| R7 | El texto «Acceso autorizado» ya no aparece en la pantalla de inicio (el carrusel actual no lo usa). |
+
+**Alcance (E1–E3)**: E2 repetido (dos corridas, 0 scripts aplicados). E1 y E3 se
+actualizaron al estado actual del proyecto: las rutas de membresías, pagos,
+accesos y rostros siguen operativas (ver prueba de humo del Sprint 2);
+`/api/rutinas` y `/api/dashboard` **ya existen** desde los sprints 3 y 4, y el
+sistema publicado usa TiDB Cloud desde el Sprint 6 por decisión registrada, por
+lo que el 404 de rutinas/dashboard y la ausencia de referencias a la nube
+**quedaron superados por esos sprints**. `.env.example` sigue conteniendo solo
+marcadores de posición.
+
+**Suites completas (T031)**: backend 765 de 765 (66 archivos) y frontend 341 de
+341 (44 archivos); `api.test.js` (5) y `Login.test.jsx` (5) incluidos.
