@@ -97,7 +97,7 @@ escritorio de la sesión está desconectado.
    (`usuario_nombre`), fecha, hora, resultado y motivo; sin biométricos.
 6. `GET /api/auditoria` contiene `autorizacion_manual` con actor (SC-009).
 
-## V6 — Rediseño y pantalla de inicio (US-S2-10, FR-041…045) — PASA PARCIAL
+## V6 — Rediseño y pantalla de inicio (US-S2-10, FR-041…045) — PASA (completado el 2026-12-06)
 
 1. Menú lateral por rol: evidencia automatizada en `Layout.test.jsx`
    (`test_menu_lateral_muestra_solo_las_opciones_del_rol`) y autorización real
@@ -108,8 +108,8 @@ escritorio de la sesión está desconectado.
    (`[OK]` en login correcto/fallido, usuarios, clientes, membresías, pagos y
    accesos) + suites completas en verde.
 4. ≤768 px sin desbordamiento y 5. movimiento reducido: reglas CSS presentes y
-   verificadas en `Login.test.jsx`; **revisión visual en navegador pendiente**
-   (navegador de escritorio desconectado en la sesión).
+   verificadas en `Login.test.jsx`; **revisión visual en navegador completada el
+   2026-12-06** (ver «Cierre de pendientes»).
 
 ## V7 — Privacidad biométrica y permisos (SC-003/004/005) — PASA
 
@@ -128,6 +128,24 @@ escritorio de la sesión está desconectado.
 - Ninguna funcional incumplió su criterio. Se corrigió únicamente una aserción
   del propio script (mensaje exacto del 401 de login: «correo o contraseña
   incorrectos»).
-- **Pendiente de usuario**: verificación visual de V6 (menú por rol, ≤768 px y
-  movimiento reducido) y de la prueba de humo de interfaz del T067 con el
-  navegador de escritorio conectado.
+- Los pendientes de V6 y del T067 se cerraron el 2026-12-06 (ver «Cierre de pendientes»).
+
+## Cierre de pendientes (2026-12-06)
+
+Ejecutado sobre la aplicación actual (Sprint 6) y `gym_db_pruebas`, con guarda que
+aborta si el destino es otro. Los scripts son temporales y no se versionan.
+
+- **Prueba de humo de API (T067): 12 de 12.** Inicio de sesión, usuarios,
+  clientes (alta y listado), tipos de membresía, membresía (alta y listado), pago
+  (registro y listado), adeudos y accesos. El intento de acceso del kiosco sin
+  sesión responde 400 «El descriptor facial es obligatorio» al no enviarse imagen,
+  que es la validación esperada; el reconocimiento facial real se prueba con
+  cámara y se cubre con sus pruebas automáticas.
+- **Prueba de humo de interfaz y V6: 17 de 17.** Con la aplicación compilada
+  servida por el backend y un navegador real: inicio de sesión por pantalla con
+  los cuatro roles; el menú de cada rol muestra exactamente sus opciones
+  (administrador 19, recepcionista 12, entrenador 8 y cliente 7); recorrido de
+  todas las pantallas de cada rol en 1440, 768 y 320 px sin desbordamiento
+  horizontal, pantallas vacías ni redirecciones; con movimiento reducido no quedan
+  animaciones infinitas; y ninguna excepción de JavaScript en todo el recorrido.
+- **Suites completas:** backend 765 de 765 y frontend 341 de 341.

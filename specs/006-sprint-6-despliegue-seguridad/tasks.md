@@ -46,7 +46,8 @@
 
 ## Fase 8: US7 Entrega (P2)
 
-- [ ] T017 [US7] Actualizar documentos, Jira y Notion con el estado real — `docs/`
+- [X] T017 [US7] Actualizar documentos, Jira y Notion con el estado real — `docs/`
+  _(Hecho el 6 de diciembre de 2026: Jira (GYM02-6 y las historias del PMI) y Notion actualizados; issue #67 cerrado.)_
 - [X] T018 [US7] Preparar cuentas de demostración sin publicar credenciales (responsable) — `docs/`
 - [ ] T019 [US7] Grabar el video del flujo principal (responsable) — `docs/`
 
