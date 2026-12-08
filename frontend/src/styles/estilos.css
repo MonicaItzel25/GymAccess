@@ -259,6 +259,12 @@ a:focus-visible {
   min-width: 0;
 }
 
+/* Edge agrega su propio ojo al escribir; se oculta para dejar solo el nuestro. */
+.pagina-login .campo-password input::-ms-reveal,
+.pagina-login .campo-password input::-ms-clear {
+  display: none;
+}
+
 .pagina-login .alternar-password {
   margin-top: 0;
   padding: 0.4rem 0.75rem;
