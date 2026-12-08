@@ -371,15 +371,7 @@ a:focus-visible {
 
 /* Componentes comunes en tema oscuro (solo dentro de la zona autenticada). */
 
-/* Pantalla de inicio: imagen decorativa local y tarjetas de estadísticas. */
-
-.decoracion-inicio {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  margin-bottom: 1.5rem;
-}
+/* Pantalla de inicio: tarjetas de estadísticas. */
 
 .rejilla-estadisticas {
   display: grid;
