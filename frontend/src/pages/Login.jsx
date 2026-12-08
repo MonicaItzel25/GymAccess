@@ -88,7 +88,24 @@ export default function Login() {
               aria-label={verPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               aria-pressed={verPassword}
             >
-              {verPassword ? 'Ocultar' : 'Mostrar'}
+              {/* Ojo abierto para mostrar; ojo tachado para ocultar. */}
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+                style={{ display: 'block' }}
+              >
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+                {verPassword && <path d="M3 3l18 18" />}
+              </svg>
             </button>
           </div>
 

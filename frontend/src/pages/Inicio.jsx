@@ -4,7 +4,6 @@
 // estadísticas construidas SOLO con datos reales de los endpoints existentes
 // de cada rol (contracts/api-sprint2.md §3, research.md R7): no se inventan
 // cifras ni se usan endpoints nuevos en este sprint.
-// Imagen decorativa servida desde frontend/public/img/ (asset propio local).
 // ES Modules (JSX).
 
 import { useEffect, useState } from 'react';
@@ -123,13 +122,6 @@ function InicioGeneral({ usuario }) {
 
   return (
     <div className="pagina-inicio">
-      <img
-        className="decoracion-inicio"
-        src="/img/gimnasio-inicio.svg"
-        alt=""
-        aria-hidden="true"
-      />
-
       <section className="tarjeta">
         <h1>Hola, {usuario?.nombre}</h1>
         <p className="subtitulo">Rol: {usuario?.rol}</p>
